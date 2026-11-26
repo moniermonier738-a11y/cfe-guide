@@ -161,11 +161,52 @@ p.ar-block{background:var(--surface2);border-radius:10px;padding:10px 14px}
 .qtext-ar{font-weight:700;line-height:1.85;margin:2px 0 10px;color:var(--ink)}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
 .hidden{display:none!important}
+/* ---------- Drill-down views ---------- */
+.view{display:none}
+.view.active{display:block;animation:viewIn .18s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:18px 0 10px}
+.crumbs button{background:none;border:0;color:var(--teal);font-weight:800;padding:4px 2px;min-height:32px;cursor:pointer;font-size:13.5px}
+.crumbs button:hover{text-decoration:underline}
+.crumbs .sep{opacity:.6}
+.crumbs .cur{color:var(--ink);font-weight:800}
+.back-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px 7px 12px;font-weight:800;font-size:14.5px;box-shadow:var(--shadow);margin-bottom:14px}
+.back-btn:hover{border-color:var(--teal);color:var(--teal)}
+.updates-strip{display:flex;gap:10px;align-items:flex-start;background:var(--goldbg);border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14.5px;line-height:1.6}
+.updates-strip .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:7px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 8px}
+.home-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px;width:100%}
+.home-card:hover{border-color:var(--teal)}
+.home-card .hc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--tealbg)}
+.home-card.gold .hc-icon{background:var(--goldbg)}
+.home-card.navy .hc-icon{background:var(--surface2)}
+.home-card .hc-title{font-size:20px;font-weight:800;line-height:1.4}
+.home-card .hc-title-ar{font-size:16px;color:var(--muted);direction:rtl;text-align:left;font-weight:700}
+.home-card .hc-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.home-card .hc-meta{margin-top:auto;padding-top:8px;font-weight:800;color:var(--teal);font-size:14px}
+.home-card .hc-arrow{font-weight:800;color:var(--teal)}
+.sec-card{width:100%;text-align:left;border:0;border-radius:18px;overflow:hidden;margin-bottom:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;padding:0;color:var(--ink);display:block}
+.sec-card-head{padding:20px;color:#fff;background:var(--navy)}
+.sec-card-head.s2{background:var(--navy2)}
+.sec-card-head.s3{background:#274b36}
+@media (prefers-color-scheme: dark){.sec-card-head.s3{background:#1d3a29}}
+.sec-card-body{padding:16px 20px}
+.domain-row{width:100%;text-align:left;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;margin-bottom:10px;cursor:pointer;color:var(--ink)}
+.domain-row:hover{border-color:var(--teal)}
+.domain-row.studied{border-color:var(--green)}
+.domain-row .studied-mark{color:var(--green);font-weight:800;font-size:13px}
+.domain-detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.domain-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+details.sources-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:16px}
+details.sources-box summary{cursor:pointer;font-weight:800}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- ===== VIEW: Home ===== -->
+  <div id="view-home" class="view active">
   <!-- ===== Dashboard ===== -->
   <header class="dash-head">
     <div class="kicker">Official ACFE Updates Dashboard</div>
@@ -174,44 +215,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
     <p class="ar-block" dir="rtl">شرح مفصّل للمنهج كاملًا بالإنجليزية مع شرح بالعربي جنب كل موضوع، والمصطلحات بالإنجليزي كما ترد في الامتحان — وفق آخر تحديث رسمي من ACFE في يونيو 2026.</p>
   </header>
 
-  <div class="alert-new" role="status">
+  <div class="updates-strip" role="status">
     <span class="dot" aria-hidden="true"></span>
     <div>
-      <b>Latest update alert:</b> On <b>June 2, 2026</b>, <span class="en">ACFE</span> launched the new exam format: <b>only 3 sections, 310 questions, 6.5 hours</b>, and passing requires <b>75% in each section separately</b>. This site is built entirely on that update, and any new official update will appear here as a prominent alert with its date and source.
-      <div class="ar-block" dir="rtl"><b>تنبيه التحديث الأحدث:</b> في 2 يونيو 2026 أطلقت ACFE الشكل الجديد للامتحان: 3 أقسام فقط، 310 أسئلة، 6.5 ساعات، والنجاح يتطلب 75% في كل قسم على حدة.</div>
-      <div class="small muted" style="margin-top:6px">Last check of the official sources: <b>Thursday, November 26, 2026</b> — no update newer than the June 2, 2026 update had appeared as of the check date.</div>
+      <b>Latest ACFE update — June 2, 2026:</b> New exam format: <b>3 sections · 310 questions · 6.5 hours · 75% in each section separately</b>.
+      <span dir="rtl"> — آخر تحديث: 3 أقسام فقط، 310 أسئلة، 6.5 ساعات، والنجاح 75% في كل قسم على حدة.</span>
+      <span class="small muted" style="display:block;margin-top:2px">Last check: <b>Thursday, November 26, 2026</b> — no newer update had appeared. <button type="button" onclick="document.getElementById('sourcesBox').open=true;document.getElementById('sourcesBox').scrollIntoView({behavior:'smooth'})" style="background:none;border:0;color:var(--teal);font-weight:800;cursor:pointer;padding:0;min-height:auto">See official sources &amp; details ↓</button></span>
     </div>
-  </div>
-
-  <div class="dash-grid">
-    <div class="dash-card">
-      <div class="label">Latest official ACFE update</div>
-      <div class="value">June 2, 2026</div>
-      <div class="sub">Launch of the new three-section exam (replacing four), based on the <span class="en">2024 Job Task Analysis</span></div>
-    </div>
-    <div class="dash-card">
-      <div class="label">Current curriculum status</div>
-      <div class="value"><span class="badge badge-ok">Current &amp; Approved</span></div>
-      <div class="sub">3 sections · 44 domains · <span class="en">CFE Exam Candidate Handbook — Last updated June 2026</span></div>
-    </div>
-    <div class="dash-card">
-      <div class="label">Date of last check</div>
-      <div class="value">November 26, 2026</div>
-      <div class="sub">The official <span class="en">ACFE</span> pages and the Candidate Handbook were reviewed before this content was built</div>
-    </div>
-    <div class="dash-card">
-      <div class="label">Official sources — acfe.com</div>
-      <div class="src-links">
-        <a href="https://cms.acfe.com/cfe-credential/about-the-cfe-exam" target="_blank" rel="noopener">About the CFE Exam</a>
-        <a href="https://cms.acfe.com/cfe-credential/how-to-earn-your-cfe-credential" target="_blank" rel="noopener">How to Earn Your CFE</a>
-        <a href="https://www.acfe.com/-/media/files/acfe/pdfs/cfe-exam/cfe-exam-candidate-handbook.pdf" target="_blank" rel="noopener">Candidate Handbook (PDF)</a>
-      </div>
-      <div class="sub" style="margin-top:8px">The official source is always <span class="en">ACFE</span>; verify it before booking, as rules and fees may change.</div>
-    </div>
-  </div>
-
-  <div class="alert-old">
-    <div><b>Warning — the old curriculum:</b> Any source describing the exam as <b>4 sections and 500 questions</b> (4 × 125 questions) is describing the retired format from before June 2026. Do not study from it, and do not rely on it when planning your time.</div>
   </div>
 
   <div class="stats" aria-label="The exam in numbers">
@@ -224,32 +234,103 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
   </div>
   <p class="small muted">The exam is <span class="en">closed-book</span> — <span class="en">Multiple Choice</span> and <span class="en">True/False</span> questions — and each section is a separate session via <span class="en">Prometric</span> (in person or <span class="en">remote proctoring</span>); all three sections must be completed within a 60-day window from eligibility activation. An unanswered question is scored as wrong.</p>
 
-  <nav class="topnav" aria-label="Quick navigation">
-    <a href="#sections">Sections &amp; Domains</a>
-    <a href="#glossary">Glossary</a>
-    <a href="#bank">Question Bank</a>
-    <a href="#finalexam">Final Mock Exam</a>
-  </nav>
+  <h2 style="margin-top:22px">Choose where to start · اختر من أين تبدأ</h2>
+  <p class="muted">Tap a card to open it. Each area opens on its own page — use the back button and the breadcrumb at the top of every page to go back up.</p>
+  <p class="ar-block" dir="rtl">دوس على أي كارت عشان تفتحه. كل جزء بيفتح في صفحة لوحده — واستخدم زر الرجوع ومسار التنقّل اللي فوق في كل صفحة عشان ترجع لفوق خطوة بخطوة.</p>
+  <div class="home-grid">
+    <button class="home-card" onclick="goExplanations()">
+      <span class="hc-icon">📖</span>
+      <span class="hc-title">Explanations</span>
+      <span class="hc-title-ar">الشروحات</span>
+      <span class="hc-desc">The three exam sections, their 44 domains in official order, and the full bilingual explanation of every domain.</span>
+      <span class="hc-meta">3 sections · 44 domains <span class="hc-arrow">→ Open</span></span>
+    </button>
+    <button class="home-card gold" onclick="goBank()">
+      <span class="hc-icon">❓</span>
+      <span class="hc-title">Question Bank</span>
+      <span class="hc-title-ar">بنك الأسئلة</span>
+      <span class="hc-desc">Exam-style practice questions for every section, with instant marking and a bilingual explanation of every answer.</span>
+      <span class="hc-meta">35 questions <span class="hc-arrow">→ Open</span></span>
+    </button>
+    <button class="home-card gold" onclick="goExam()">
+      <span class="hc-icon">⏱️</span>
+      <span class="hc-title">Final Mock Exam</span>
+      <span class="hc-title-ar">الامتحان النهائي التجريبي</span>
+      <span class="hc-desc">A scaled-down simulation in the style of the real exam: 31 questions in 39 minutes, scored 75% per section.</span>
+      <span class="hc-meta">31 questions · 39 minutes <span class="hc-arrow">→ Open</span></span>
+    </button>
+    <button class="home-card navy" onclick="goGlossary()">
+      <span class="hc-icon">📚</span>
+      <span class="hc-title">Glossary</span>
+      <span class="hc-title-ar">الجلوسري · جدول المصطلحات</span>
+      <span class="hc-desc">The most important terms in English as they appear in the exam, with their meaning in English and in Arabic. Searchable.</span>
+      <span class="hc-meta">31 terms <span class="hc-arrow">→ Open</span></span>
+    </button>
+  </div>
 
-  <!-- ===== Sections ===== -->
-  <section class="block" id="sections">
-    <h2>The Three Exam Sections and Their Domains</h2>
-    <p class="sec-intro muted">Tap a section band to open it. Under each section you will find all of its domains in the official order, with their exam weight; opening any domain shows the detailed explanation <b>in English and in Arabic</b>, the key points — <b>each point in English first, then in Arabic</b> — a worked example in both languages, and the <span class="en">Red Flags</span> in both languages. Mark the domains you finish to track your progress during this session.</p>
-    <div id="bands"></div>
-  </section>
+  <details class="sources-box" id="sourcesBox">
+    <summary>Official ACFE Updates Dashboard — sources, status &amp; the old-curriculum warning</summary>
+    <div style="margin-top:12px">
+      <p><b>Latest update alert:</b> On <b>June 2, 2026</b>, <span class="en">ACFE</span> launched the new exam format: <b>only 3 sections, 310 questions, 6.5 hours</b>, and passing requires <b>75% in each section separately</b>. This site is built entirely on that update, and any new official update will appear here as a prominent alert with its date and source.</p>
+      <div class="ar-block" dir="rtl"><b>تنبيه التحديث الأحدث:</b> في 2 يونيو 2026 أطلقت ACFE الشكل الجديد للامتحان: 3 أقسام فقط، 310 أسئلة، 6.5 ساعات، والنجاح يتطلب 75% في كل قسم على حدة.</div>
+      <p class="small muted" style="margin-top:8px">Last check of the official sources: <b>Thursday, November 26, 2026</b> — no update newer than the June 2, 2026 update had appeared as of the check date.</p>
+      <div class="dash-grid">
+        <div class="dash-card"><div class="label">Latest official ACFE update</div><div class="value">June 2, 2026</div><div class="sub">Launch of the new three-section exam (replacing four), based on the <span class="en">2024 Job Task Analysis</span></div></div>
+        <div class="dash-card"><div class="label">Current curriculum status</div><div class="value"><span class="badge badge-ok">Current &amp; Approved</span></div><div class="sub">3 sections · 44 domains · <span class="en">CFE Exam Candidate Handbook — Last updated June 2026</span></div></div>
+        <div class="dash-card"><div class="label">Date of last check</div><div class="value">November 26, 2026</div><div class="sub">The official <span class="en">ACFE</span> pages and the Candidate Handbook were reviewed before this content was built</div></div>
+        <div class="dash-card"><div class="label">Official sources — acfe.com</div><div class="src-links"><a href="https://cms.acfe.com/cfe-credential/about-the-cfe-exam" target="_blank" rel="noopener">About the CFE Exam</a><a href="https://cms.acfe.com/cfe-credential/how-to-earn-your-cfe-credential" target="_blank" rel="noopener">How to Earn Your CFE</a><a href="https://www.acfe.com/-/media/files/acfe/pdfs/cfe-exam/cfe-exam-candidate-handbook.pdf" target="_blank" rel="noopener">Candidate Handbook (PDF)</a></div><div class="sub" style="margin-top:8px">The official source is always <span class="en">ACFE</span>; verify it before booking, as rules and fees may change.</div></div>
+      </div>
+      <div class="alert-old"><div><b>Warning — the old curriculum:</b> Any source describing the exam as <b>4 sections and 500 questions</b> (4 × 125 questions) is describing the retired format from before June 2026. Do not study from it, and do not rely on it when planning your time.</div></div>
+    </div>
+  </details>
+  </div><!-- /view-home -->
 
-  <!-- ===== Glossary ===== -->
-  <section class="block" id="glossary">
+  <!-- ===== VIEW: Explanations (3 sections) ===== -->
+  <div id="view-explanations" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><span class="cur">Explanations · الشروحات</span></nav>
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    <h2>Explanations · الشروحات</h2>
+    <p class="sec-intro muted">Choose one of the three exam sections. Inside each section you will find all of its domains in the official order, with their exam weight; opening any domain shows its full explanation.</p>
+    <p class="ar-block sec-intro" dir="rtl">اختار واحد من أقسام الامتحان الثلاثة. جوه كل قسم هتلاقي كل الدومينات بالترتيب الرسمي وبأوزانها، وفتح أي دومين بيظهر شرحه الكامل.</p>
+    <div id="sectionsList"></div>
+  </div>
+
+  <!-- ===== VIEW: One section (domains list) ===== -->
+  <div id="view-section" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><button onclick="goExplanations()">Explanations</button><span class="sep">›</span><span class="cur" id="crumbSection"></span></nav>
+    <button class="back-btn" onclick="goExplanations()">← Back to Explanations · كل الأقسام</button>
+    <div id="sectionHead"></div>
+    <p class="progress-line" id="sectionProgress"></p>
+    <div class="toolbar"><input type="search" id="domainSearch" placeholder="Search the domains in this section..." aria-label="Search domains in this section"/></div>
+    <div id="domainsList"></div>
+  </div>
+
+  <!-- ===== VIEW: One domain (full explanation) ===== -->
+  <div id="view-domain" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><button onclick="goExplanations()">Explanations</button><span class="sep">›</span><button id="crumbDomainSection" onclick="goSection(currentSectionId)">Section</button><span class="sep">›</span><span class="cur" id="crumbDomain"></span></nav>
+    <button class="back-btn" id="domainBackBtn" onclick="goSection(currentSectionId)">← Back to Section</button>
+    <div id="domainDetail"></div>
+  </div>
+
+  <!-- ===== VIEW: Glossary ===== -->
+  <div id="view-glossary" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><span class="cur">Glossary · الجلوسري</span></nav>
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+  <section class="block" id="glossary" style="margin-top:10px">
     <h2>Glossary <span class="ar-block" style="display:inline">· جدول المصطلحات</span></h2>
     <p class="sec-intro muted">The most important terms you will meet in the curriculum and the exam — in English as they appear, with their meaning in English and in Arabic. Search by any word.</p>
     <div class="gloss-tools"><input type="search" id="glossSearch" placeholder="Search the terms… e.g. Skimming" aria-label="Search the glossary"/></div>
     <table class="gloss"><thead><tr><th>Term (EN)</th><th>Meaning (EN)</th><th>المعنى بالعربي</th><th>Appears in</th></tr></thead><tbody id="glossBody"></tbody></table>
     <p class="small muted" id="glossCount"></p>
   </section>
+  </div><!-- /view-glossary -->
 
-  <!-- ===== Question bank ===== -->
-  <section class="block" id="bank">
-    <h2>Practice Question Bank</h2>
+  <!-- ===== VIEW: Question bank ===== -->
+  <div id="view-bank" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><span class="cur">Question Bank · بنك الأسئلة</span></nav>
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+  <section class="block" id="bank" style="margin-top:10px">
+    <h2>Practice Question Bank · بنك الأسئلة</h2>
     <p class="sec-intro muted">Exam-style questions for every section — each question and its explanation in <b>English and Arabic</b> — with instant marking and an explanation of the answer. Choose a section or show all.</p>
     <div class="filterbar" id="bankFilters">
       <button class="chip on" data-f="all">All</button>
@@ -260,9 +341,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
     <p class="progress-line" id="bankScore"></p>
     <div id="bankList"></div>
   </section>
+  </div><!-- /view-bank -->
 
-  <!-- ===== Final exam ===== -->
-  <section class="block" id="finalexam">
+  <!-- ===== VIEW: Final exam ===== -->
+  <div id="view-exam" class="view">
+    <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goHome()">Home</button><span class="sep">›</span><span class="cur">Final Mock Exam · الامتحان النهائي</span></nav>
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+  <section class="block" id="finalexam" style="margin-top:10px">
     <h2>Final Mock Exam — A Scaled-Down Simulation in the Style of the Real Exam</h2>
     <p class="sec-intro muted"><b>An explicit note on size:</b> This is a scaled-down practice test, not the full exam. The real exam is 310 questions in 6.5 hours across 3 separate sessions (120 in 2.5 hours + 120 in 2.5 hours + 70 in 1.5 hours). This simulation mirrors <b>its style, proportions and rules</b> at a smaller size: <b>31 questions</b> (12 + 12 + 7 in the same section distribution) in <b>39 minutes</b> (the same average of ~75 seconds per question). Questions are multiple choice in the exam's style, each shown in English and Arabic, and the result is calculated <b>for each section separately</b> with a 75% pass mark in every section — exactly the <span class="en">ACFE</span> rule — followed by a full evaluation and an explanation of every answer in both languages.</p>
     <p class="ar-block sec-intro" dir="rtl">تنبيه صريح عن الحجم: ده اختبار تجريبي مصغّر للتدريب، مش الامتحان الكامل (310 أسئلة في 6.5 ساعات). المحاكاة دي بنفس الأسلوب والنسب والقواعد: 31 سؤالًا في 39 دقيقة، وكل سؤال وشرحه بالإنجليزي والعربي، والنتيجة بتتحسب لكل قسم لوحده وحد النجاح 75% في كل قسم.</p>
@@ -296,6 +381,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div id="examResult" class="hidden"></div>
     </div>
   </section>
+  </div><!-- /view-exam -->
 
   <footer>
     Educational content built on the <span class="en">CFE</span> exam blueprint per the <span class="en">ACFE</span> update issued in June 2026 (the new exam began on June 2, 2026). Domain weights are as published in the official exam content outline. This site is a study aid and does not replace the <span class="en">Fraud Examiners Manual</span> or the official Candidate Handbook on <span class="en">acfe.com</span>.
@@ -402,45 +488,88 @@ var BANK=[
 {s:2,q:"أثناء مقابلة سعي للاعتراف Admission-Seeking، أي تصرف محظور على المحقق؟",o:["Presenting the evidence gradually","Offering a rationalization theme","Promising the suspect immunity from punishment in return for a confession","Requesting a signed written statement"],a:2,e:"الوعود بالحصانة أو التهديدات تبطل الاعتراف أخلاقيًا وقانونيًا. الـ Themes والعرض التدريجي للأدلة والبيان الموقع إجراءات مشروعة.",qe:"During an admission-seeking interview, which action is prohibited for the investigator?",ee:"Promises of immunity or threats void the confession ethically and legally. Themes, the gradual presentation of evidence, and a signed statement are legitimate procedures."},
 {s:2,q:"تحليل بيانات أظهر أن أرقام مبالغ الفواتير تنحرف بحدة عن التوزيع المتوقع للرقم الأول. الأداة المستخدمة غالبًا هي:",o:["Benford's Law","Chain of Custody","Hearsay Analysis","Net Worth Method"],a:0,e:"قانون بنفورد يقارن توزيع الأرقام الأولى الفعلي بالمتوقع إحصائيًا؛ الانحراف مؤشر يستدعي الفحص لا إثبات بحد ذاته.",qe:"Data analysis showed that the figures of invoice amounts deviate sharply from the expected distribution of the first digit. The tool most likely used is:",ee:"Benford's Law compares the actual distribution of first digits with the statistically expected one; deviation is an indicator that calls for examination, not proof in itself."}
 ];
-/* ================= Render bands & domains ================= */
+/* ================= Drill-down navigation ================= */
 var studied={};
+var currentSectionId=1;
+var currentDomainIdx=null;
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-var bandsEl=document.getElementById("bands");
-SECTIONS.forEach(function(sec){
-  var list=DOMAINS.filter(function(d){return d.s===sec.id;});
-  var band=document.createElement("div");band.className="band";band.id="band"+sec.id;
-  var meta='<span>'+sec.q+' questions</span><span>'+sec.time+'</span><span>'+list.length+' domains</span><span>Pass mark: 75%</span>';
-  band.innerHTML='<button class="band-head '+sec.cls+'" aria-expanded="false"><span class="row"><span><span class="band-num">SECTION '+sec.id+'</span><span class="band-title" style="display:block"><span class="en">'+esc(sec.en)+'</span></span><span class="band-title-ar">'+esc(sec.ar)+'</span><span class="band-meta">'+meta+'</span></span><span class="band-toggle">Open section ▾</span></span></button>'+
-  '<div class="band-body"><p class="band-desc">'+esc(sec.de)+'</p><p class="band-desc ar-block" dir="rtl">'+esc(sec.desc)+'</p>'+
-  '<p class="progress-line">You have completed <b data-prog="'+sec.id+'">0</b> of '+list.length+' domains in this section (progress is kept for this session only).</p>'+
-  '<div class="toolbar"><input type="search" placeholder="Search the domains in this section..." data-search="'+sec.id+'" aria-label="Search domains in section '+sec.id+'"/><button class="btn ghost" data-openall="'+sec.id+'">Expand all</button></div>'+
-  '<div data-list="'+sec.id+'"></div></div>';
-  bandsEl.appendChild(band);
-  var listEl=band.querySelector('[data-list="'+sec.id+'"]');
+function showView(id){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+  var el=document.getElementById(id); if(el) el.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){showView("view-home");}
+function goExplanations(){renderSectionsList();showView("view-explanations");}
+function goSection(sid){currentSectionId=sid;renderSectionView(sid);showView("view-section");}
+function goDomain(idx){currentDomainIdx=idx;var d=DOMAINS[idx];currentSectionId=d.s;renderDomainDetail(idx);showView("view-domain");}
+function goGlossary(){showView("view-glossary");}
+function goBank(){showView("view-bank");}
+function goExam(){showView("view-exam");}
+function renderSectionsList(){
+  var wrap=document.getElementById("sectionsList"); wrap.innerHTML="";
+  SECTIONS.forEach(function(sec){
+    var list=DOMAINS.filter(function(d){return d.s===sec.id;});
+    var done=list.filter(function(d){return studied[DOMAINS.indexOf(d)];}).length;
+    var btn=document.createElement("button"); btn.className="sec-card"; btn.setAttribute("onclick","goSection("+sec.id+")");
+    btn.innerHTML='<div class="sec-card-head '+sec.cls+'"><span class="band-num">SECTION '+sec.id+'</span><div class="band-title"><span class="en">'+esc(sec.en)+'</span></div><div class="band-title-ar">'+esc(sec.ar)+'</div><div class="band-meta"><span>'+sec.q+' questions</span><span>'+sec.time+'</span><span>'+list.length+' domains</span><span>Pass mark: 75%</span></div></div>'+
+    '<div class="sec-card-body"><p>'+esc(sec.de)+'</p><p class="ar-block" dir="rtl">'+esc(sec.desc)+'</p><p class="progress-line" style="margin:8px 0 0">You have completed <b>'+done+'</b> of '+list.length+' domains in this section (progress is kept for this session only). &nbsp;<b style="color:var(--teal)">Open section →</b></p></div>';
+    wrap.appendChild(btn);
+  });
+}
+function renderSectionView(sid){
+  var sec=SECTIONS[sid-1];
+  var list=DOMAINS.filter(function(d){return d.s===sid;});
+  document.getElementById("crumbSection").textContent="Section "+sid+" · "+sec.en;
+  document.getElementById("sectionHead").innerHTML='<div class="band" style="margin-bottom:14px"><div class="band-head '+sec.cls+'" style="cursor:default"><span class="band-num">SECTION '+sec.id+'</span><div class="band-title"><span class="en">'+esc(sec.en)+'</span></div><div class="band-title-ar">'+esc(sec.ar)+'</div><div class="band-meta"><span>'+sec.q+' questions</span><span>'+sec.time+'</span><span>'+list.length+' domains</span><span>Pass mark: 75%</span></div></div></div><p class="band-desc">'+esc(sec.de)+'</p><p class="band-desc ar-block" dir="rtl">'+esc(sec.desc)+'</p><p class="muted small">Tap any domain to open its full explanation page — key points, worked example, red flags, and mark as studied.</p>';
+  var search=document.getElementById("domainSearch"); if(search) search.value="";
+  renderDomainsList(sid,"");
+  updateProg();
+}
+function renderDomainsList(sid,q){
+  q=(q||"").trim().toLowerCase();
+  var wrap=document.getElementById("domainsList"); wrap.innerHTML="";
+  var list=DOMAINS.filter(function(d){return d.s===sid;});
+  var shown=0;
   list.forEach(function(d){
     var idx=DOMAINS.indexOf(d);
-    var num=DOMAINS.filter(function(x){return x.s===sec.id;}).indexOf(d)+1;
-    var det=document.createElement("details");det.className="domain";det.dataset.idx=idx;det.dataset.name=(d.n+" "+d.a).toLowerCase();
-    det.innerHTML='<summary><span class="d-num">'+sec.id+'.'+num+'</span><span class="d-name"><span class="en">'+esc(d.n)+'</span><span class="ar">'+esc(d.a)+'</span></span><span class="weight"><b>'+d.w+'%</b><span>of section</span><span class="wbar"><i style="width:'+Math.min(100,d.w*6)+'"></i></span></span></summary>'+
-    '<div class="d-body"><p>'+esc(d.x)+'</p><p class="ar-block" dir="rtl">'+esc(d.d)+'</p><h4>Key Points · النقاط الأساسية</h4><ul class="kp-list">'+d.k.map(function(ar,i){var en=(d.ke&&d.ke[i])?d.ke[i]:"";return "<li><span class=\"kp-en\" dir=\"ltr\">"+esc(en)+"</span><span class=\"kp-ar\" dir=\"rtl\">"+esc(ar)+"</span></li>";}).join("")+'</ul>'+
-    '<div class="example"><b>Worked example:</b> '+esc(d.xe)+'<div class="ar-block" dir="rtl"><b>مثال عملي:</b> '+esc(d.e)+'</div></div><div class="flags"><b>Red Flags:</b> '+esc(d.xf)+'<div class="ar-block" dir="rtl"><b>علامات الخطر:</b> '+esc(d.f)+'</div></div>'+
-    '<button class="done-toggle" data-done="'+idx+'"><span class="box"></span> Mark as studied</button></div>';
-    listEl.appendChild(det);
+    var num=list.indexOf(d)+1;
+    if(q && (d.n+" "+d.a).toLowerCase().indexOf(q)===-1) return;
+    shown++;
+    var btn=document.createElement("button"); btn.className="domain-row"+(studied[idx]?" studied":"");
+    btn.setAttribute("onclick","goDomain("+idx+")");
+    btn.innerHTML='<span class="d-num">'+sid+'.'+num+'</span><span class="d-name"><span class="en">'+esc(d.n)+'</span><span class="ar">'+esc(d.a)+'</span></span>'+(studied[idx]?'<span class="studied-mark">✓ Studied</span>':'')+'<span class="weight"><b>'+d.w+'%</b><span>of section</span><span class="wbar"><i style="width:'+Math.min(100,d.w*6)+'"></i></span></span><span style="font-weight:800;color:var(--teal)">→</span>';
+    wrap.appendChild(btn);
   });
-});
-bandsEl.addEventListener("click",function(ev){
-  var head=ev.target.closest(".band-head");
-  if(head){var band=head.parentElement;var open=band.classList.toggle("open");head.setAttribute("aria-expanded",open);head.querySelector(".band-toggle").textContent=open?"Close section ▴":"Open section ▾";return;}
-  var done=ev.target.closest("[data-done]");
-  if(done){var i=done.dataset.done;studied[i]=!studied[i];var det=done.closest(".domain");det.classList.toggle("studied",!!studied[i]);done.querySelector(".box").textContent=studied[i]?"✓":"";updateProg();return;}
-  var oa=ev.target.closest("[data-openall]");
-  if(oa){var sid=oa.dataset.openall;document.querySelectorAll('[data-list="'+sid+'"] details').forEach(function(x){x.open=true;});}
-});
-bandsEl.addEventListener("input",function(ev){
-  var inp=ev.target.closest("[data-search]");if(!inp)return;var sid=inp.dataset.search;var q=inp.value.trim().toLowerCase();
-  document.querySelectorAll('[data-list="'+sid+'"] .domain').forEach(function(det){det.style.display=(!q||det.dataset.name.indexOf(q)>-1)?"":"none";});
-});
-function updateProg(){SECTIONS.forEach(function(sec){var list=DOMAINS.filter(function(d){return d.s===sec.id;});var c=list.filter(function(d){return studied[DOMAINS.indexOf(d)];}).length;var el=document.querySelector('[data-prog="'+sec.id+'"]');if(el)el.textContent=c;});}
+  if(!shown) wrap.innerHTML='<p class="muted">No domains match your search in this section.</p>';
+}
+function renderDomainDetail(idx){
+  var d=DOMAINS[idx]; var sec=SECTIONS[d.s-1];
+  var list=DOMAINS.filter(function(x){return x.s===d.s;});
+  var num=list.indexOf(d)+1;
+  var pos=list.indexOf(d);
+  var prevIdx=pos>0?DOMAINS.indexOf(list[pos-1]):null;
+  var nextIdx=pos<list.length-1?DOMAINS.indexOf(list[pos+1]):null;
+  document.getElementById("crumbDomain").textContent=d.n;
+  var cs=document.getElementById("crumbDomainSection"); cs.textContent="Section "+d.s+" · "+sec.en;
+  document.getElementById("domainBackBtn").textContent="← Back to Section "+d.s+" · "+sec.en;
+  var isStudied=!!studied[idx];
+  var html='<div class="domain-detail"><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><span class="d-num" style="width:44px;height:44px;font-size:16px">'+d.s+'.'+num+'</span><div style="flex:1 1 240px"><h2 style="margin:0"><span class="en">'+esc(d.n)+'</span></h2><div style="font-size:17px;color:var(--muted);font-weight:700" dir="rtl">'+esc(d.a)+'</div><div class="small muted">Section '+d.s+' · '+esc(sec.en)+' · Weight: <b style="color:var(--gold)">'+d.w+'% of section</b></div></div></div>'+
+  '<div class="d-body" style="border-top:1px dashed var(--line);margin-top:12px;padding-top:8px"><p>'+esc(d.x)+'</p><p class="ar-block" dir="rtl">'+esc(d.d)+'</p><h4>Key Points · النقاط الأساسية</h4><ul class="kp-list">'+d.k.map(function(ar,i){var en=(d.ke&&d.ke[i])?d.ke[i]:"";return "<li><span class=\"kp-en\" dir=\"ltr\">"+esc(en)+"</span><span class=\"kp-ar\" dir=\"rtl\">"+esc(ar)+"</span></li>";}).join("")+'</ul>'+
+  '<div class="example"><b>Worked example:</b> '+esc(d.xe)+'<div class="ar-block" dir="rtl"><b>مثال عملي:</b> '+esc(d.e)+'</div></div><div class="flags"><b>Red Flags:</b> '+esc(d.xf)+'<div class="ar-block" dir="rtl"><b>علامات الخطر:</b> '+esc(d.f)+'</div></div>'+
+  '<button class="done-toggle" id="domainDoneBtn"><span class="box">'+(isStudied?"✓":"")+'</span> '+(isStudied?"Studied — tap to undo":"Mark as studied")+'</button></div></div>'+
+  '<div class="domain-nav"><span>'+(prevIdx!==null?'<button class="btn ghost" onclick="goDomain('+prevIdx+')">← Previous domain</button>':"")+'</span><span>'+(nextIdx!==null?'<button class="btn" onclick="goDomain('+nextIdx+')">Next domain →</button>':'<button class="btn" onclick="goSection('+d.s+')">Back to all domains in this section →</button>')+'</span></div>';
+  document.getElementById("domainDetail").innerHTML=html;
+  var db=document.getElementById("domainDoneBtn");
+  if(db){db.parentElement.parentElement.classList.toggle("studied",isStudied); db.addEventListener("click",function(){studied[idx]=!studied[idx]; renderDomainDetail(idx); updateProg();});}
+}
+document.getElementById("domainSearch").addEventListener("input",function(){renderDomainsList(currentSectionId,this.value);});
+function updateProg(){
+  var sec=SECTIONS[currentSectionId-1]; if(!sec) return;
+  var list=DOMAINS.filter(function(d){return d.s===sec.id;});
+  var c=list.filter(function(d){return studied[DOMAINS.indexOf(d)];}).length;
+  var el=document.getElementById("sectionProgress");
+  if(el) el.innerHTML="You have completed <b>"+c+"</b> of "+list.length+" domains in this section (progress is kept for this session only).";
+}
 /* ================= Glossary render ================= */
 var glossBody=document.getElementById("glossBody");
 function renderGloss(q){q=(q||"").trim().toLowerCase();var n=0;glossBody.innerHTML="";GLOSSARY.forEach(function(g){if(q&&(g[0].toLowerCase().indexOf(q)===-1&&g[1].indexOf(q)===-1&&g[3].toLowerCase().indexOf(q)===-1))return;n++;var tr=document.createElement("tr");tr.innerHTML='<td class="term"><span class="en">'+esc(g[0])+'</span></td><td>'+esc(g[3])+'</td><td><span class="ar-block">'+esc(g[1])+'</span></td><td>'+esc(g[2])+'</td>';glossBody.appendChild(tr);});document.getElementById("glossCount").textContent="Showing "+n+" of "+GLOSSARY.length+" terms";}
