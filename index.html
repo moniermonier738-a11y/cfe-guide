@@ -198,6 +198,21 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:v
 .domain-row .studied-mark{color:var(--green);font-weight:800;font-size:13px}
 .domain-detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
 .domain-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--teal);color:var(--teal)}
+.btn.home-btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.xnav{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.xnav-label{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--muted);text-transform:uppercase;margin:0 0 4px}
+.xnav-title{font-size:17px;font-weight:800;margin:0 0 2px;line-height:1.5}
+.xnav-title-ar{font-size:15px;color:var(--muted);direction:rtl;text-align:left;font-weight:700;margin:0 0 12px}
+.xnav-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.xnav-row + .xnav-row{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.xnav-row .spacer{flex:1 1 auto}
+.xnav-note{font-size:13.5px;color:var(--muted);margin:0}
+.xnav .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.xnav-jump{display:flex;gap:8px;flex-wrap:wrap}
+.xnav-jump .btn.current{opacity:.55;pointer-events:none}
+@media (max-width:640px){.xnav{padding:16px}.xnav-row .btn{flex:1 1 100%}.xnav-row .spacer{display:none}.xnav-jump .btn{flex:1 1 calc(50% - 4px)}}
 details.sources-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:16px}
 details.sources-box summary{cursor:pointer;font-weight:800}
 </style>
@@ -293,6 +308,18 @@ details.sources-box summary{cursor:pointer;font-weight:800}
     <p class="sec-intro muted">Choose one of the three exam sections. Inside each section you will find all of its domains in the official order, with their exam weight; opening any domain shows its full explanation.</p>
     <p class="ar-block sec-intro" dir="rtl">اختار واحد من أقسام الامتحان الثلاثة. جوه كل قسم هتلاقي كل الدومينات بالترتيب الرسمي وبأوزانها، وفتح أي دومين بيظهر شرحه الكامل.</p>
     <div id="sectionsList"></div>
+    <div class="xnav" aria-label="Navigation">
+      <p class="xnav-label">Continue · متابعة</p>
+      <p class="xnav-title">Where to next?</p>
+      <p class="xnav-title-ar" dir="rtl">ترجع لفين أو تكمل على إيه؟</p>
+      <div class="xnav-row">
+        <button class="btn home-btn" onclick="goHome()">⌂ Back to Home · الرئيسية</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" onclick="goBank()">Question Bank →</button>
+        <button class="btn ghost" onclick="goExam()">Final Mock Exam →</button>
+        <button class="btn ghost" onclick="goGlossary()">Glossary →</button>
+      </div>
+    </div>
   </div>
 
   <!-- ===== VIEW: One section (domains list) ===== -->
@@ -303,6 +330,7 @@ details.sources-box summary{cursor:pointer;font-weight:800}
     <p class="progress-line" id="sectionProgress"></p>
     <div class="toolbar"><input type="search" id="domainSearch" placeholder="Search the domains in this section..." aria-label="Search domains in this section"/></div>
     <div id="domainsList"></div>
+    <div id="sectionFooterNav"></div>
   </div>
 
   <!-- ===== VIEW: One domain (full explanation) ===== -->
@@ -523,7 +551,79 @@ function renderSectionView(sid){
   document.getElementById("sectionHead").innerHTML='<div class="band" style="margin-bottom:14px"><div class="band-head '+sec.cls+'" style="cursor:default"><span class="band-num">SECTION '+sec.id+'</span><div class="band-title"><span class="en">'+esc(sec.en)+'</span></div><div class="band-title-ar">'+esc(sec.ar)+'</div><div class="band-meta"><span>'+sec.q+' questions</span><span>'+sec.time+'</span><span>'+list.length+' domains</span><span>Pass mark: 75%</span></div></div></div><p class="band-desc">'+esc(sec.de)+'</p><p class="band-desc ar-block" dir="rtl">'+esc(sec.desc)+'</p><p class="muted small">Tap any domain to open its full explanation page — key points, worked example, red flags, and mark as studied.</p>';
   var search=document.getElementById("domainSearch"); if(search) search.value="";
   renderDomainsList(sid,"");
+  renderSectionFooterNav(sid);
   updateProg();
+}
+function renderSectionFooterNav(sid){
+  var el=document.getElementById("sectionFooterNav"); if(!el) return;
+  var prevSec=sid>1?SECTIONS[sid-2]:null;
+  var nextSec=sid<SECTIONS.length?SECTIONS[sid]:null;
+  var jump=SECTIONS.map(function(s){
+    return '<button class="btn secondary'+(s.id===sid?" current":"")+'" '+(s.id===sid?'aria-current="true" disabled':'onclick="goSection('+s.id+')"')+'>Section '+s.id+' · '+esc(s.en)+'</button>';
+  }).join("");
+  el.innerHTML='<div class="xnav" aria-label="Section navigation">'+
+  '<p class="xnav-label">End of section · نهاية القسم</p>'+
+  '<p class="xnav-title">Continue to another section, or go back</p>'+
+  '<p class="xnav-title-ar" dir="rtl">كمّل على قسم تاني، أو ارجع للأقسام أو للرئيسية</p>'+
+  '<div class="xnav-row">'+
+    (prevSec?'<button class="btn ghost" onclick="goSection('+prevSec.id+')">← Previous Section · '+esc(prevSec.en)+'</button>':'<button class="btn ghost" onclick="goExplanations()">← Back to Sections · كل الأقسام</button>')+
+    '<span class="spacer"></span>'+
+    (nextSec?'<button class="btn" onclick="goSection('+nextSec.id+')">Next Section → · '+esc(nextSec.en)+'</button>':'<button class="btn" onclick="goBank()">Finish — Go to Question Bank →</button>')+
+  '</div>'+
+  '<div class="xnav-row"><span class="xnav-note">Jump to a section:</span><span class="xnav-jump">'+jump+'</span></div>'+
+  '<div class="xnav-row">'+
+    '<button class="btn secondary" onclick="goExplanations()">← Back to Sections · كل الأقسام</button>'+
+    '<button class="btn home-btn" onclick="goHome()">⌂ Back to Home · الرئيسية</button>'+
+    '<span class="spacer"></span>'+
+    '<button class="btn ghost" onclick="goBank()">Question Bank →</button>'+
+    '<button class="btn ghost" onclick="goExam()">Final Mock Exam →</button>'+
+    '<button class="btn ghost" onclick="goGlossary()">Glossary →</button>'+
+  '</div></div>';
+}
+function buildDomainFooterNav(d,list,pos,prevIdx,nextIdx){
+  var sec=SECTIONS[d.s-1];
+  var prevDom=prevIdx!==null?DOMAINS[prevIdx]:null;
+  var nextDom=nextIdx!==null?DOMAINS[nextIdx]:null;
+  var prevSec=d.s>1?SECTIONS[d.s-2]:null;
+  var nextSec=d.s<SECTIONS.length?SECTIONS[d.s]:null;
+  var isFirst=pos===0, isLast=pos===list.length-1;
+  var jump=SECTIONS.map(function(s){
+    return '<button class="btn secondary'+(s.id===d.s?" current":"")+'" '+(s.id===d.s?'aria-current="true" disabled':'onclick="goSection('+s.id+')"')+'>Section '+s.id+'</button>';
+  }).join("");
+  var mainRow="";
+  if(prevDom){
+    mainRow+='<button class="btn ghost" onclick="goDomain('+prevIdx+')">← Previous Domain · '+esc(prevDom.n)+'</button>';
+  } else if(prevSec){
+    mainRow+='<button class="btn ghost" onclick="goSection('+prevSec.id+')">← Previous Section · '+esc(prevSec.en)+'</button>';
+  } else {
+    mainRow+='<button class="btn ghost" onclick="goSection('+d.s+')">← Back to Domain List</button>';
+  }
+  mainRow+='<span class="spacer"></span>';
+  if(nextDom){
+    mainRow+='<button class="btn" onclick="goDomain('+nextIdx+')">Next Domain → · '+esc(nextDom.n)+'</button>';
+  } else if(nextSec){
+    mainRow+='<button class="btn" onclick="goSection('+nextSec.id+')">Next Section → · '+esc(nextSec.en)+'</button>';
+  } else {
+    mainRow+='<button class="btn" onclick="goBank()">Finish — Go to Question Bank →</button>';
+  }
+  var sectionRow="";
+  if(isLast && nextSec){
+    sectionRow='<div class="xnav-row"><span class="xnav-note">You finished Section '+d.s+'. Continue with:</span><button class="btn gold" onclick="goSection('+nextSec.id+')">Next Section → · '+esc(nextSec.en)+'</button></div>';
+  } else if(isFirst && prevSec){
+    sectionRow='<div class="xnav-row"><span class="xnav-note">Start of Section '+d.s+'.</span><button class="btn secondary" onclick="goSection('+prevSec.id+')">← Previous Section · '+esc(prevSec.en)+'</button></div>';
+  }
+  return '<div class="xnav" aria-label="Domain navigation">'+
+  '<p class="xnav-label">End of domain · نهاية الدومين '+(pos+1)+' of '+list.length+' in Section '+d.s+'</p>'+
+  '<p class="xnav-title">Continue, or go back to the list</p>'+
+  '<p class="xnav-title-ar" dir="rtl">كمّل للدومين اللي بعده، أو ارجع لقائمة دومينات القسم</p>'+
+  '<div class="xnav-row">'+mainRow+'</div>'+
+  sectionRow+
+  '<div class="xnav-row"><span class="xnav-note">Jump to a section:</span><span class="xnav-jump">'+jump+'</span></div>'+
+  '<div class="xnav-row">'+
+    '<button class="btn secondary" onclick="goSection('+d.s+')">← Back to Section '+d.s+' Domains · قائمة الدومينات</button>'+
+    '<button class="btn secondary" onclick="goExplanations()">Back to Sections · كل الأقسام</button>'+
+    '<button class="btn home-btn" onclick="goHome()">⌂ Back to Home · الرئيسية</button>'+
+  '</div></div>';
 }
 function renderDomainsList(sid,q){
   q=(q||"").trim().toLowerCase();
@@ -557,7 +657,7 @@ function renderDomainDetail(idx){
   '<div class="d-body" style="border-top:1px dashed var(--line);margin-top:12px;padding-top:8px"><p>'+esc(d.x)+'</p><p class="ar-block" dir="rtl">'+esc(d.d)+'</p><h4>Key Points · النقاط الأساسية</h4><ul class="kp-list">'+d.k.map(function(ar,i){var en=(d.ke&&d.ke[i])?d.ke[i]:"";return "<li><span class=\"kp-en\" dir=\"ltr\">"+esc(en)+"</span><span class=\"kp-ar\" dir=\"rtl\">"+esc(ar)+"</span></li>";}).join("")+'</ul>'+
   '<div class="example"><b>Worked example:</b> '+esc(d.xe)+'<div class="ar-block" dir="rtl"><b>مثال عملي:</b> '+esc(d.e)+'</div></div><div class="flags"><b>Red Flags:</b> '+esc(d.xf)+'<div class="ar-block" dir="rtl"><b>علامات الخطر:</b> '+esc(d.f)+'</div></div>'+
   '<button class="done-toggle" id="domainDoneBtn"><span class="box">'+(isStudied?"✓":"")+'</span> '+(isStudied?"Studied — tap to undo":"Mark as studied")+'</button></div></div>'+
-  '<div class="domain-nav"><span>'+(prevIdx!==null?'<button class="btn ghost" onclick="goDomain('+prevIdx+')">← Previous domain</button>':"")+'</span><span>'+(nextIdx!==null?'<button class="btn" onclick="goDomain('+nextIdx+')">Next domain →</button>':'<button class="btn" onclick="goSection('+d.s+')">Back to all domains in this section →</button>')+'</span></div>';
+  buildDomainFooterNav(d,list,pos,prevIdx,nextIdx);
   document.getElementById("domainDetail").innerHTML=html;
   var db=document.getElementById("domainDoneBtn");
   if(db){db.parentElement.parentElement.classList.toggle("studied",isStudied); db.addEventListener("click",function(){studied[idx]=!studied[idx]; renderDomainDetail(idx); updateProg();});}
