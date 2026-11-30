@@ -1,0 +1,387 @@
+<div class="deep-content">
+
+
+
+<div class="cover-band">
+<div class="kicker">CFE Exam - Section 1: Fraud Schemes</div>
+<h1>Health Care Fraud</h1>
+<div style="font-size:14pt;margin-bottom:3mm">Domain 14 - Deep Dive  |  Billing for Services Not Rendered / Upcoding / Unbundling / Kickbacks</div>
+<p class="ar" style="font-size:13pt;margin:0">احتيال الرعاية الصحية — شرح معمّق كامل</p>
+</div>
+<p><strong>What this file is.</strong> A complete, deep explanation of one domain - not a summary. In the domain before this one, the fraudster stole from an insurer with a claim: he said a loss happened and the insurer paid for it. In this domain the fraudster steals from a health program or an insurer with a bill: he says a service happened and the program pays for it. The service was never performed, or it was a cheap service coded as an expensive one, or one procedure split into five bills, or a patient bought with a kickback. This file explains each family the same way: the definition, how it works step by step, a real-world example, and how it is detected. After the families you get the boundaries with the neighbouring domains, the Fraud Triangle, the master red-flag list, the protection toolkit, a worked example with numbers that follows four separate health care frauds by one clinic against one insurer, the exam traps, seven practice questions whose answers come only from this explanation, and an English-Arabic glossary.</p>
+<p class="ar"><strong>الملف ده إيه؟</strong> ده شرح كامل ومعمّق لدومين واحد — مش ملخص. وفي الدومين اللي قبل ده، المحتال سرق من شركة تأمين بمطالبة: قال إن خسارة حصلت وشركة التأمين دفعت تمنها. وفي الدومين ده المحتال بيسرق من برنامج صحي أو شركة تأمين بفاتورة: بيقول إن خدمة اتقدمت والبرنامج بيدفع تمنها. والخدمة إما عمرها ما اتقدمت، أو كانت خدمة رخيصة اترمّزت على إنها غالية، أو إجراء واحد اتفكك لخمس فواتير، أو مريض اتشترى بعمولة. الملف ده بيشرح كل عائلة بنفس الطريقة: التعريف، وبتشتغل إزاي خطوة بخطوة، ومثال واقعي، وإزاي بتتكشف. وبعد العائلات هتلاقي الحدود مع الدومينات المجاورة، ومثلث الاحتيال، وقائمة العلامات التحذيرية كاملة، وأدوات الحماية، ومثال عملي بالأرقام بيتتبع أربع عمليات احتيال رعاية صحية منفصلة من عيادة واحدة ضد شركة تأمين واحدة، وفخاخ الامتحان، و7 أسئلة تدريب إجاباتها جاية من الشرح ده بس، وقاموس مصطلحات إنجليزي-عربي.</p>
+<h3>How to study this file - إزاي تذاكر من الملف ده</h3>
+<ol>
+<li><strong>Learn the upcoding / unbundling line first - it is the exam&#x27;s favourite question. Upcoding changes the code of one service; unbundling multiplies the number of bills for one service.</strong> <span class="ar">احفظ خط الفصل بين الترميز الأعلى وتفكيك الخدمات الأول — ده سؤال الامتحان المفضل. والترميز الأعلى بيغيّر كود خدمة واحدة؛ وتفكيك الخدمات بيضاعف عدد فواتير خدمة واحدة.</span></li><li><strong>Ask one question per bill: did the service happen at all? If no, it is billing for services not rendered. If yes, ask how it was coded - and how many bills it became.</strong> <span class="ar">في كل فاتورة اسأل: الخدمة حصلت أصلاً؟ ولو لأ، يبقى فوترة خدمات لم تُقدَّم. ولو أيوه، اسأل اترمّزت إزاي — وبقت كام فاتورة.</span></li><li><strong>Do the numbers yourself.</strong> <span class="ar">المثال العملي في الآخر احسبه بإيدك قبل ما تبص على الحل — خصوصاً الـ 40 تحليل اللي اتفوترت بـ 2,500 للواحد وعمرها ما اتعملت، والـ 60 جلسة اللي قيمتها 800 واتفوترت بـ 2,000، والـ 30 إجراء اللي سعره كحزمة 5,000 واتفكك لـ 8,000.</span></li><li><strong>Answer the 7 questions last.</strong> <span class="ar">الأسئلة في آخر الملف، وكل سؤال مربوط بجزء من الشرح — لو غلطت في سؤال، ارجع للجزء بتاعه واقرأه تاني.</span></li>
+</ol>
+
+
+
+
+<h3>Contents - المحتويات</h3>
+<table class="toc">
+<tr><th>Part</th><th>الجزء</th></tr>
+<tr><td>1. What Health Care Fraud is - and what it is not</td><td class="ar">يعني إيه احتيال الرعاية الصحية — وإيه الفرق بينه وبين باقي أنواع الاحتيال</td></tr><tr><td>2. Why it happens: the Fraud Triangle</td><td class="ar">ليه بيحصل: مثلث الاحتيال</td></tr><tr><td>3. The four families at a glance, then each one in depth</td><td class="ar">العائلات الأربعة في لمحة، وبعدين كل واحدة بالتفصيل</td></tr><tr><td>How it is detected: the red-flag master list</td><td class="ar">إزاي بتتكشف: قائمة العلامات التحذيرية الرئيسية</td></tr><tr><td>4. Protection: the health care toolkit</td><td class="ar">الحماية: أدوات الرعاية الصحية</td></tr><tr><td>5. Worked example with numbers</td><td class="ar">مثال عملي بالأرقام</td></tr><tr><td>6. Exam traps</td><td class="ar">فخاخ الامتحان</td></tr><tr><td>7. Seven practice questions with explained answers</td><td class="ar">7 أسئلة تدريب بإجابات مشروحة</td></tr><tr><td>8. Glossary (English - Arabic)</td><td class="ar">قاموس المصطلحات</td></tr><tr><td>Final Self-Check</td><td class="ar">اختبار أخير لنفسك</td></tr>
+</table>
+<p class="small">Aligned to the ACFE CFE curriculum structure (June 2026 update): Section 1 covers fraud schemes, and Health Care Fraud is Domain 14 - 3% - ~4 questions. English terminology is kept in English throughout, exactly as it appears in the exam.</p>
+
+
+
+
+<h2>1. What Health Care Fraud Is</h2>
+<p><strong>Definition. Health Care Fraud</strong> is fraud against health programs and insurers: billing for services not rendered, upcoding to more expensive codes, unbundling, and kickbacks for patient referrals in the medical sector. The clinic or provider bills for a service - a test, a session, a procedure - and the health program or the insurer pays for it. The fraud is in the bill.</p>
+<p class="ar">التعريف: <strong>احتيال الرعاية الصحية (Health Care Fraud)</strong> هو احتيال ضد البرامج الصحية وشركات التأمين: فوترة خدمات لم تُقدَّم، أو الترميز الأعلى (Upcoding) لرموز أغلى، أو تفكيك الخدمات (Unbundling)، وعمولات مقابل إحالات مرضى في القطاع الطبي. والعيادة أو مقدم الخدمة بيفوتر خدمة — تحليل، أو جلسة، أو إجراء — والبرنامج الصحي أو شركة التأمين بتدفع تمنها. والاحتيال في الفاتورة.</p>
+<h3>The two facts that define this domain - حقيقتان بيحددوا ده الدومين ده</h3>
+<p><strong>First: the payer never sees the patient.</strong> The health program or the insurer was not in the examination room. It pays on the strength of a code on a bill, a line in a medical record, and the provider&#x27;s own words. That is why health care fraud is a billing fraud: whoever controls the codes controls the payment.</p>
+<p class="ar">أولاً: <strong>اللي بيدفع عمره ما شاف المريض.</strong> والبرنامج الصحي أو شركة التأمين ماكانوش في أوضة الكشف. وهما بيدفعوا بناءً على كود في فاتورة، وسطر في سجل طبي، وكلام مقدم الخدمة نفسه. وعشان كده احتيال الرعاية الصحية هو احتيال فوترة: اللي بيتحكم في الأكواد بيتحكم في الدفع.</p>
+<p><strong>Second: the fraud is usually small per bill, and huge in volume.</strong> One upcoded session is a few hundred extra; one fictitious test is a few thousand. The money is in the repetition: the same code, billed for every patient, every day, for years. That is why the exam asks about billing patterns, not single bills.</p>
+<p class="ar">ثانياً: <strong>الاحتيال عادةً صغير في الفاتورة الواحدة، وضخم في الحجم.</strong> والجلسة المرمّزة أعلى بزيادة بضع مئات؛ والتحليل الوهمي الواحد بضع آلاف. والفلوس في التكرار: نفس الكود، بيتفوتر لكل مريض، كل يوم، لسنين. وعشان كده الامتحان بيسأل عن أنماط الفوترة، مش عن فاتورة واحدة.</p>
+
+
+
+
+<h3>Where this domain sits - مكان الدومين ده</h3>
+<p>Health care fraud is a small domain of Section 1 - <strong>3% of the section, about 4 of its 120 questions</strong> - and it is one of the exam&#x27;s most predictable domains, because almost every question turns on one line: upcoding or unbundling. It sits outside the Occupational Fraud Tree: the fraudster is usually a provider - a clinic, a doctor, a laboratory - stealing from a health program or an insurer, not an employee stealing from his organisation. And it is a sector domain: the same fraud looks different in a clinic, a hospital, and a laboratory, and the exam tests whether you can see the same scheme through the sector.</p>
+<p class="ar">احتيال الرعاية الصحية هو دومين صغير في القسم الأول — <strong>3% من القسم، حوالي 4 أسئلة من الـ 120 سؤال</strong> — وهو من أكتر دومينات الامتحان اللي ممكن تتوقعها، لأن كل سؤال تقريباً بيدور على خط واحد: ترميز أعلى ولا تفكيك خدمات. وهو برّه شجرة الاحتيال المهني: المحتال عادةً مقدم خدمة — عيادة، أو دكتور، أو معمل — بيسرق من برنامج صحي أو شركة تأمين، مش موظف بيسرق من منظمته. وهو دومين قطاعي: نفس الاحتيال شكله بيختلف في عيادة، ومستشفى، ومعمل، والامتحان بيختبر إذا كنت تقدر تشوف نفس المخطط من ورا القطاع.</p>
+<div class="trap"><strong>Exam trap No. 1:</strong> Upcoding needs a real service performed, coded higher. If the exam describes a test that was never performed at all, the family is billing for services not rendered, not upcoding. <span class="ar">الترميز الأعلى محتاج خدمة حقيقية اتقدمت، واترمّزت أعلى. ولو الامتحان وصف تحليل عمره ما اتعمل أصلاً، فالعائلة هي فوترة خدمات لم تُقدَّم، مش الترميز الأعلى.</span></div>
+<div class="trap"><strong>Exam trap No. 2:</strong> Unbundling splits one bundled procedure into several separate bills. If the exam describes one procedure billed as five steps, the family is unbundling, not upcoding. <span class="ar">تفكيك الخدمات بيقسّم إجراء واحد مضموم لعدة فواتير منفصلة. ولو الامتحان وصف إجراء واحد اتفوتر كخمس خطوات، فالعائلة هي تفكيك الخدمات، مش الترميز الأعلى.</span></div>
+
+
+
+
+<h2>What It Is Not: Health Care Fraud vs. the Neighbours</h2>
+<p>Most Domain 14 exam questions are classification questions. Learn these four boundaries cold.</p>
+<p class="ar">معظم أسئلة دومين 14 في الامتحان هي أسئلة تصنيف. احفظ الحدود الأربعة دي كويس.</p>
+<h3>Boundary 1: Upcoding vs. unbundling - the exam&#x27;s favourite line</h3>
+<p>Upcoding and unbundling both make one service pay more, but they do it in opposite ways. <strong>Upcoding</strong> changes the code of one service: a simple physical-therapy session is billed under the code of a comprehensive advanced session. <strong>Unbundling</strong> multiplies the number of bills for one service: a single bundled procedure is split into its steps, and each step is billed separately. Ask one question: did the number of bills change, or only the code? If only the code changed, it is upcoding. If one bill became several, it is unbundling.</p>
+<p class="ar">الترميز الأعلى وتفكيك الخدمات الاتنين بيخلّوا خدمة واحدة تدفع أكتر، بس بيعملوا كده بطريقتين عكس بعض. و<strong>الترميز الأعلى (Upcoding)</strong> بيغيّر كود خدمة واحدة: جلسة علاج طبيعي بسيطة بتتفوتر بكود جلسة شاملة متقدمة. و<strong>تفكيك الخدمات (Unbundling)</strong> بيضاعف عدد فواتير خدمة واحدة: إجراء واحد مضموم بيتفكك لخطواته، وكل خطوة بتتفوتر لوحدها. اسأل سؤال واحد: عدد الفواتير اتغيّر، ولا الكود بس؟ ولو الكود بس هو اللي اتغيّر، يبقى ترميز أعلى. ولو فاتورة واحدة بقت عدة فواتير، يبقى تفكيك خدمات.</p>
+<div class="trap"><strong>Exam trap No. 3:</strong> Upcoding changes the code of one service; unbundling multiplies the number of bills for one service. If the exam asks which family a scheme belongs to, count the bills: one bill with a higher code is upcoding, several bills for one procedure is unbundling. <span class="ar">الترميز الأعلى بيغيّر كود خدمة واحدة؛ وتفكيك الخدمات بيضاعف عدد فواتير خدمة واحدة. ولو الامتحان سأل المخطط بينتمي لأي عائلة، عدّ الفواتير: فاتورة واحدة بكود أعلى هي ترميز أعلى، وعدة فواتير لإجراء واحد هي تفكيك خدمات.</span></div>
+<h3>Boundary 2: Health care fraud (Domain 14) vs. insurance fraud (Domain 13)</h3>
+<p>Both steal from an insurer, but the document is different. In health care fraud the clinic bills for services it never rendered, or upcodes a cheap procedure into an expensive one - the fraud is in the bill, and the victim is a health program or an insurer. In insurance fraud the claimant files a claim for a loss - a car, a warehouse, a fire - and the fraud is in the claim. If the exam describes a clinic billing for a check-up that never happened, it is Domain 14. If it describes a driver claiming for injuries he never suffered, it is Domain 13.</p>
+<p class="ar">الاتنين بيسرقوا من شركة تأمين، بس المستند مختلف. وفي احتيال الرعاية الصحية العيادة بتفوتر خدمات عمرها ما اتقدمت، أو بتعلّي ترميز إجراء رخيص لإجراء غالي — والاحتيال في الفاتورة، والضحية هي برنامج صحي أو شركة تأمين. وفي احتيال التأمين المطالِب بيقدّم مطالبة عن خسارة — عربية، أو مخزن، أو حريق — والاحتيال في المطالبة. ولو الامتحان وصف عيادة بتفوتر كشف محصلش أصلاً، يبقى الدومين 14. ولو وصف سواق بيطالب بتعويض عن إصابات عمره ما اتصاب بيها، يبقى الدومين 13.</p>
+
+
+
+
+<h3>Boundary 3: A kickback vs. a legitimate referral fee</h3>
+<p>Not every payment for a referral is a kickback. A legitimate referral fee is disclosed, fixed, and paid for a service that is actually needed - and anti-kickback rules in government programs prohibit commissions for referring patients, even when the service itself is real and needed. A kickback is secret, paid per patient, and paid to buy the patient, not to pay for a service. Ask who is being paid, and for what: if a doctor is paid per patient he sends, and the payment is hidden, it is a kickback - even if every referred patient genuinely needed treatment.</p>
+<p class="ar">مش كل دفع مقابل إحالة هو عمولة. وعمولة الإحالة المشروعة معلنة، وثابتة، وبتتدفع مقابل خدمة محتاجاها فعلاً — وقواعد منع العمولات في البرامج الحكومية بتمنع العمولات مقابل إحالة المرضى، حتى لما الخدمة نفسها حقيقية ومحتاجاها. والعمولة (Kickback) سرية، وبتتدفع لكل مريض، وبتتدفع عشان تشتري المريض، مش عشان تدفع تمن خدمة. اسأل مين اللي بيتدفع له، وعلى إيه: ولو دكتور بيتدفع له لكل مريض بيبعته، والدفع مخفي، يبقى عمولة — حتى لو كل مريض اتحوّل كان محتاج العلاج فعلاً.</p>
+<div class="trap"><strong>Exam trap No. 4:</strong> A kickback is fraud even when the referred service was real and needed. If the exam describes a doctor paid per patient he refers to a clinic in a government program, the scheme is a kickback - the service being real does not make the payment lawful. <span class="ar">العمولة احتيال حتى لما الخدمة اللي اتحوّل لها المريض كانت حقيقية ومحتاجاها. ولو الامتحان وصف دكتور بيتدفع له لكل مريض بيحوّله لعيادة في برنامج حكومي، فالمخطط هو عمولة — وحقيقية الخدمة مش بتخلي الدفع قانوني.</span></div>
+<h3>Boundary 4: Billing for services not rendered vs. upcoding - did anything happen?</h3>
+<p>Both families overbill, but the line between them is whether anything happened at all. In billing for services not rendered, nothing happened: the test was never performed, the patient never came, the whole bill is fictitious. In upcoding, something happened - a simple session was performed - but it was coded as something bigger. Ask whether the patient was even there: if the patient never came, it is billing for services not rendered; if the patient came and got a simple session, it is upcoding.</p>
+<p class="ar">العائلتين الاتنين بيفوتروا زيادة، بس الخط بينهم هو هل حصل أي حاجة أصلاً ولا لأ. وفي فوترة خدمات لم تُقدَّم، محصلش أي حاجة: التحليل عمره ما اتعمل، والمريض عمره ما جه، والفاتورة كلها وهمية. وفي الترميز الأعلى، حصلت حاجة — جلسة بسيطة اتعملت — بس اترمّزت على إنها حاجة أكبر. اسأل هل المريض كان موجود أصلاً: ولو المريض مجاش أصلاً، يبقى فوترة خدمات لم تُقدَّم؛ ولو المريض جه وخد جلسة بسيطة، يبقى ترميز أعلى.</p>
+
+
+
+
+<h2>2. Why It Happens: The Fraud Triangle</h2>
+<p>Health care fraud is usually committed by people who are not stealing from an employer - clinics, doctors, laboratories who sell their access to the bill. Their triangle looks different from the borrower&#x27;s, and the exam expects you to see why.</p>
+<p class="ar">احتيال الرعاية الصحية غالباً بيرتكبه ناس مش بيسرقوا من صاحب عمل — عيادات، ودكاترة، ومعامل بيبيعوا وصولهم للفاتورة. ومثلثهم شكله مختلف عن مثلث المقترض، والامتحان متوقع إنك تشوف ليه.</p>
+<h3><span class="num">1</span> Pressure / Incentive - الضغط والحافز</h3>
+<p>For the clinic the pressure is simple: <strong>every code is money.</strong> A simple session billed as a comprehensive one pays more than twice as much, and the difference is pure profit - no extra work, no extra staff, no extra risk. For the laboratory the pressure is the empty machine: a test that was never performed still bills in full. For the doctor the pressure is the referral: every patient he sends is a payment, and the payment repeats with every patient.</p>
+<p class="ar">عند العيادة الضغط بسيط: <strong>كل كود هو فلوس.</strong> والجلسة البسيطة اللي بتتفوتر كجلسة شاملة بتدفع أكتر من ضعف تمنها، والفرق هو ربح صافي — من غير شغل زيادة، ومن غير موظفين زيادة، ومن غير خطر زيادة. وعند المعمل الضغط هو الجهاز الفاضي: تحليل عمره ما اتعمل لسه بيتفوتر كامل. وعند الدكتور الضغط هو الإحالة: كل مريض بيبعته هو دفعة، والدفعة بتتكرر مع كل مريض.</p>
+<h3><span class="num">2</span> Opportunity - الفرصة</h3>
+<p>Opportunity in this domain has one name: <strong>a bill nobody checks twice.</strong> No single reviewer reads every bill: the codes arrive by computer, the medical record arrives from the clinic, and each line looks real on its own. No single patient remembers every test: the patient was treated months ago, and the bill lists codes he never saw. Add a code that can be raised by changing one digit, and a procedure that can be split by adding lines to a bill, and the opportunity is complete.</p>
+<p class="ar">الفرصة في الدومين ده ليها اسم واحد: <strong>فاتورة محدش بيفحصها مرتين.</strong> ومفيش مراجع واحد بيقرأ كل فاتورة: الأكواد بتوصل بالكمبيوتر، والسجل الطبي بيوصل من العيادة، وكل سطر شكله حقيقي لوحده. ومفيش مريض واحد فاكر كل تحليل: المريض اتعالج من شهور، والفاتورة فيها أكواد عمره ما شافها. وضيف كود ممكن يترفع بتغيير رقم واحد، وإجراء ممكن يتفكك بإضافة سطور لفاتورة، والفرصة كده بقت كاملة.</p>
+
+
+
+
+<h3><span class="num">3</span> Rationalization - التبرير</h3>
+<p>The health care fraudster&#x27;s rationalizations are practical, not emotional: <em>&quot;The program is rich - it will never miss it.&quot;</em> <em>&quot;Everybody codes up a little.&quot;</em> <em>&quot;The patient was treated, so I deserve the extra.&quot;</em> <em>&quot;The referral fee is just marketing.&quot;</em> Notice what is missing: nobody in the chain believes he is the criminal. The clinic blames the program, the doctor blames the clinic, the laboratory blames the codes - and the money moves on.</p>
+<p class="ar">تبريرات محتال الرعاية الصحية عملية، مش عاطفية: &quot;البرنامج غني — عمره ما هتحس بيها.&quot; و&quot;كل الناس بترمّز أعلى شوية.&quot; و&quot;المريض اتعالج، فأنا أستحق الزيادة.&quot; و&quot;عمولة الإحالة دي مجرد تسويق.&quot; ولاحظ إيه اللي ناقص: محدش في السلسلة شايف نفسه المجرم. والعيادة بتلوم البرنامج، والدكتور بيلوم العيادة، والمعمل بيلوم الأكواد — والفلوس بتكمل طريقها.</p>
+<div class="box"><strong>The Fraud Diamond</strong> adds a fourth element: <strong>Capability</strong> - the person must have the position, knowledge and confidence to carry the fraud out and keep it hidden. Health care fraud needs a modest capability: coding a simple session as a comprehensive one, splitting one procedure into five bills, writing a bill for a test that never happened. That is why the careful organiser is the most dangerous person in this domain - not the doctor with the patient, but the billing manager who knows how a code is paid. <span class="ar">ماسة الاحتيال بتضيف عنصر رابع: <strong>القدرة</strong> — لازم الشخص يكون عنده المنصب والمعرفة والثقة عشان ينفّذ الاحتيال ويخفيه. واحتيال الرعاية الصحية محتاج قدرة متواضعة: ترميز جلسة بسيطة على إنها شاملة، وتفكيك إجراء واحد لخمس فواتير، وكتابة فاتورة لتحليل عمره ما اتعمل. وعشان كده المنظّم الحريص هو أخطر شخص في الدومين ده — مش الدكتور اللي مع المريض، لكن مدير الفوترة اللي عارف الكود بيتدفع إزاي.</span></div>
+<div class="box"><strong>The bill is bigger than the service - or the service never happened.</strong> That is the signature of this domain. In theft the crime is taking the money; in health care fraud the crime is making a false bill look true. Remember that whenever the exam asks what the crime is: the fraud is not the treatment - it is the bill behind the treatment. <span class="ar"><strong>الفاتورة أكبر من الخدمة — أو الخدمة محصلتش أصلاً.</strong> دي بصمة الدومين ده. وفي السرقة الجريمة هي أخد الفلوس؛ وفي احتيال الرعاية الصحية الجريمة هي تخلي فاتورة كاذبة تبان حقيقية. وافتكر ده كل ما الامتحان يسألك إيه الجريمة: الاحتيال مش العلاج — الاحتيال هو الفاتورة اللي ورا العلاج.</span></div>
+
+
+
+
+<h2>3. The Four Families at a Glance - العائلات الأربعة في لمحة</h2>
+<p>Every health care fraud scheme in the CFE curriculum belongs to one of four families. Learn this table first; the next pages take each family apart.</p>
+<p class="ar">كل مخطط احتيال رعاية صحية في منهج CFE بينتمي لواحدة من أربع عائلات. احفظ الجدول ده الأول، والصفحات الجاية هتفكك كل عائلة لوحدها.</p>
+<table>
+<tr><th>#</th><th>Family<br>العائلة</th><th>What is false<br>إيه اللي كاذب</th><th>How the fraudster profits<br>المحتال بيكسب إزاي</th></tr>
+<tr><td>1</td><td><strong>Billing for services not rendered</strong><br>فوترة خدمات لم تُقدَّم</td><td>The service itself<br>الخدمة نفسها</td><td>Bills for a test or service that never happened<br>بيفوتر تحليل أو خدمة محصلتش أصلاً</td></tr>
+<tr><td>2</td><td><strong>Upcoding</strong><br>الترميز الأعلى</td><td>The code of the service<br>كود الخدمة</td><td>Codes a simple service as an expensive one<br>بيرمّز خدمة بسيطة على إنها غالية</td></tr>
+<tr><td>3</td><td><strong>Unbundling</strong><br>تفكيك الخدمات</td><td>The number of bills<br>عدد الفواتير</td><td>Splits one bundled procedure into several bills<br>بيفكك إجراء واحد مضموم لعدة فواتير</td></tr>
+<tr><td>4</td><td><strong>Kickbacks</strong><br>عمولات الإحالة</td><td>Why the patient came<br>المريض جه ليه</td><td>Pays per patient referred, then bills for them<br>بيدفع لكل مريض اتحوّل، وبعدين بيفوتر لهم</td></tr>
+</table>
+<p class="ar">العائلات الأربعة: (1) فوترة خدمات لم تُقدَّم — اللي كاذب هو الخدمة نفسها؛ و(2) الترميز الأعلى — اللي كاذب هو كود الخدمة؛ و(3) تفكيك الخدمات — اللي كاذب هو عدد الفواتير؛ و(4) العمولات — اللي كاذب هو المريض جه ليه.</p>
+<p>One more scheme sits beside the four families and the exam tests it with them: <strong>phantom billing</strong> - billing the same service twice, once under each of two codes, so the program pays for one visit two times. It is a cousin of unbundling: unbundling splits one procedure into its steps, phantom billing copies one service into two bills.</p>
+<p class="ar">وفي مخطط تاني قاعد جنب العائلات الأربعة والامتحان بيختبره معاهم: <strong>الفوترة الوهمية (Phantom Billing)</strong> — فوترة نفس الخدمة مرتين، مرة تحت كل كود من كودين، فالبرنامج بيدفع لزيارة واحدة مرتين. وهو قريب تفكيك الخدمات: تفكيك الخدمات بيقسّم إجراء واحد لخطواته، والفوترة الوهمية بتنسخ خدمة واحدة لفاتورتين.</p>
+
+
+
+
+<h2><span class="tag">FAMILY 1 OF 4</span></h2>
+<h2>Billing for Services Not Rendered - فوترة خدمات لم تُقدَّم</h2>
+<p><strong>Definition. Billing for services not rendered</strong> is submitting an entirely fictitious bill for a test or service that never happened. The patient never came, the test was never performed, the whole bill is false - not inflated, invented.</p>
+<p class="ar">التعريف: <strong>فوترة خدمات لم تُقدَّم (Billing for Services Not Rendered)</strong> هي تقديم فاتورة وهمية بالكامل لتحليل أو خدمة محصلتش أصلاً. والمريض مجاش، والتحليل ما اتعملش، والفاتورة كلها كاذبة — مش مضخّمة، مخترعة.</p>
+<h3>How billing for services not rendered works, step by step - بيشتغل إزاي خطوة بخطوة</h3>
+<ol>
+<li><strong>Pick a service that leaves no trace.</strong> A test with no sample, a consultation with no record, a session the patient cannot remember. The fraudster chooses services the payer cannot verify from the patient&#x27;s body.</li>
+<li><strong>Write the bill.</strong> The code is entered, the date is chosen, the patient&#x27;s name is copied from the register. The bill looks exactly like a real one - because the system that prints it is the real system.</li>
+<li><strong>File it with the real bills.</strong> The fictitious bill is mixed with genuine bills, so the reviewer who checks one bill finds it real - and stops checking.</li>
+<li><strong>Repeat it for every patient.</strong> The same test is billed for patients who never had it, month after month. The money is in the volume, not in any single bill.</li>
+</ol>
+<p class="ar">خطوات فوترة خدمات لم تُقدَّم: (1) اختار خدمة مبتسيبش أثر: تحليل من غير عينة، أو استشارة من غير سجل، أو جلسة المريض مش فاكرها. والمحتال بيختار خدمات اللي بيدفع ميقدرش يتحقق منها من جسم المريض. (2) اكتب الفاتورة: الكود بيتدخل، والتاريخ بيتختار، واسم المريض بيتنسخ من السجل. والفاتورة شكلها زي الحقيقية بالظبط — لأن النظام اللي بيطبعها هو النظام الحقيقي. (3) قدّمها مع الفواتير الحقيقية: الفاتورة الوهمية بتتخلط مع فواتير حقيقية، فالمراجع اللي بيفحص فاتورة واحدة بيلاقيها حقيقية — وبيبطل فحص. (4) كررها لكل مريض: نفس التحليل بيتفوتر لمرضى عمرهم ما عملوه، شهر ورا شهر. والفلوس في الحجم، مش في أي فاتورة لوحدها.</p>
+<div class="trap"><strong>Exam trap No. 5:</strong> Billing for a test that never happened is billing for services not rendered - the whole bill is false, not inflated. If the exam describes a clinic billing for a check-up that never happened, the family is billing for services not rendered, not upcoding. <span class="ar">فوترة تحليل محصلش أصلاً هي فوترة خدمات لم تُقدَّم — الفاتورة كلها كاذبة، مش مضخّمة. ولو الامتحان وصف عيادة بتفوتر كشف محصلش أصلاً، فالعائلة هي فوترة خدمات لم تُقدَّم، مش الترميز الأعلى.</span></div>
+<h3>Family 1 - Example: the forty tests that never happened - مثال: الأربعين تحليل اللي عمرهم ما اتعملوا</h3>
+<p>Al-Salam Clinic billed forty laboratory tests that were never performed, at 2,500 each, for employees of Cairo General Trading Co. The tests never happened - no samples, no results, no patients in the laboratory that day. The worked example follows the numbers: forty tests at 2,500 each is a loss of 100,000.</p>
+<p class="ar">عيادة السلام فوترت أربعين تحليل معمل عمرهم ما اتعملوا، بـ 2,500 للواحد، لموظفين شركة القاهرة العامة للتجارة. والتحاليل محصلتش — مفيش عينات، ومفيش نتائج، ومفيش مرضى في المعمل في اليوم ده. والمثال العملي بيتبع الأرقام: أربعين تحليل بـ 2,500 للواحد يعني خسارة 100,000.</p>
+
+
+
+
+<h2><span class="tag">FAMILY 2 OF 4</span></h2>
+<h2>Upcoding - الترميز الأعلى</h2>
+<p><strong>Definition. Upcoding</strong> is performing a basic service but coding it at a higher value than the one actually provided. The service happened - a simple session was performed - but the bill says a bigger, more expensive service happened.</p>
+<p class="ar">التعريف: <strong>الترميز الأعلى (Upcoding)</strong> هو تنفيذ خدمة أساسية بس ترميزها بقيمة أعلى من اللي اتقدمت فعلاً. والخدمة حصلت — جلسة بسيطة اتعملت — بس الفاتورة بتقول إن خدمة أكبر وأغلى حصلت.</p>
+<h3>How upcoding works, step by step - بيشتغل إزاي خطوة بخطوة</h3>
+<ol>
+<li><strong>Perform the simple service.</strong> A simple physical-therapy session, a quick examination, a basic test. The patient is genuinely treated, and the record genuinely shows a visit.</li>
+<li><strong>Choose the higher code.</strong> The comprehensive advanced session, the full examination, the extended test. The code is one digit away from the true one - and the difference is pure money.</li>
+<li><strong>Write the record to match the code.</strong> The notes are padded: the simple session is described as comprehensive, the quick examination as full. The record now agrees with the bill - and disagrees with what happened.</li>
+<li><strong>Repeat it for every patient.</strong> The same simple session is coded as comprehensive for every patient, every day. The clinic&#x27;s average billing rises far above its peers - and that is the red flag.</li>
+</ol>
+<p class="ar">خطوات الترميز الأعلى: (1) نفّذ الخدمة البسيطة: جلسة علاج طبيعي بسيطة، أو كشف سريع، أو تحليل أساسي. والمريض اتعالج فعلاً، والسجل فعلاً بيوثّق زيارة. (2) اختار الكود الأعلى: الجلسة الشاملة المتقدمة، أو الكشف الكامل، أو التحليل الموسّع. والكود على بعد رقم واحد من الكود الحقيقي — والفرق هو فلوس صافية. (3) اكتب السجل عشان يطابق الكود: الملاحظات بتتضخّم: الجلسة البسيطة بتتوصف على إنها شاملة، والكشف السريع على إنه كامل. والسجل دلوقتي موافق الفاتورة — ومخالف للي حصل. (4) كررها لكل مريض: نفس الجلسة البسيطة بتترمّز على إنها شاملة لكل مريض، كل يوم. ومتوسط فوترة العيادة بيرتفع فوق أقرانها بكتير — ودي العلامة التحذيرية.</p>
+<div class="trap"><strong>Exam trap No. 6:</strong> A clinic bills a simple physical-therapy session under the code of a comprehensive advanced session that was not performed: upcoding. Billing for a test that was never performed at all is billing for services not rendered. <span class="ar">عيادة بتفوتر جلسة علاج طبيعي بسيطة بكود جلسة شاملة متقدمة عمرها ما اتعملت: ترميز أعلى. وفوترة تحليل عمره ما اتعمل أصلاً هي فوترة خدمات لم تُقدَّم.</span></div>
+<h3>Family 2 - Example: the simple session billed as comprehensive - مثال: الجلسة البسيطة اللي اتفوترت على إنها شاملة</h3>
+<p>Al-Salam Clinic performed sixty simple physical-therapy sessions for employees of Cairo General Trading Co., worth 800 each - and billed every one of them as a comprehensive advanced session at 2,000 each. The sessions were real; the code was not. The worked example follows the numbers: sixty sessions, 1,200 extra on each, is a loss of 72,000.</p>
+<p class="ar">عيادة السلام نفّذت ستين جلسة علاج طبيعي بسيطة لموظفين شركة القاهرة العامة للتجارة، قيمتها 800 للواحدة — وفوترت كل واحدة منهم على إنها جلسة شاملة متقدمة بـ 2,000 للواحدة. والجلسات كانت حقيقية؛ والكود ماكانش. والمثال العملي بيتبع الأرقام: ستين جلسة، و1,200 زيادة على كل واحدة، يعني خسارة 72,000.</p>
+
+
+
+
+<h2><span class="tag">FAMILY 3 OF 4</span></h2>
+<h2>Unbundling - تفكيك الخدمات</h2>
+<p><strong>Definition. Unbundling</strong> is splitting a single bundled procedure into multiple, more expensive separate bills. The procedure happened once, as one bundle with one price - but the bill lists its steps as if each one were a separate procedure.</p>
+<p class="ar">التعريف: <strong>تفكيك الخدمات (Unbundling)</strong> هو تقسيم إجراء واحد مضموم لعدة فواتير منفصلة أغلى. والإجراء حصل مرة واحدة، كحزمة واحدة بسعر واحد — بس الفاتورة بتسرد خطواته كأن كل واحدة إجراء منفصل.</p>
+<h3>How unbundling works, step by step - بيشتغل إزاي خطوة بخطوة</h3>
+<ol>
+<li><strong>Perform the bundled procedure.</strong> One procedure, one price, one visit. The bundle exists precisely so the payer pays once for the whole thing.</li>
+<li><strong>Split it into its steps.</strong> The preparation, the procedure itself, the follow-up - each step is listed as a separate service with its own code and its own price.</li>
+<li><strong>Bill each step separately.</strong> The separate bills add up to far more than the bundle price. The payer sees several ordinary bills - and never sees that they are one procedure.</li>
+<li><strong>Repeat it for every procedure.</strong> The same bundle is split for every patient. The clinic&#x27;s billing volume rises - and no single bill looks wrong.</li>
+</ol>
+<p class="ar">خطوات تفكيك الخدمات: (1) نفّذ الإجراء المضموم: إجراء واحد، وسعر واحد، وزيارة واحدة. والحزمة موجودة بالظبط عشان اللي بيدفع يدفع مرة واحدة للكل. (2) فكّكه لخطواته: التحضير، والإجراء نفسه، والمتابعة — كل خطوة بتتسرد كخدمة منفصلة بكودها وسعرها. (3) فوتر كل خطوة لوحدها: الفواتير المنفصلة مجموعها أكتر بكتير من سعر الحزمة. واللي بيدفع بيشوف عدة فواتير عادية — وعمره ما بيشوف إنهم إجراء واحد. (4) كررها لكل إجراء: نفس الحزمة بتتفكك لكل مريض. وحجم فوترة العيادة بيرتفع — ومفيش فاتورة واحدة شكلها غلط.</p>
+<div class="trap"><strong>Exam trap No. 7:</strong> The bundle price is the price - splitting it is the fraud. If the exam describes a single bundled procedure billed as several separate steps, the family is unbundling, even if every step was genuinely performed. <span class="ar">سعر الحزمة هو السعر — وتفكيكها هو الاحتيال. ولو الامتحان وصف إجراء واحد مضموم اتفوتر كعدة خطوات منفصلة، فالعائلة هي تفكيك الخدمات، حتى لو كل خطوة اتنفذت فعلاً.</span></div>
+<h3>Family 3 - Example: the bundle that became five bills - مثال: الحزمة اللي بقت خمس فواتير</h3>
+<p>Al-Salam Clinic performed thirty bundled procedures for employees of Cairo General Trading Co., priced as one bundle at 5,000 each - and billed each one as separate steps totalling 8,000. The procedures were real; the split was not. The worked example follows the numbers: thirty procedures, 3,000 extra on each, is a loss of 90,000.</p>
+<p class="ar">عيادة السلام نفّذت تلاتين إجراء مضموم لموظفين شركة القاهرة العامة للتجارة، بسعر حزمة واحدة 5,000 للواحد — وفوترت كل واحد كخطوات منفصلة بمجموع 8,000. والإجراءات كانت حقيقية؛ والتفكيك ماكانش. والمثال العملي بيتبع الأرقام: تلاتين إجراء، و3,000 زيادة على كل واحد، يعني خسارة 90,000.</p>
+
+
+
+
+<h2><span class="tag">FAMILY 4 OF 4</span></h2>
+<h2>Kickbacks for Patient Referrals - عمولات مقابل إحالات المرضى</h2>
+<p><strong>Definition. A kickback</strong> is a commission paid or received for referring patients, which anti-kickback rules prohibit in government programs. The doctor who sends the patient is paid per patient - and the clinic then bills the program for every patient it bought.</p>
+<p class="ar">التعريف: <strong>العمولة (Kickback)</strong> هي عمولة بتتدفع أو بتتقبض مقابل إحالة مرضى، وقواعد منع العمولات بتمنعها في البرامج الحكومية. والدكتور اللي بيبعت المريض بيتدفع له لكل مريض — والعيادة بعدين بتفوتر البرنامج عن كل مريض اشترته.</p>
+<h3>How kickbacks work, step by step - بيشتغل إزاي خطوة بخطوة</h3>
+<ol>
+<li><strong>Agree the price per patient.</strong> The clinic and the referring doctor agree a fixed payment for every patient sent - 10,000 per patient, paid quietly, in cash or through a middleman.</li>
+<li><strong>Send the patients.</strong> The doctor refers patients who may not need the clinic at all - or who need a simpler, cheaper service. The referral is bought, not earned.</li>
+<li><strong>Bill the program.</strong> The clinic bills the health program for every referred patient, at full price. The program pays for patients it would never have paid for without the kickback.</li>
+<li><strong>Hide the payment.</strong> The kickback is disguised as a consultancy fee, a marketing payment, or a rent - anything except what it is: a payment for patients.</li>
+</ol>
+<p class="ar">خطوات العمولات: (1) اتفق على السعر لكل مريض: العيادة والدكتور المحوّل بيتفقوا على دفعة ثابتة لكل مريض بيتبعت — 10,000 للمريض، بتتدفع في السر، كاش أو عن طريق وسيط. (2) ابعت المرضى: الدكتور بيحوّل مرضى ممكن ميحتاجوش العيادة أصلاً — أو محتاجين خدمة أبسط وأرخص. والإحالة اتشترت، مش اتكسبت. (3) فوتر البرنامج: العيادة بتفوتر البرنامج الصحي عن كل مريض اتحوّل، بالسعر الكامل. والبرنامج بيدفع لمرضى عمره ما كان هيدفع لهم من غير العمولة. (4) اخفي الدفعة: العمولة بتتخفى كأتعاب استشارات، أو دفعة تسويق، أو إيجار — أي حاجة إلا اللي هي عليه فعلاً: دفعة مقابل مرضى.</p>
+<div class="trap"><strong>Exam trap No. 8:</strong> A kickback is paid for the referral, not for the service. If the exam describes a doctor paid per patient he refers to a clinic, the scheme is a kickback - even if every referred patient was genuinely treated. <span class="ar">العمولة بتتدفع مقابل الإحالة، مش مقابل الخدمة. ولو الامتحان وصف دكتور بيتدفع له لكل مريض بيحوّله لعيادة، فالمخطط هو عمولة — حتى لو كل مريض اتحوّل اتعالج فعلاً.</span></div>
+<h3>Family 4 - Example: the twelve patients who were bought - مثال: الاتناشر مريض اللي اتشتروا</h3>
+<p>Al-Salam Clinic paid a referring doctor 10,000 for each of twelve patients he sent - 120,000 in kickbacks - and then billed the health insurer 15,000 for each of those patients. The patients were treated; the referrals were bought. The worked example follows the numbers: twelve patients at 15,000 each is a loss of 180,000 to the insurer.</p>
+<p class="ar">عيادة السلام دفعت لدكتور محوّل 10,000 عن كل واحد من اتناشر مريض بعتهم — 120,000 عمولات — وبعدين فوترت شركة التأمين الصحي 15,000 عن كل مريض منهم. والمرضى اتعالجوا؛ والإحالات اتشترت. والمثال العملي بيتبع الأرقام: اتناشر مريض بـ 15,000 للواحد يعني خسارة 180,000 لشركة التأمين.</p>
+
+
+
+
+<h2>How It Is Detected: The Red-Flag Master List - إزاي بتتكشف: قائمة العلامات التحذيرية الرئيسية</h2>
+<p>Detection in this domain comes from three places: the bill, the provider, and the pattern. No single flag proves fraud - but several flags together, in the same clinic and the same month, are a reason to investigate. Read them in three groups.</p>
+<p class="ar">الكشف في الدومين ده بييجي من تلات أماكن: الفاتورة، ومقدم الخدمة، والنمط. ومفيش علامة واحدة بتثبت الاحتيال — بس عدة علامات مع بعض، في نفس العيادة ونفس الشهر، هي سبب للتحقيق. واقراهم في تلات مجموعات.</p>
+<h3>In the bill - في الفاتورة</h3>
+<ul>
+<li><strong>Every patient billed at the highest code</strong> - the same comprehensive session for every patient, whatever the patient needed.</li>
+<li><strong>One procedure billed as several steps</strong> - the separate bills add up to far more than the bundle price.</li>
+<li><strong>Services the patient does not remember</strong> - a test billed for a patient who never had it.</li>
+<li><strong>The same service billed twice</strong> - once under each of two codes, so the program pays for one visit two times.</li>
+</ul>
+<p class="ar">في الفاتورة: كل مريض بيتفوتر بأعلى كود — نفس الجلسة الشاملة لكل مريض، مهما كان المريض محتاج إيه. وإجراء واحد بيتفوتر كعدة خطوات — الفواتير المنفصلة مجموعها أكتر بكتير من سعر الحزمة. وخدمات المريض مش فاكرها — تحليل اتفوتر لمريض عمره ما عمله. ونفس الخدمة بتتفوتر مرتين — مرة تحت كل كود من كودين، فالبرنامج بيدفع لزيارة واحدة مرتين.</p>
+<div class="trap"><strong>Exam trap No. 9:</strong> A provider whose average billing is far above his peers is a red flag - and patients who do not remember the billed services are the proof. If the exam describes a clinic whose billing is far above its peers, the insurer investigates - it does not pay at once. <span class="ar">مقدم خدمة متوسط فوترته أعلى بكتير من أقرانه هو علامة تحذيرية — والمرضى اللي مش فاكرين الخدمات اللي اتفوترت هم الدليل. ولو الامتحان وصف عيادة فوترتها أعلى بكتير من أقرانها، فشركة التأمين بتحقق — مش بتدفع على طول.</span></div>
+<h3>In the provider - في مقدم الخدمة</h3>
+<ul>
+<li><strong>Average billing far above his peers</strong> - the same clinic, the same patients, twice the billing of the clinic next door.</li>
+<li><strong>A daily service volume beyond human capacity</strong> - one physiotherapist billed eighty sessions in a single day, at thirty minutes each: forty hours of work in one day, which cannot happen.</li>
+<li><strong>Referrals that only go one way</strong> - every patient from one doctor, and that doctor is paid for each one.</li>
+<li><strong>Pressure for fast payment</strong> - the clinic pushes for payment before the reviewer visits.</li>
+</ul>
+<p class="ar">في مقدم الخدمة: متوسط فوترة أعلى بكتير من أقرانه — نفس العيادة، ونفس المرضى، وضعف فوترة العيادة اللي جنبها. وحجم خدمات يومي فوق القدرة البشرية — أخصائي علاج طبيعي واحد فوتر تمانين جلسة في يوم واحد، بـ تلاتين دقيقة للواحدة: أربعين ساعة شغل في يوم واحد، وده مستحيل. وإحالات بتمشي في اتجاه واحد بس — كل مريض من دكتور واحد، والدكتور ده بيتدفع له عن كل واحد. وضغط للدفع السريع — العيادة بتضغط للدفع قبل ما المراجع يزورها.</p>
+
+
+
+
+
+<h3>In the pattern - في النمط</h3>
+<ul>
+<li><strong>The same code for every patient</strong> - whatever the diagnosis, the bill is always the comprehensive session.</li>
+<li><strong>The same patients, billed every month</strong> - the same names, the same tests, month after month, whether the patient came or not.</li>
+<li><strong>Billing that jumps when the code changes</strong> - the clinic&#x27;s revenue rises the month a new, higher code appears, with no new patients and no new staff.</li>
+</ul>
+<p class="ar">في النمط: نفس الكود لكل مريض — مهما كان التشخيص، الفاتورة دايماً الجلسة الشاملة. ونفس المرضى، بيتفوتروا كل شهر — نفس الأسماء، ونفس التحاليل، شهر ورا شهر، سواء المريض جه أو مجاش. وفوترة بتقفز لما الكود بيتغيّر — إيراد العيادة بيرتفع في الشهر اللي بيظهر فيه كود جديد أعلى، من غير مرضى جداد ومن غير موظفين جداد.</p>
+
+
+
+
+<h2>4. Protection: The Health Care Toolkit - الحماية: أدوات الرعاية الصحية</h2>
+<p>Protection in this domain is the payer&#x27;s job and the patient&#x27;s job together, and the law gives the health system three duties: check the bill, check the provider, and check the pattern. The toolkit has two halves: what is done before the bill is paid, and what is done when the bill arrives.</p>
+<p class="ar">الحماية في الدومين ده هي شغل اللي بيدفع وشغل المريض مع بعض، والقانون بيدّي النظام الصحي تلات واجبات: افحص الفاتورة، وافحص مقدم الخدمة، وافحص النمط. وأدوات الحماية ليها نصين: اللي بيتعمل قبل ما الفاتورة تتدفع، واللي بيتعمل لما الفاتورة بتوصل.</p>
+<h3>Before the bill is paid: verify the service - قبل ما الفاتورة تتدفع: تحقق من الخدمة</h3>
+<p><strong>Compare the provider with his peers</strong> before the money moves: a clinic whose average billing is far above its peers is investigated first, not paid first. <strong>Ask the patient</strong> whether the billed service happened: the patient is the witness, and a patient who does not remember the service is the proof. <strong>Check the volume against human capacity:</strong> eighty sessions in one day, at thirty minutes each, is forty hours - no single physiotherapist can do it.</p>
+<p class="ar">قارن مقدم الخدمة بأقرانه قبل ما الفلوس تتحرك: عيادة متوسط فوترتها أعلى بكتير من أقرانها بتتحقق معاها الأول، مش بتتدفع لها الأول. واسأل المريض هل الخدمة اللي اتفوترت حصلت: المريض هو الشاهد، والمريض اللي مش فاكر الخدمة هو الدليل. وافحص الحجم مقابل القدرة البشرية: تمانين جلسة في يوم واحد، بـ تلاتين دقيقة للواحدة، يعني أربعين ساعة — مفيش أخصائي علاج طبيعي واحد يقدر يعمل كده.</p>
+<h3>When the bill arrives: verify the pattern - لما الفاتورة بتوصل: تحقق من النمط</h3>
+<p><strong>Analyse the billing pattern, not only the bill:</strong> search the codes, the patients and the volumes across past bills - a clinic is found in the database, not at the examination room. <strong>Audit the medical records:</strong> the record must agree with the bill, and the record must agree with what the patient remembers. <strong>Follow the referrals:</strong> a doctor who sends every patient to one clinic, and is paid for each one, is a kickback - and the payments must be disclosed. <strong>Protect the whistleblower:</strong> the nurse or the clerk who reports the padded bills is the best detection control in the whole domain.</p>
+<p class="ar">حلّل نمط الفوترة، مش الفاتورة بس: دوّر على الأكواد والمرضى والأحجام عبر الفواتير اللي فاتت — العيادة بتتكشف في قاعدة البيانات، مش في أوضة الكشف. وراجع السجلات الطبية: السجل لازم يوافق الفاتورة، والسجل لازم يوافق اللي المريض فاكره. وتتبّع الإحالات: دكتور بيبعت كل مريض لعيادة واحدة، وبيتدفع له عن كل واحد، هو عمولة — والدفعات لازم تتعلن. واحمِ المُبلِّغ: الممرضة أو الموظف اللي بيبلّغ عن الفواتير المضخّمة هو أفضل ضابط كشف في الدومين كله.</p>
+<div class="trap"><strong>Exam trap No. 10:</strong> Verify the service happened before the money moves - the patient is the witness. If the exam describes a patient who does not remember the billed service, the bill is investigated, not paid. <span class="ar">تحقق إن الخدمة حصلت قبل ما الفلوس تتحرك — المريض هو الشاهد. ولو الامتحان وصف مريض مش فاكر الخدمة اللي اتفوترت، فالفاتورة بتتحقق، مش بتتدفع.</span></div>
+<div class="box"><strong>The golden rule of this domain: verify the service, not the provider.</strong> The clinic looks busy, the codes look real, the record looks complete - and none of that proves the service happened. Check the service against the patient, check the codes against the peers, and check the volume against human capacity. In health care fraud, the service is the evidence - and the evidence is checked before the money moves, not after it is gone. <span class="ar"><strong>القاعدة الذهبية للدومين ده: تحقق من الخدمة، مش من مقدم الخدمة.</strong> والعيادة شكلها مشغولة، والأكواد شكلها حقيقية، والسجل شكله كامل — ومفيش حاجة من ده بتثبت إن الخدمة حصلت. وافحص الخدمة مقابل المريض، وافحص الأكواد مقابل الأقران، وافحص الحجم مقابل القدرة البشرية. وفي احتيال الرعاية الصحية، الخدمة هي الدليل — والدليل بيتفحص قبل ما الفلوس تتحرك، مش بعد ما تروح.</span></div>
+
+
+
+
+<h2>5. Worked Example with Numbers - مثال عملي بالأرقام</h2>
+<p>Al-Salam Clinic is an illustrative clinic designed for this file. The worked example below has four separate illustrative cases by the same clinic against the same health insurer, which covers the employees of Cairo General Trading Co. (an illustrative company): tests billed but never performed, simple sessions upcoded, a bundled procedure unbundled, and patients bought with kickbacks. All figures are illustrative.</p>
+<p class="ar">عيادة السلام هي عيادة توضيحية صُممت للملف ده. والمثال العملي اللي تحت فيه أربع حالات توضيحية منفصلة من نفس العيادة ضد نفس شركة التأمين الصحي، اللي بتغطي موظفين شركة القاهرة العامة للتجارة (شركة توضيحية): تحاليل اتفوترت وعمرها ما اتعملت، وجلسات بسيطة اترمّزت أعلى، وإجراء مضموم اتفكك، ومرضى اتشتروا بعمولات. وكل الأرقام توضيحية.</p>
+<h3>Case 1 - Billing for services not rendered: the forty tests that never happened - الحالة الأولى — فوترة خدمات لم تُقدَّم: الأربعين تحليل اللي عمرهم ما اتعملوا</h3>
+<p>The clinic billed forty laboratory tests that were never performed, at 2,500 each. No samples were taken, no results were produced, and no patients were in the laboratory on those days.</p>
+<p class="ar">العيادة فوترت أربعين تحليل معمل عمرهم ما اتعملوا، بـ 2,500 للواحد. ومفيش عينات اتاخدت، ومفيش نتائج طلعت، ومفيش مرضى كانوا في المعمل في الأيام دي.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Tests billed but never performed</td><td>40</td><td>2,500 billed per test</td></tr>
+<tr><td>Loss from the fictitious tests</td><td><strong>100,000</strong></td><td>40 x 2,500</td></tr>
+</table>
+<p>The whole bill was false: nothing was performed, so nothing was owed - every pound billed was a loss.</p>
+<p class="ar">الفاتورة كلها كانت كاذبة: محصلش أي حاجة، فمفيش أي حاجة مستحقة — وكل جنيه اتفوتر كان خسارة.</p>
+<h3>Case 2 - Upcoding: the simple session billed as comprehensive - الحالة الثانية — الترميز الأعلى: الجلسة البسيطة اللي اتفوترت على إنها شاملة</h3>
+<p>The clinic performed sixty simple physical-therapy sessions, worth 800 each, and billed every one of them as a comprehensive advanced session at 2,000 each. The sessions were real; the code was not.</p>
+<p class="ar">العيادة نفّذت ستين جلسة علاج طبيعي بسيطة، قيمتها 800 للواحدة، وفوترت كل واحدة منهم على إنها جلسة شاملة متقدمة بـ 2,000 للواحدة. والجلسات كانت حقيقية؛ والكود ماكانش.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Simple sessions actually performed</td><td>60</td><td>800 per session</td></tr>
+<tr><td>Value of the sessions performed</td><td>48,000</td><td>60 x 800</td></tr>
+<tr><td>Value billed (comprehensive code)</td><td>120,000</td><td>60 x 2,000 - 250.0% of the performed value</td></tr>
+<tr><td>Extra loss from the upcoding</td><td><strong>72,000</strong></td><td>1,200 extra per session</td></tr>
+</table>
+
+
+
+
+<h3>Case 3 - Unbundling: the bundle that became several bills - الحالة الثالثة — تفكيك الخدمات: الحزمة اللي بقت عدة فواتير</h3>
+<p>The clinic performed thirty bundled procedures, priced as one bundle at 5,000 each - and billed each one as separate steps totalling 8,000. The procedures were real; the split was not.</p>
+<p class="ar">العيادة نفّذت تلاتين إجراء مضموم، بسعر حزمة واحدة 5,000 للواحد — وفوترت كل واحد كخطوات منفصلة بمجموع 8,000. والإجراءات كانت حقيقية؛ والتفكيك ماكانش.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Bundled procedures performed</td><td>30</td><td>5,000 per bundle</td></tr>
+<tr><td>Value as bundles</td><td>150,000</td><td>30 x 5,000</td></tr>
+<tr><td>Value billed as separate steps</td><td>240,000</td><td>30 x 8,000 - 160.0% of the bundle price</td></tr>
+<tr><td>Extra loss from the unbundling</td><td><strong>90,000</strong></td><td>3,000 extra per procedure</td></tr>
+</table>
+<h3>Case 4 - Kickbacks: the twelve patients who were bought - الحالة الرابعة — العمولات: الاتناشر مريض اللي اتشتروا</h3>
+<p>The clinic paid a referring doctor 10,000 for each of twelve patients he sent - 120,000 in kickbacks - and then billed the health insurer 15,000 for each of those patients. The kickbacks are the clinic&#x27;s cost of buying the patients; the insurer&#x27;s loss is the bills.</p>
+<p class="ar">العيادة دفعت لدكتور محوّل 10,000 عن كل واحد من اتناشر مريض بعتهم — 120,000 عمولات — وبعدين فوترت شركة التأمين الصحي 15,000 عن كل مريض منهم. والعمولات هي تكلفة العيادة لشرا المرضى؛ وخسارة شركة التأمين هي الفواتير.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Patients referred for a kickback</td><td>12</td><td>10,000 kickback per patient</td></tr>
+<tr><td>Kickbacks paid by the clinic</td><td>120,000</td><td>The clinic&#x27;s cost, not the insurer&#x27;s loss</td></tr>
+<tr><td>Bills for the referred patients</td><td><strong>180,000</strong></td><td>12 x 15,000 - the insurer&#x27;s loss</td></tr>
+</table>
+
+
+
+
+
+<h3>All four cases together - الأربع حالات مع بعض</h3>
+<table>
+<tr><th>Case<br>الحالة</th><th>Loss<br>الخسارة</th><th>Share of the total<br>نصيبها من الإجمالي</th></tr>
+<tr><td>Services not rendered (fictitious tests)</td><td>100,000</td><td>23% of 442,000</td></tr>
+<tr><td>Upcoding (simple sessions as comprehensive)</td><td>72,000</td><td>16% of 442,000</td></tr>
+<tr><td>Unbundling (one bundle as several bills)</td><td>90,000</td><td>20% of 442,000</td></tr>
+<tr><td>Kickbacks (bills for bought patients)</td><td>180,000</td><td>41% of 442,000</td></tr>
+<tr><td><strong>Total health care fraud</strong></td><td><strong>442,000</strong></td><td>100.0%</td></tr>
+</table>
+<p>The kickback case was the largest loss - more than forty per cent of the total - because it bought the patients themselves: every patient the kickback bought became another bill. The fictitious tests were the simplest fraud, and the upcoding was the hardest to see, because the sessions were real.</p>
+<p class="ar">حالة العمولات كانت أكبر خسارة — أكتر من أربعين في المية من الإجمالي — لأنها اشترت المرضى نفسهم: كل مريض اشترته العمولة بقى فاتورة تانية. والتحاليل الوهمية كانت أبسط احتيال، والترميز الأعلى كان أصعب واحد يتشاف، لأن الجلسات كانت حقيقية.</p>
+<div class="box"><strong>Recompute it yourself.</strong> Case 1: forty tests billed at 2,500 each and never performed - the loss is 100,000. Case 2: sixty simple sessions worth 800 each were performed, so the performed value is 48,000, and they were billed at 2,000 each, so the billed value is 120,000 - the billed value is 250.0% of the performed value - and the extra loss is 72,000, which is 1,200 extra per session. Case 3: thirty bundled procedures at 5,000 each are worth 150,000 as bundles, and they were billed as separate steps at 8,000 each, so the billed value is 240,000 - the unbundled value is 160.0% of the bundle price - and the extra loss is 90,000, which is 3,000 extra per procedure. Case 4: twelve patients were referred for a kickback of 10,000 each, so the kickbacks paid were 120,000, and the bills for those patients were 15,000 each, so the insurer&#x27;s loss is 180,000. All four cases together: 100,000 + 72,000 + 90,000 + 180,000 = 442,000. If any number does not add up for you, re-read the tables - the arithmetic is the investigation. <span class="ar">احسبها بنفسك: الحالة الأولى: أربعين تحليل اتفوترت بـ 2,500 للواحد وعمرها ما اتعملت — فالخسارة 100,000. والحالة الثانية: ستين جلسة بسيطة قيمتها 800 للواحدة اتنفذت، فقيمة المنفذ 48,000، واتفوترت بـ 2,000 للواحدة، فقيمة المفوتر 120,000 — والقيمة المفوترة هي 250.0% من القيمة المنفذة — والخسارة الزيادة 72,000، وهي 1,200 زيادة لكل جلسة. والحالة الثالثة: تلاتين إجراء مضموم بـ 5,000 للواحد قيمتهم كحزم 150,000، واتفوتروا كخطوات منفصلة بـ 8,000 للواحد، فقيمة المفوتر 240,000 — والقيمة المفككة هي 160.0% من سعر الحزمة — والخسارة الزيادة 90,000، وهي 3,000 زيادة لكل إجراء. والحالة الرابعة: اتناشر مريض اتحوّلوا بعمولة 10,000 للواحد، فالعمولات المدفوعة كانت 120,000، وفواتير المرضى دول كانت 15,000 للواحد، فخسارة شركة التأمين هي 180,000. والأربع حالات مع بعض: 100,000 زائد 72,000 زائد 90,000 زائد 180,000 تساوي 442,000. ولو أي رقم مظبطش معاك، ارجع اقرأ الجداول — الحساب هو التحقيق.</span></div>
+
+
+
+
+<h2>Exam Traps - فخاخ الامتحان</h2>
+<p>Every trap below is also called out inline in the explanation with the same number - if you meet a trap in a question, find its number here and re-read the matching section.</p>
+<p class="ar">كل فخ من الفخاخ دي متذكر في الشرح بنفس الرقم — لو قابلت فخ في سؤال، دوّر على رقمه هنا وارجع اقرأ الجزء بتاعه.</p>
+<ol start="1">
+<li><strong>Trap 1:</strong> Upcoding needs a real service performed, coded higher. If the exam describes a test that was never performed at all, the family is billing for services not rendered, not upcoding. <span class="ar">الترميز الأعلى محتاج خدمة حقيقية اتقدمت، واترمّزت أعلى. ولو الامتحان وصف تحليل عمره ما اتعمل أصلاً، فالعائلة هي فوترة خدمات لم تُقدَّم، مش الترميز الأعلى.</span></li><li><strong>Trap 2:</strong> Unbundling splits one bundled procedure into several separate bills. If the exam describes one procedure billed as five steps, the family is unbundling, not upcoding. <span class="ar">تفكيك الخدمات بيقسّم إجراء واحد مضموم لعدة فواتير منفصلة. ولو الامتحان وصف إجراء واحد اتفوتر كخمس خطوات، فالعائلة هي تفكيك الخدمات، مش الترميز الأعلى.</span></li><li><strong>Trap 3:</strong> Upcoding changes the code of one service; unbundling multiplies the number of bills for one service. If the exam asks which family a scheme belongs to, count the bills: one bill with a higher code is upcoding, several bills for one procedure is unbundling. <span class="ar">الترميز الأعلى بيغيّر كود خدمة واحدة؛ وتفكيك الخدمات بيضاعف عدد فواتير خدمة واحدة. ولو الامتحان سأل المخطط بينتمي لأي عائلة، عدّ الفواتير: فاتورة واحدة بكود أعلى هي ترميز أعلى، وعدة فواتير لإجراء واحد هي تفكيك خدمات.</span></li><li><strong>Trap 4:</strong> A kickback is fraud even when the referred service was real and needed. If the exam describes a doctor paid per patient he refers to a clinic in a government program, the scheme is a kickback - the service being real does not make the payment lawful. <span class="ar">العمولة احتيال حتى لما الخدمة اللي اتحوّل لها المريض كانت حقيقية ومحتاجاها. ولو الامتحان وصف دكتور بيتدفع له لكل مريض بيحوّله لعيادة في برنامج حكومي، فالمخطط هو عمولة — وحقيقية الخدمة مش بتخلي الدفع قانوني.</span></li><li><strong>Trap 5:</strong> Billing for a test that never happened is billing for services not rendered - the whole bill is false, not inflated. If the exam describes a clinic billing for a check-up that never happened, the family is billing for services not rendered, not upcoding. <span class="ar">فوترة تحليل محصلش أصلاً هي فوترة خدمات لم تُقدَّم — الفاتورة كلها كاذبة، مش مضخّمة. ولو الامتحان وصف عيادة بتفوتر كشف محصلش أصلاً، فالعائلة هي فوترة خدمات لم تُقدَّم، مش الترميز الأعلى.</span></li>
+</ol>
+
+
+
+
+<h2>Exam Traps (continued) - فخاخ الامتحان (تكملة)</h2>
+<ol start="6">
+<li><strong>Trap 6:</strong> A clinic bills a simple physical-therapy session under the code of a comprehensive advanced session that was not performed: upcoding. Billing for a test that was never performed at all is billing for services not rendered. <span class="ar">عيادة بتفوتر جلسة علاج طبيعي بسيطة بكود جلسة شاملة متقدمة عمرها ما اتعملت: ترميز أعلى. وفوترة تحليل عمره ما اتعمل أصلاً هي فوترة خدمات لم تُقدَّم.</span></li><li><strong>Trap 7:</strong> The bundle price is the price - splitting it is the fraud. If the exam describes a single bundled procedure billed as several separate steps, the family is unbundling, even if every step was genuinely performed. <span class="ar">سعر الحزمة هو السعر — وتفكيكها هو الاحتيال. ولو الامتحان وصف إجراء واحد مضموم اتفوتر كعدة خطوات منفصلة، فالعائلة هي تفكيك الخدمات، حتى لو كل خطوة اتنفذت فعلاً.</span></li><li><strong>Trap 8:</strong> A kickback is paid for the referral, not for the service. If the exam describes a doctor paid per patient he refers to a clinic, the scheme is a kickback - even if every referred patient was genuinely treated. <span class="ar">العمولة بتتدفع مقابل الإحالة، مش مقابل الخدمة. ولو الامتحان وصف دكتور بيتدفع له لكل مريض بيحوّله لعيادة، فالمخطط هو عمولة — حتى لو كل مريض اتحوّل اتعالج فعلاً.</span></li><li><strong>Trap 9:</strong> A provider whose average billing is far above his peers is a red flag - and patients who do not remember the billed services are the proof. If the exam describes a clinic whose billing is far above its peers, the insurer investigates - it does not pay at once. <span class="ar">مقدم خدمة متوسط فوترته أعلى بكتير من أقرانه هو علامة تحذيرية — والمرضى اللي مش فاكرين الخدمات اللي اتفوترت هم الدليل. ولو الامتحان وصف عيادة فوترتها أعلى بكتير من أقرانها، فشركة التأمين بتحقق — مش بتدفع على طول.</span></li><li><strong>Trap 10:</strong> Verify the service happened before the money moves - the patient is the witness. If the exam describes a patient who does not remember the billed service, the bill is investigated, not paid. <span class="ar">تحقق إن الخدمة حصلت قبل ما الفلوس تتحرك — المريض هو الشاهد. ولو الامتحان وصف مريض مش فاكر الخدمة اللي اتفوترت، فالفاتورة بتتحقق، مش بتتدفع.</span></li>
+</ol>
+
+
+
+
+<h2>Practice Questions with Explained Answers - أسئلة تدريب بإجابات مشروحة</h2>
+<p>Answer each question before reading its explanation. Every question tests only what this file explained.</p>
+<p class="ar">جاوب كل سؤال قبل ما تقرأ شرحه. كل سؤال بيختبر اللي اتشرح في الملف ده بس.</p>
+<div class="q"><p><strong>Question 1.</strong> A clinic bills a procedure at a higher price than the one actually performed. The scheme is:</p><p class="ar">عيادة بتفوتر إجراء بسعر أعلى من اللي اتنفذ فعلاً. المخطط هو:</p><ol type="A"><li>Unbundling</li><li>Upcoding</li><li>Kickback</li><li>Lapping</li></ol><div class="ans"><strong>Answer: B) Upcoding</strong> Upcoding is billing at a higher code; unbundling is billing the steps of a single service separately. A kickback is a payment for referring patients, and lapping is a cash-receipts scheme from Domain 3. <span class="ar">الترميز الأعلى هو الفوترة بكود أعلى؛ وتفكيك الخدمات هو فوترة خطوات خدمة واحدة منفصلة. والعمولة هي دفعة مقابل إحالة مرضى، والترقيع (Lapping) هو مخطط مقبوضات نقدية من الدومين 3.</span></div></div>
+<div class="q"><p><strong>Question 2.</strong> A clinic bills a health program for a test that was never performed at all - no sample was taken and no result was produced. The scheme is:</p><p class="ar">عيادة بتفوتر برنامج صحي عن تحليل عمره ما اتعمل أصلاً — مفيش عينة اتاخدت ومفيش نتيجة طلعت. المخطط هو:</p><ol type="A"><li>Upcoding</li><li>Unbundling</li><li>Billing for services not rendered</li><li>Kickback</li></ol><div class="ans"><strong>Answer: C) Billing for services not rendered</strong> Nothing happened at all, so the whole bill is fictitious: billing for services not rendered. Upcoding needs a real service performed and coded higher; unbundling splits one procedure into several bills; a kickback is a payment for referrals. <span class="ar">محصلش أي حاجة أصلاً، فالفاتورة كلها وهمية: فوترة خدمات لم تُقدَّم. والترميز الأعلى محتاج خدمة حقيقية اتقدمت واترمّزت أعلى؛ وتفكيك الخدمات بيقسّم إجراء واحد لعدة فواتير؛ والعمولة هي دفعة مقابل إحالات.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 3.</strong> A clinic performs one bundled procedure priced at 5,000, and bills it as five separate steps totalling 8,000. The scheme is:</p><p class="ar">عيادة نفّذت إجراء واحد مضموم سعره 5,000، وفوترته كخمس خطوات منفصلة بمجموع 8,000. المخطط هو:</p><ol type="A"><li>Upcoding</li><li>Unbundling</li><li>Billing for services not rendered</li><li>Kickback</li></ol><div class="ans"><strong>Answer: B) Unbundling</strong> One procedure became several bills: unbundling. Upcoding changes the code of one service, not the number of bills; billing for services not rendered means nothing happened; a kickback is a payment for referring patients. <span class="ar">إجراء واحد بقى عدة فواتير: تفكيك خدمات. والترميز الأعلى بيغيّر كود خدمة واحدة، مش عدد الفواتير؛ وفوترة خدمات لم تُقدَّم معناها محصلش أي حاجة؛ والعمولة هي دفعة مقابل إحالة مرضى.</span></div></div>
+<div class="q"><p><strong>Question 4.</strong> A doctor receives 10,000 for every patient he refers to a clinic in a government program. The scheme is:</p><p class="ar">دكتور بيقبض 10,000 عن كل مريض بيحوّله لعيادة في برنامج حكومي. المخطط هو:</p><ol type="A"><li>Upcoding</li><li>Unbundling</li><li>Billing for services not rendered</li><li>Kickback</li></ol><div class="ans"><strong>Answer: D) Kickback</strong> A payment per patient referred is a kickback, which anti-kickback rules prohibit in government programs - even if every referred patient was genuinely treated. Upcoding and unbundling are billing schemes; billing for services not rendered means nothing happened. <span class="ar">دفعة لكل مريض اتحوّل هي عمولة، وقواعد منع العمولات بتمنعها في البرامج الحكومية — حتى لو كل مريض اتحوّل اتعالج فعلاً. والترميز الأعلى وتفكيك الخدمات هما مخططات فوترة؛ وفوترة خدمات لم تُقدَّم معناها محصلش أي حاجة.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 5.</strong> In the worked example, a clinic performed 60 simple physical-therapy sessions worth 800 each, and billed every one as a comprehensive advanced session at 2,000 each. How much was the extra loss from the upcoding?</p><p class="ar">في المثال العملي، عيادة نفّذت 60 جلسة علاج طبيعي بسيطة قيمتها 800 للواحدة، وفوترت كل واحدة على إنها جلسة شاملة متقدمة بـ 2,000 للواحدة. كانت الخسارة الزيادة من الترميز الأعلى كام؟</p><ol type="A"><li>48,000 - the value of the sessions performed</li><li>120,000 - the whole amount billed</li><li>72,000 - 1,200 extra per session</li><li>192,000</li></ol><div class="ans"><strong>Answer: C) 72,000 - 1,200 extra per session</strong> 2,000 billed minus 800 performed = 1,200 extra per session, and 60 x 1,200 = 72,000. The performed value was 48,000 and the billed value was 120,000, which is 250.0% of the performed value. <span class="ar">2,000 المفوتر ناقص 800 المنفذ تساوي 1,200 زيادة لكل جلسة، و60 في 1,200 تساوي 72,000. وقيمة المنفذ كانت 48,000 وقيمة المفوتر كانت 120,000، وهي 250.0% من قيمة المنفذ.</span></div></div>
+<div class="q"><p><strong>Question 6.</strong> In the worked example, a clinic performed 30 bundled procedures at 5,000 each, and billed each one as separate steps totalling 8,000. How much was the extra loss from the unbundling?</p><p class="ar">في المثال العملي، عيادة نفّذت 30 إجراء مضموم بـ 5,000 للواحد، وفوترت كل واحد كخطوات منفصلة بمجموع 8,000. كانت الخسارة الزيادة من تفكيك الخدمات كام؟</p><ol type="A"><li>150,000 - the value as bundles</li><li>240,000 - the whole amount billed</li><li>90,000 - 3,000 extra per procedure</li><li>390,000</li></ol><div class="ans"><strong>Answer: C) 90,000 - 3,000 extra per procedure</strong> 8,000 billed minus 5,000 bundle price = 3,000 extra per procedure, and 30 x 3,000 = 90,000. The unbundled value is 160.0% of the bundle price. <span class="ar">8,000 المفوتر ناقص 5,000 سعر الحزمة تساوي 3,000 زيادة لكل إجراء، و30 في 3,000 تساوي 90,000. والقيمة المفككة هي 160.0% من سعر الحزمة.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 7.</strong> One physiotherapist billed 80 sessions in a single day, at 30 minutes each. What does this prove?</p><p class="ar">أخصائي علاج طبيعي واحد فوتر 80 جلسة في يوم واحد، بـ 30 دقيقة للواحدة. ده بيثبت إيه؟</p><ol type="A"><li>The clinic is efficient - it treats many patients</li><li>The volume is beyond human capacity: 80 sessions at 30 minutes each is 40 hours in one day, which cannot happen</li><li>The sessions were upcoded</li><li>The sessions were unbundled</li></ol><div class="ans"><strong>Answer: B) The volume is beyond human capacity: 80 sessions at 30 minutes each is 40 hours in one day, which cannot happen</strong> 80 sessions x 30 minutes = 40 hours of work in one day, which no single physiotherapist can do - a daily service volume beyond human capacity, a red flag for billing for services not rendered. Upcoding and unbundling are about codes and bills, not about impossible volume. <span class="ar">80 جلسة في 30 دقيقة تساوي 40 ساعة شغل في يوم واحد، ومفيش أخصائي علاج طبيعي واحد يقدر يعمل كده — حجم خدمات يومي فوق القدرة البشرية، وعلامة تحذيرية لفوترة خدمات لم تُقدَّم. والترميز الأعلى وتفكيك الخدمات عن الأكواد والفواتير، مش عن حجم مستحيل.</span></div></div>
+
+
+
+
+<h2>Glossary (English - Arabic) - قاموس المصطلحات</h2>
+<table>
+<tr><th>Term</th><th>المصطلح</th><th>Meaning</th></tr>
+<tr><td><strong>Health care fraud</strong></td><td class="ar">احتيال الرعاية الصحية</td><td>Fraud against health programs and insurers through false billing.</td></tr><tr><td><strong>Billing for services not rendered</strong></td><td class="ar">فوترة خدمات لم تُقدَّم</td><td>Submitting an entirely fictitious bill for a service that never happened.</td></tr><tr><td><strong>Upcoding</strong></td><td class="ar">الترميز الأعلى (Upcoding)</td><td>Coding a performed service at a higher value than the one provided.</td></tr><tr><td><strong>Unbundling</strong></td><td class="ar">تفكيك الخدمات (Unbundling)</td><td>Splitting a single bundled procedure into multiple, more expensive bills.</td></tr><tr><td><strong>Kickback</strong></td><td class="ar">عمولة مقابل إحالة (Kickback)</td><td>A commission paid or received for referring patients.</td></tr><tr><td><strong>Referral</strong></td><td class="ar">إحالة</td><td>Sending a patient to another provider for treatment.</td></tr><tr><td><strong>Health program</strong></td><td class="ar">برنامج صحي</td><td>A government or public scheme that pays for health care.</td></tr><tr><td><strong>Insurer</strong></td><td class="ar">شركة التأمين</td><td>The company that sells the cover and pays the claims and bills.</td></tr><tr><td><strong>Provider</strong></td><td class="ar">مقدم خدمة</td><td>A clinic, doctor or laboratory that provides health care.</td></tr><tr><td><strong>Clinic</strong></td><td class="ar">عيادة</td><td>A medical facility that treats patients and bills for the treatment.</td></tr><tr><td><strong>Patient</strong></td><td class="ar">مريض</td><td>The person who receives the health care service.</td></tr><tr><td><strong>Medical code</strong></td><td class="ar">كود طبي</td><td>The code that identifies a service and sets its price.</td></tr><tr><td><strong>Procedure</strong></td><td class="ar">إجراء</td><td>A medical operation or treatment performed on a patient.</td></tr><tr><td><strong>Bundled procedure</strong></td><td class="ar">إجراء مضموم</td><td>A procedure priced as one bundle, not as separate steps.</td></tr><tr><td><strong>Comprehensive session</strong></td><td class="ar">جلسة شاملة</td><td>An advanced, expensive session code, often used in upcoding.</td></tr><tr><td><strong>Physical therapy</strong></td><td class="ar">علاج طبيعي</td><td>Treatment of injuries and movement problems by exercise and massage.</td></tr><tr><td><strong>Peer comparison</strong></td><td class="ar">مقارنة بالأقران</td><td>Comparing a provider&#x27;s billing with similar providers.</td></tr><tr><td><strong>Billing pattern</strong></td><td class="ar">نمط الفوترة</td><td>The shape of a provider&#x27;s bills over time: codes, volumes, patients.</td></tr>
+</table>
+
+
+
+
+<h2>Glossary (continued) - القاموس (تكملة)</h2>
+<table>
+<tr><th>Term</th><th>المصطلح</th><th>Meaning</th></tr>
+<tr><td><strong>Data analysis</strong></td><td class="ar">تحليل البيانات</td><td>Searching bills and records for patterns that point to fraud.</td></tr><tr><td><strong>Pre-payment review</strong></td><td class="ar">مراجعة قبل الدفع</td><td>Checking a bill before the money moves.</td></tr><tr><td><strong>Audit</strong></td><td class="ar">مراجعة / تدقيق</td><td>A detailed examination of bills and medical records.</td></tr><tr><td><strong>Whistleblower</strong></td><td class="ar">مُبلِّغ</td><td>A person inside the organisation who reports the fraud.</td></tr><tr><td><strong>Anti-kickback rules</strong></td><td class="ar">قواعد منع العمولات</td><td>Rules prohibiting commissions for referring patients in government programs.</td></tr><tr><td><strong>Government program</strong></td><td class="ar">برنامج حكومي</td><td>A health scheme run and paid for by the government.</td></tr><tr><td><strong>Reimbursement</strong></td><td class="ar">سداد / تعويض</td><td>The payment the program or insurer makes for a billed service.</td></tr><tr><td><strong>Service</strong></td><td class="ar">خدمة</td><td>A test, session or procedure provided to a patient.</td></tr><tr><td><strong>Examination</strong></td><td class="ar">كشف / فحص</td><td>A doctor&#x27;s examination of a patient.</td></tr><tr><td><strong>Test</strong></td><td class="ar">تحليل / اختبار</td><td>A laboratory test performed on a patient or a sample.</td></tr><tr><td><strong>Medical record</strong></td><td class="ar">سجل طبي</td><td>The written record of a patient&#x27;s treatment.</td></tr><tr><td><strong>Beneficiary</strong></td><td class="ar">مستفيد</td><td>A person covered by a health program.</td></tr><tr><td><strong>Overbilling</strong></td><td class="ar">فوترة زائدة</td><td>Billing more than the service performed is worth.</td></tr><tr><td><strong>Phantom billing</strong></td><td class="ar">الفوترة الوهمية (Phantom Billing)</td><td>Billing the same service twice under two different codes.</td></tr>
+</table>
+
+
+
+
+<h2>Final Self-Check - اختبار أخير لنفسك</h2>
+<p>Cover the file and answer these from memory. If you cannot answer one, go back to its section - do not guess and move on.</p>
+<p class="ar">غطي الملف وجاوب من ذاكرتك. لو معرفتش سؤال، ارجع للجزء بتاعه — متخمنش وتعدي.</p>
+<ol>
+<li>Name the four families of health care fraud, and say what is false in each one. <span class="ar">اذكر العائلات الأربعة لاحتيال الرعاية الصحية، وقول إيه اللي كاذب في كل واحدة.</span></li><li>Explain the difference between upcoding and unbundling in one sentence. <span class="ar">اشرح الفرق بين الترميز الأعلى وتفكيك الخدمات في جملة واحدة.</span></li><li>Explain the difference between billing for services not rendered and upcoding - and say which one means nothing happened at all. <span class="ar">اشرح الفرق بين فوترة خدمات لم تُقدَّم والترميز الأعلى — وقول أنهي واحد معناه محصلش أي حاجة أصلاً.</span></li><li>Rebuild the worked example from memory: 40 tests billed at 2,500 each and never performed - what was the loss? 60 simple sessions worth 800 each billed at 2,000 each - what was the extra loss? 30 bundled procedures at 5,000 each billed as separate steps at 8,000 each - what was the extra loss? 12 patients referred for a kickback of 10,000 each, billed at 15,000 each - what was the insurer&#x27;s loss? And the total across all four cases? <span class="ar">ابنِ المثال العملي من ذاكرتك: 40 تحليل اتفوترت بـ 2,500 للواحد وعمرها ما اتعملت — كانت الخسارة كام؟ و60 جلسة بسيطة قيمتها 800 للواحدة اتفوترت بـ 2,000 للواحدة — كانت الخسارة الزيادة كام؟ و30 إجراء مضموم بـ 5,000 للواحد اتفوتر كخطوات منفصلة بـ 8,000 للواحد — كانت الخسارة الزيادة كام؟ و12 مريض اتحوّلوا بعمولة 10,000 للواحد، واتفوتروا بـ 15,000 للواحد — كانت خسارة شركة التأمين كام؟ والإجمالي عبر الأربع حالات؟</span></li><li>Explain the difference between health care fraud and insurance fraud. <span class="ar">اشرح الفرق بين احتيال الرعاية الصحية واحتيال التأمين.</span></li><li>Name the counter-control for a provider whose billing is far above his peers, and say who the witness is. <span class="ar">اذكر الضابط الكاشف لمقدم خدمة فوترته أعلى بكتير من أقرانه، وقول مين الشاهد.</span></li>
+</ol>
+<p><strong>Done?</strong> You can name every scheme family in this domain, explain how each one works step by step, state its red flags and its best detection control, and score at least 5 of the 7 practice questions. That is the standard for this domain.</p>
+<p class="ar"><strong>خلصت؟</strong> تقدر تسمّي كل عائلة مخططات في الدومين ده، وتشرح كل واحدة خطوة بخطوة، وتقول علاماتها التحذيرية وأفضل ضابط كشف ليها، وتجيب 5 من 7 أسئلة التدريب على الأقل. ده هو المعيار للدومين ده.</p>
+
+
+
+</div>

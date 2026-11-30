@@ -1,0 +1,436 @@
+<div class="deep-content">
+
+
+
+<div class="cover-band">
+<div class="kicker">CFE Exam - Section 1: Fraud Schemes</div>
+<h1>Cyberfraud</h1>
+<div style="font-size:14pt;margin-bottom:3mm">Domain 18 - Deep Dive  |  Phishing and Spear Phishing / Business Email Compromise / Ransomware / Account Takeover</div>
+<p class="ar" style="font-size:13pt;margin:0">الاحتيال الإلكتروني — شرح معمّق كامل</p>
+</div>
+<p><strong>What this file is.</strong> In the domain before this one, the fraudster hid his income from the tax authority by writing the numbers down wrong. In this domain he never touches the books at all: he sends one email, and the accountant sends him the money himself. The crime is the same kind of stealing - but the weapon is different, and the exam tests whether you know which one you are looking at. This file explains each family the same way: the definition, how it works step by step, a real-world example, and how it is detected. After the families you get the boundaries, the Fraud Triangle, the red-flag list, the protection toolkit, a worked example, the exam traps, seven questions, and a glossary.</p>
+<p class="ar"><strong>الملف ده إيه؟</strong> في الدومين اللي قبل ده، المحتال خبّى دخله عن مصلحة الضرائب بكتابة الأرقام غلط. وفي الدومين ده هو مش بيلمس الدفاتر أصلاً: بيبعت إيميل واحد، والمحاسب بيبعت له الفلوس بنفسه. والجريمة هي نفس نوع السرقة — بس السلاح مختلف، والامتحان بيختبر إذا كنت عارف أنهي واحد فيهم قدامك. والملف ده بيشرح كل عائلة بنفس الطريقة: التعريف، وإزاي بتشتغل خطوة بخطوة، ومثال واقعي، وإزاي بتتكشف. وبعد العائلات هتلاقي الحدود، ومثلث الاحتيال، وقائمة العلامات التحذيرية، وأدوات الحماية، ومثال عملي، وفخاخ الامتحان، و7 أسئلة، وقاموس مصطلحات.</p>
+<h3>How to study this file - إزاي تذاكر من الملف ده</h3>
+<ol>
+<li><strong>Learn the BEC name first - it is the exam&#x27;s favourite question in this domain. An email from a &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account is Business Email Compromise (BEC) - not general phishing, and not ransomware.</strong> <span class="ar">اتعلم اسم اختراق البريد التجاري الأول — هو السؤال المفضل للامتحان في الدومين ده. والإيميل اللي من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد هو اختراق البريد التجاري (BEC) — مش تصيد عام، ومش برامج فدية.</span></li><li><strong>Ask one question per family: where did the attack start? If a mass email went to everyone, it is phishing. If one email was written for one person, it is spear phishing. If the email ordered a payment, it is BEC. If the systems were encrypted and a ransom was demanded, it is ransomware. If a login was stolen and used, it is account takeover.</strong> <span class="ar">اسأل سؤال واحد لكل عائلة: الهجوم بدأ منين؟ ولو إيميل جماعي راح لكل الناس، فده تصيد. ولو إيميل واحد اتكتب لشخص واحد، فده تصيد موجه. ولو الإيميل أمر بدفع، فده اختراق البريد التجاري. ولو الأنظمة اتشفرت واتطلب فدية، فده برامج فدية. ولو بيانات دخول اتسرقت واتستخدمت، فده استيلاء على حساب.</span></li><li><strong>Do the numbers yourself. The worked example follows one company, Cairo General Trading Co.: a BEC transfer of 1,500,000 of which 450,000 was frozen, a ransomware attack that cost 1,200,000, a payroll takeover that diverted 2,000,000 of which 1,200,000 was recovered, and a keylogger that moved 600,000. The total cost is 3,650,000.</strong> <span class="ar">احسبها بنفسك. والمثال العملي بيتتبع شركة واحدة، شركة القاهرة العامة للتجارة: تحويل اختراق بريد تجاري بـ 1,500,000 اتجمد منه 450,000، وهجوم برامج فدية كلف 1,200,000، واستيلاء على رواتب حوّل 2,000,000 اترجع منها 1,200,000، وبرنامج تسجيل ضغطات مفاتيح حوّل 600,000. وإجمالي التكلفة 3,650,000.</span></li><li><strong>Answer the 7 questions last. Every question is tied to a part of the file - if you get one wrong, go back and re-read its part.</strong> <span class="ar">جاوب الـ 7 أسئلة في الآخر. وكل سؤال مربوط بجزء من الملف — ولو غلطت في سؤال، ارجع واقرأ الجزء بتاعه تاني.</span></li>
+</ol>
+
+
+
+
+<h3>Contents - المحتويات</h3>
+<table class="toc">
+<tr><th>Part</th><th>الجزء</th></tr>
+<tr><td>1. What Cyberfraud is - and what it is not</td><td class="ar">يعني إيه الاحتيال الإلكتروني — وإيه الفرق بينه وبين باقي أنواع الاحتيال</td></tr><tr><td>2. Why it happens: the Fraud Triangle</td><td class="ar">ليه بيحصل: مثلث الاحتيال</td></tr><tr><td>3. The four families at a glance, then each one in depth</td><td class="ar">العائلات الأربعة في لمحة، وبعدين كل واحدة بالتفصيل</td></tr><tr><td>How it is detected: the red-flag master list</td><td class="ar">إزاي بتتكشف: قائمة العلامات التحذيرية الرئيسية</td></tr><tr><td>4. Protection: the company&#x27;s toolkit</td><td class="ar">الحماية: أدوات الشركة</td></tr><tr><td>5. Worked example with numbers</td><td class="ar">مثال عملي بالأرقام</td></tr><tr><td>6. Exam traps</td><td class="ar">فخاخ الامتحان</td></tr><tr><td>7. Seven practice questions with explained answers</td><td class="ar">7 أسئلة تدريب بإجابات مشروحة</td></tr><tr><td>8. Glossary (English - Arabic)</td><td class="ar">قاموس المصطلحات</td></tr><tr><td>Final Self-Check</td><td class="ar">اختبار أخير لنفسك</td></tr>
+</table>
+<p class="small">Aligned to the ACFE CFE curriculum structure (June 2026 update): Section 1 covers fraud schemes, and Cyberfraud is Domain 18 - 6% - ~7 questions. English terminology is kept in English throughout, exactly as it appears in the exam.</p>
+
+
+
+
+<h1>1. What Cyberfraud Is</h1>
+<p><strong>Definition. Cyberfraud</strong> is fraud committed through systems and networks: phishing and its targeted form spear phishing, malware, ransomware, account takeovers, and social engineering as the entry point for most attacks. The fraudster does not break into the building; he breaks into the inbox, and the inbox opens the bank.</p>
+<p class="ar">التعريف: <strong>الاحتيال الإلكتروني (Cyberfraud)</strong> هو احتيال بيتم من خلال الأنظمة والشبكات: التصيد والتصيد الموجه، والبرمجيات الخبيثة، وبرامج الفدية، والاستيلاء على الحسابات، والهندسة الاجتماعية كنقطة دخول لمعظم الهجمات. والمحتال مش بيكسر باب المبنى؛ هو بيكسر البريد الإلكتروني، والبريد بيفتح البنك.</p>
+<h2>The two facts that define this domain - حقيقتان بيحددوا ده الدومين ده</h2>
+<p><strong>First: the human is the entry point, not the system.</strong> Most attacks in this domain do not break a system; they exploit trust and urgency. The email looks like it came from the CFO, the link looks like the password page, the attachment looks like an invoice. The system was not broken - the person was convinced.</p>
+<p class="ar">أولاً: <strong>الإنسان هو نقطة الدخول، مش النظام.</strong> معظم الهجمات في الدومين ده مش بتكسر نظام؛ هي بتستغل الثقة والاستعجال. والإيميل شكله جاي من المدير المالي، واللينك شكله صفحة كلمة المرور، والمرفق شكله فاتورة. والنظام متكسرش — الشخص اتقنع.</p>
+<p><strong>Second: the fraud is in the instruction, not in the tool.</strong> The email, the link and the attachment are only the tools. The fraud is what they make somebody do: send a transfer, change a vendor&#x27;s account, hand over a password, pay a ransom. If you can name what the victim was made to do, you can name the scheme.</p>
+<p class="ar">ثانياً: <strong>الاحتيال في التعليمات، مش في الأداة.</strong> والإيميل واللينك والمرفق هم الأدوات بس. والاحتيال هو اللي بيخلوا حد يعمله: يبعت تحويل، يغيّر حساب مورّد، يسلّم كلمة مرور، يدفع فدية. ولو قدرت تسمّي اللي الضحية اتعمل عشان تعمله، تقدر تسمّي المخطط.</p>
+
+
+
+
+
+<h2>Where this domain sits - مكان الدومين ده</h2>
+<p>Cyberfraud is a medium domain of Section 1 - <strong>6% of the section, about 7 of its 120 questions</strong> - and it is one of the exam&#x27;s most practical domains, because almost every question turns on one line: what did the email make somebody do? It sits at the front door of the company, not at its back: the fraudster is usually outside, a stranger with a keyboard, and the crime is what he makes an employee do with his own hands and his own login. And it is a fast domain: the exam tests whether you can read an email, a domain name and a payment instruction, and say which one is the fraud.</p>
+<p class="ar">احتيال الإنترنت هو دومين متوسط في القسم الأول — <strong>6% من القسم، حوالي 7 أسئلة من الـ 120 سؤال</strong> — وهو من أكتر دومينات الامتحان عملية، لأن كل سؤال تقريباً بيدور على خط واحد: الإيميل خلّى حد يعمل إيه؟ وهو قاعد على الباب الأمامي للشركة، مش على الباب الخلفي: المحتال غالباً بره، غريب بلوحة مفاتيح، والجريمة هي اللي بيخلي موظف يعملها بإيده وببيانات دخوله. وهو دومين سريع: الامتحان بيختبر إذا كنت تقدر تقرأ إيميل، واسم نطاق، وتعليمات دفع، وتقول أنهي واحد فيهم هو الاحتيال.</p>
+<div class="trap"><strong>Exam trap No. 1:</strong> An email from the &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account is Business Email Compromise (BEC) - not general phishing and not ransomware. If the exam describes an accountant who receives an email from the &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account, the most precise name is BEC. <span class="ar">الإيميل اللي من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد هو اختراق البريد التجاري (BEC) — مش تصيد عام ومش برامج فدية. ولو الامتحان وصف محاسب وصله إيميل من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد، فأدق اسم هو اختراق البريد التجاري.</span></div>
+<div class="trap"><strong>Exam trap No. 2:</strong> A domain that is off by one letter is the sign of BEC. If the exam describes an email whose domain differs by one letter from the company&#x27;s real domain, the email is fake - and the counter-control is independent telephone verification before any change to payment instructions. <span class="ar">النطاق اللي مختلف بحرف واحد هو علامة اختراق البريد التجاري. ولو الامتحان وصف إيميل نطاقه مختلف بحرف واحد عن نطاق الشركة الحقيقي، فالإيميل مزيف — والضابط الكاشف هو التحقق الهاتفي المستقل قبل أي تغيير في تعليمات الدفع.</span></div>
+
+
+
+
+
+<h1>What It Is Not: Cyberfraud vs. the Neighbours</h1>
+<p>Most Domain 18 exam questions are classification questions. Learn these four boundaries cold.</p>
+<p class="ar">معظم أسئلة دومين 18 في الامتحان هي أسئلة تصنيف. احفظ الحدود الأربعة دي كويس.</p>
+<h2>Boundary 1: BEC vs. general phishing - who was the email written for?</h2>
+<p>The same email can be phishing or BEC, and the difference is the target. In <strong>general phishing</strong> the email goes to everyone: a mass message, a fake password page, a link that steals whoever clicks it. In <strong>Business Email Compromise (BEC)</strong> the email is written for one person and one payment: it impersonates an official or a vendor, and it asks for a transfer or a change of a vendor&#x27;s account. Ask one question: did the email ask for a payment, or did it only ask for a click?</p>
+<p class="ar">نفس الإيميل ممكن يكون تصيد أو اختراق بريد تجاري، والفرق هو المستهدف. وفي <strong>التصيد العام (General Phishing)</strong> الإيميل بيروح لكل الناس: رسالة جماعية، وصفحة كلمة مرور مزيفة، ولينك بيسرق اللي يدوس عليه. وفي <strong>اختراق البريد التجاري (Business Email Compromise - BEC)</strong> الإيميل مكتوب لشخص واحد ودفع واحد: بينتحل مسؤول أو مورّد، وبيطلب تحويل أو تغيير حساب مورّد. واسأل سؤال واحد: الإيميل طلب دفع، ولا طلب دوسة بس؟</p>
+<div class="trap"><strong>Exam trap No. 3:</strong> Independent telephone verification is the counter-control for BEC. If the exam describes a change to a vendor&#x27;s payment instructions that arrived by email, the correct action is to verify it by an independent phone call to a number you already have - never by replying to the email. <span class="ar">التحقق الهاتفي المستقل هو الضابط الكاشف لاختراق البريد التجاري. ولو الامتحان وصف تغيير في تعليمات دفع مورّد وصل بالإيميل، فالإجراء الصح هو التحقق منه بمكالمة هاتفية مستقلة على رقم عندك أصلاً — مش بالرد على الإيميل.</span></div>
+<h2>Boundary 2: Cyberfraud vs. identity theft - what was stolen?</h2>
+<p>Both steal something that belongs to a person, but they steal different things. In <strong>cyberfraud</strong> the attacker steals a login or a session: a password, a banking credential, a payroll login - and then he uses it to enter a system and move money. In <strong>identity theft</strong> (Domain 8) the attacker steals an identity: a name, an identity number, a date of birth - and then he opens accounts in that person&#x27;s name. Ask one question: was a login stolen to enter a system, or was an identity stolen to open an account?</p>
+<p class="ar">الاتنين بيسرقوا حاجة بتاعت شخص، بس بيسرقوا حاجات مختلفة. وفي <strong>الاحتيال الإلكتروني (Cyberfraud)</strong> المهاجم بيسرق بيانات دخول أو جلسة: كلمة مرور، وبيانات دخول بنكية، وبيانات دخول رواتب — وبعدين بيستخدمها عشان يدخل نظام ويحوّل فلوس. وفي <strong>سرقة الهوية (Identity Theft)</strong> (الدومين 8) المهاجم بيسرق هوية: اسم، ورقم هوية، وتاريخ ميلاد — وبعدين بيفتح حسابات باسم الشخص ده. واسأل سؤال واحد: اتسرقت بيانات دخول عشان يدخل نظام، ولا اتسرقت هوية عشان يفتح حساب؟</p>
+
+
+
+
+
+<h2>Boundary 3: Ransomware vs. other malware - what does the attacker want?</h2>
+<p>Both are malicious software, but they want different things. <strong>Malware</strong> in general wants to stay hidden: a keylogger records every keystroke and sends the passwords to the attacker, quietly, for months. <strong>Ransomware</strong> wants to be seen: it encrypts the victim&#x27;s data and demands a ransom for the decryption key, often with a threat to publish the stolen data. Ask one question: did the software hide and steal, or did it lock the data and demand money?</p>
+<p class="ar">الاتنين برمجيات خبيثة، بس عايزين حاجات مختلفة. و<strong>البرمجيات الخبيثة (Malware)</strong> عموماً عايزة تفضل مختفية: برنامج تسجيل ضغطات المفاتيح بيسجل كل ضغطة وبيبعت كلمات المرور للمهاجم، في هدوء، لشهور. و<strong>برامج الفدية (Ransomware)</strong> عايزة تتشاف: بتشفر بيانات الضحية وبتطلب فدية مقابل مفتاح فك التشفير، وغالباً مع تهديد بنشر البيانات المسروقة. واسأل سؤال واحد: البرنامج اختفى وسرق، ولا قفل البيانات وطلب فلوس؟</p>
+<div class="trap"><strong>Exam trap No. 4:</strong> Paying the ransom does not guarantee recovery. If the exam describes a company whose data was encrypted and a ransom was demanded, paying is not the safe answer - the attacker may take the money and never send the key, and the correct response is to restore from backups and report the attack. <span class="ar">دفع الفدية مش بيضمن استرجاع البيانات. ولو الامتحان وصف شركة بياناتها اتشفرت واتطلب فدية، فالدفع مش هو الإجابة الآمنة — المهاجم ممكن ياخد الفلوس وميبعتش المفتاح أبداً، والرد الصح هو الاسترجاع من النسخ الاحتياطية والإبلاغ عن الهجوم.</span></div>
+<h2>Boundary 4: Cyberfraud vs. theft of data and IP - what happens to the data?</h2>
+<p>Both involve data, but the crime is different. In <strong>theft of data and intellectual property</strong> (Domain 7) the attacker copies the data and takes it away: trade secrets, customer lists, pricing plans, source code - and the value is in the copy, which the competitor uses later. In <strong>cyberfraud</strong> the attacker uses the access to move money now: a transfer ordered, a payroll diverted, a ransom demanded. Ask one question: was the data copied to be used later, or was the access used to move money now?</p>
+<p class="ar">الاتنين فيهم بيانات، بس الجريمة مختلفة. وفي <strong>سرقة البيانات والملكية الفكرية (Theft of Data and Intellectual Property)</strong> (الدومين 7) المهاجم بينسخ البيانات وبياخدها: أسرار تجارية، وقوائم عملاء، وخطط تسعير، وكود برمجي — والقيمة في النسخة، اللي المنافس بيستخدمها بعدين. وفي <strong>الاحتيال الإلكتروني (Cyberfraud)</strong> المهاجم بيستخدم الدخول عشان يحوّل فلوس دلوقتي: تحويل اتأمر بيه، ورواتب اتحولت، وفدية اتطلبت. واسأل سؤال واحد: البيانات اتنسخت عشان تتستخدم بعدين، ولا الدخول اتستخدم عشان يحوّل فلوس دلوقتي؟</p>
+
+
+
+
+
+<h1>2. Why It Happens: The Fraud Triangle</h1>
+<p>Cyberfraud is usually committed by an outsider who never meets his victim - a man with a keyboard who wants money without touching it. His triangle looks different from the employee&#x27;s, and the exam expects you to see why.</p>
+<p class="ar">الاحتيال الإلكتروني غالباً بيرتكبه شخص من بره عمره ما قابل ضحيته — راجل بلوحة مفاتيح عايز فلوس من غير ما يلمسها. ومثلثه شكله مختلف عن مثلث الموظف، والامتحان متوقع إنك تشوف ليه.</p>
+<h2><span class="tag">1</span> Pressure / Incentive - الضغط والحافز</h2>
+<p>For the attacker the pressure is simple: <strong>he wants money fast, and he wants no physical risk.</strong> A bank robbery needs a gun and a getaway car; a BEC email needs only a convincing sentence. The ransom is demanded in money that is hard to trace, the transfer is ordered by somebody else&#x27;s hands, and the attacker never enters the building. And for the insider who helps him - the employee who sells a password, or the preparer who files what he is told - the pressure is simpler still: a payment for doing nothing.</p>
+<p class="ar">عند المهاجم الضغط بسيط: <strong>هو عايز فلوس بسرعة، وعايز من غير خطر جسدي.</strong> وسرقة بنك محتاجة مسدس وعربية هروب؛ وإيميل اختراق بريد تجاري محتاج جملة مقنعة بس. والفدية بتتطلب بفلوس صعب تتبعها، والتحويل بيتأمر بيه بإيد حد تاني، والمهاجم عمره ما بيدخل المبنى. وبالنسبة للشخص من جوه اللي بيساعده — الموظف اللي بيبيع كلمة مرور، أو المُعِدّ اللي بيقدّم اللي بيتقال له — فالضغط أبسط كمان: دفع مقابل إنه ميعملش حاجة.</p>
+<h2><span class="tag">2</span> Opportunity - الفرصة</h2>
+<p>Opportunity in this domain has one name: <strong>nobody checks the sender.</strong> The accountant reads the email, sees the CFO&#x27;s name, and acts - he never looks at the domain letter by letter. The employee clicks the &#x27;password update&#x27; link because it arrived in his inbox, and the inbox feels safe. The company has no rule that a change of payment instructions must be verified by phone, and no rule that a password reset must come from the system itself. Add one employee who is busy and in a hurry - and the opportunity is complete.</p>
+<p class="ar">الفرصة في الدومين ده ليها اسم واحد: <strong>محدش بيراجع المُرسل.</strong> والمحاسب بيقرأ الإيميل، وبيشوف اسم المدير المالي، وبيتصرف — وعمره ما بيبص على النطاق حرف بحرف. والموظف بيدوس على لينك «تحديث كلمة المرور» لأنه وصل في بريده، والبريد بيحسّس بالأمان. والشركة معندهاش قاعدة إن تغيير تعليمات الدفع لازم يتحقق منه بالتليفون، ومعندهاش قاعدة إن إعادة تعيين كلمة المرور لازم تيجي من النظام نفسه. وضيف موظف مشغول ومستعجل — والفرصة بقت كاملة.</p>
+
+
+
+
+
+<h2><span class="tag">3</span> Rationalization - التبرير</h2>
+<p>The cyberfraudster&#x27;s rationalizations are practical, not emotional: &quot;The company is rich - nobody gets hurt.&quot; &quot;The bank will refund it anyway.&quot; &quot;I only sent an email - the accountant chose to send the money.&quot; Notice what is missing: nobody in the chain believes he is the criminal. The attacker blames the company for being careless, the employee blames the email for looking real, and the money moves on.</p>
+<p class="ar">تبريرات محتال الإنترنت عملية، مش عاطفية: «الشركة غنية — محدش هيتأذى.» «البنك هيرجعها على أي حال.» «أنا بعت إيميل بس — المحاسب هو اللي اختار يبعت الفلوس.» ولاحظ إيه اللي ناقص: محدش في السلسلة شايف نفسه المجرم. والمهاجم بيلوم الشركة إنها مهملة، والموظف بيلوم الإيميل إنه شكله حقيقي، والفلوس بتكمل طريقها.</p>
+<div class="box"><p><strong>The Fraud Diamond</strong> adds a fourth element: <strong>Capability</strong> - the person must have the position, knowledge and confidence to carry the fraud out and keep it hidden. Cyberfraud needs a real capability: knowing how to register a look-alike domain, how to write an email that sounds like the CFO, how to plant a keylogger without being noticed, how to encrypt a whole network in one night. That is why the careful attacker is the most dangerous person in this domain - not the attacker who shouts, but the attacker who plans his email weeks ahead.</p>
+<p class="ar">ماسة الاحتيال بتضيف عنصر رابع: <strong>القدرة</strong> — لازم الشخص يكون عنده المنصب والمعرفة والثقة عشان ينفذ الاحتيال ويخفيه. والاحتيال الإلكتروني محتاج قدرة حقيقية: معرفة إزاي تسجل نطاق مشابه، وإزاي تكتب إيميل بصوت المدير المالي، وإزاي تزرع برنامج تسجيل ضغطات مفاتيح من غير ما حد يلاحظ، وإزاي تشفر شبكة كاملة في ليلة واحدة. وعشان كده المهاجم الحريص هو أخطر شخص في الدومين ده — مش المهاجم اللي بيصوت، لكن المهاجم اللي بيخطط لإيميله قبلها بأسابيع.</p></div>
+<div class="box"><p><strong>The fraud is in the instruction - and the instruction is where the fraud lives.</strong> That is the signature of this domain. In theft the crime is taking the money; in cyberfraud the crime is writing the email that makes somebody else send it, and then watching the money move. Remember that whenever the exam asks what the crime is: the fraud is not the transfer - it is what the attacker wrote before the transfer was sent.</p>
+<p class="ar"><strong>الاحتيال في التعليمات — والتعليمات هي المكان اللي الاحتيال عايش فيه.</strong> ودي بصمة الدومين ده. وفي السرقة الجريمة هي أخذ الفلوس؛ وفي الاحتيال الإلكتروني الجريمة هي كتابة الإيميل اللي بيخلي حد تاني يبعتها، وبعدين مشاهدة الفلوس وهي بتتحرك. وافتكر ده كل ما الامتحان يسألك إيه الجريمة: الاحتيال مش هو التحويل — هو اللي المهاجم كتبه قبل ما التحويل يتبعت.</p></div>
+
+
+
+
+
+<h1>3. The Four Families at a Glance - العائلات الأربعة في لمحة</h1>
+<p>Every cyberfraud scheme in the CFE curriculum belongs to one of four families. Learn this table first; the next pages take each family apart.</p>
+<p class="ar">كل مخطط احتيال إلكتروني في منهج CFE بينتمي لواحدة من أربع عائلات. احفظ الجدول ده الأول، والصفحات الجاية بتفكك كل عائلة لوحدها.</p>
+<table>
+<tr><th>#</th><th>Family<br>العائلة</th><th>What is done<br>إيه اللي بيتعمل</th><th>Who does it<br>مين اللي بيعمله</th></tr>
+<tr><td>1</td><td><strong>Phishing, spear phishing and whaling</strong><br>التصيد والتصيد الموجه والتصيد الموجه لكبار المسؤولين</td><td>Deceptive messages that steal logins or plant malware</td><td>The attacker, from outside</td></tr>
+<tr><td>2</td><td><strong>Business Email Compromise (BEC)</strong><br>اختراق البريد التجاري</td><td>Impersonating an official or a vendor to order a payment</td><td>The attacker, impersonating the CFO or the vendor</td></tr>
+<tr><td>3</td><td><strong>Ransomware and malware</strong><br>برامج الفدية والبرمجيات الخبيثة</td><td>Encrypting data and demanding a ransom, or stealing credentials quietly</td><td>The attacker, through a booby-trapped file</td></tr>
+<tr><td>4</td><td><strong>Account takeover</strong><br>الاستيلاء على الحساب</td><td>Using a stolen login to enter a system and move money</td><td>The attacker, with the victim&#x27;s own credentials</td></tr>
+</table>
+<p class="ar">العائلات الأربعة: (1) التصيد والتصيد الموجه والتصيد الموجه لكبار المسؤولين — رسائل خادعة بتسرق بيانات الدخول أو بتزرع برمجيات خبيثة؛ (2) اختراق البريد التجاري — انتحال مسؤول أو مورّد عشان يأمر بدفع؛ (3) برامج الفدية والبرمجيات الخبيثة — تشفير البيانات وطلب فدية، أو سرقة بيانات الدخول في هدوء؛ (4) الاستيلاء على الحساب — استخدام بيانات دخول مسروقة عشان يدخل نظام ويحوّل فلوس.</p>
+<p>Social engineering is the thread that runs through all four families: it exploits trust and urgency, not a technical vulnerability. Learn its job, and the domain falls into place.</p>
+<p class="ar">والهندسة الاجتماعية هي الخيط اللي بيمشي في العائلات الأربعة كلها: بتستغل الثقة والاستعجال، مش ثغرة تقنية. اتعلم شغلها، والدومين هيتظبط.</p>
+
+
+
+
+
+<h2><span class="tag">FAMILY 1 OF 4</span></h2>
+<h1>Phishing, Spear Phishing and Whaling - التصيد والتصيد الموجه والتصيد الموجه لكبار المسؤولين</h1>
+<p><strong>Definition. Phishing</strong> is sending deceptive messages to steal login credentials or plant malware: an email that looks like it came from the bank, a link that looks like the password page, an attachment that looks like an invoice. <strong>Spear phishing</strong> is the same attack written for one specific person - an email to the accounting department in a real vendor&#x27;s name. <strong>Whaling</strong> is spear phishing aimed at executives - the CFO, the chief executive - because their approval moves the most money.</p>
+<p class="ar">التعريف: <strong>التصيد (Phishing)</strong> هو إرسال رسائل خادعة لسرقة بيانات الدخول أو زرع برمجيات خبيثة: إيميل شكله جاي من البنك، ولينك شكله صفحة كلمة المرور، ومرفق شكله فاتورة. و<strong>التصيد الموجه (Spear Phishing)</strong> هو نفس الهجوم مكتوب لشخص واحد محدد — إيميل لقسم المحاسبة باسم مورّد حقيقي. و<strong>التصيد الموجه لكبار المسؤولين (Whaling)</strong> هو تصيد موجه هدفه المسؤولين الكبار — المدير المالي، والرئيس التنفيذي — لأن موافقتهم بتحرك أكبر فلوس.</p>
+<h2>How phishing works, step by step - إزاي التصيد بيشتغل خطوة بخطوة</h2>
+<ol>
+<li><strong>Pick the target.</strong> Phishing goes to everyone; spear phishing picks one person - the accountant who pays the vendors; whaling picks one executive - the CFO who approves the transfers.</li>
+<li><strong>Write the bait.</strong> The message uses trust and urgency: &#x27;update your password now&#x27;, &#x27;an invoice is overdue&#x27;, &#x27;the CEO needs this transfer today&#x27;. The sender&#x27;s name is real; the domain behind it is not.</li>
+<li><strong>Deliver the payload.</strong> A booby-trapped attachment, a look-alike domain, malware, or a keylogger that steals login credentials - usually all in one click.</li>
+<li><strong>Use what was stolen.</strong> The login opens the system, and the system opens the bank.</li>
+</ol>
+<p class="ar">خطوات التصيد: (1) اختار الهدف: التصيد بيروح لكل الناس؛ والتصيد الموجه بيختار شخص واحد — المحاسب اللي بيدفع للمورّدين؛ والتصيد الموجه لكبار المسؤولين بيختار مسؤول واحد — المدير المالي اللي بيوافق على التحويلات. (2) اكتب الطُعم: الرسالة بتستخدم الثقة والاستعجال: «حدّث كلمة مرورك دلوقتي»، «في فاتورة متأخرة»، «المدير التنفيذي محتاج التحويل ده النهاردة». واسم المُرسل حقيقي؛ والنطاق اللي وراه مش حقيقي. (3) سلّم الحمولة: مرفق مفخخ، أو نطاق مشابه، أو برمجيات خبيثة، أو برنامج تسجيل ضغطات مفاتيح بيسرق بيانات الدخول — وغالباً كل ده في دوسة واحدة. (4) استخدم اللي اتسرق: بيانات الدخول بتفتح النظام، والنظام بيفتح البنك.</p>
+<div class="trap"><strong>Exam trap No. 5:</strong> Phishing is general, spear phishing targets one specific person, and whaling targets executives. If the exam describes an email written for one accountant in a real vendor&#x27;s name, the scheme is spear phishing. If it describes an email written for the CFO, it is whaling. <span class="ar">التصيد عام، والتصيد الموجه بيستهدف شخص واحد محدد، والتصيد الموجه لكبار المسؤولين بيستهدف المسؤولين الكبار. ولو الامتحان وصف إيميل مكتوب لمحاسب واحد باسم مورّد حقيقي، فالمخطط هو تصيد موجه. ولو وصف إيميل مكتوب للمدير المالي، فده تصيد موجه لكبار المسؤولين.</span></div>
+
+
+
+
+
+<h2>Family 1 - Example: the spear-phishing email to the accounting department - مثال: إيميل التصيد الموجه لقسم المحاسبة</h2>
+<p>A spear-phishing email arrived at the accounting department of Cairo General Trading Co. in a real vendor&#x27;s name, carrying a booby-trapped file that planted a keylogger to steal banking credentials. The worked example follows the numbers: three credentials were stolen, and one banking login was used to move 600,000 before the bank blocked the account.</p>
+<p class="ar">إيميل تصيد موجه وصل لقسم المحاسبة في شركة القاهرة العامة للتجارة باسم مورّد حقيقي، شايل ملف مفخخ زرع برنامج تسجيل ضغطات مفاتيح عشان يسرق بيانات الدخول البنكية. والمثال العملي بيتبع الأرقام: تلات بيانات دخول اتسرقت، وبيانات دخول بنكية واحدة اتستخدمت عشان تحوّل 600,000 قبل ما البنك يقفل الحساب.</p>
+
+
+
+
+
+<h2><span class="tag">FAMILY 2 OF 4</span></h2>
+<h1>Business Email Compromise (BEC) - اختراق البريد التجاري</h1>
+<p><strong>Definition. Business Email Compromise (BEC)</strong> is impersonating an official or a vendor to request a transfer or a change of payment instructions: an email that looks like it came from the CFO asking for an urgent, secret transfer for an acquisition deal, or an email that looks like it came from a vendor asking to change the account the company pays into. The domain is off by one letter from the company&#x27;s real domain - the sign the victim misses.</p>
+<p class="ar">التعريف: <strong>اختراق البريد التجاري (Business Email Compromise - BEC)</strong> هو انتحال مسؤول أو مورّد عشان يطلب تحويل أو تغيير تعليمات الدفع: إيميل شكله جاي من المدير المالي بيطلب تحويل سري وعاجل لصفقة استحواذ، أو إيميل شكله جاي من مورّد بيطلب تغيير الحساب اللي الشركة بتدفع فيه. والنطاق مختلف بحرف واحد عن نطاق الشركة الحقيقي — العلامة اللي الضحية بتفوتها.</p>
+<h2>How BEC works, step by step - إزاي اختراق البريد التجاري بيشتغل خطوة بخطوة</h2>
+<ol>
+<li><strong>Study the company.</strong> The attacker learns who the CFO is, who pays the vendors, and what a real payment instruction looks like.</li>
+<li><strong>Register the look-alike domain.</strong> One letter changed - cairo-generai.com instead of cairo-general.com - and the email address looks right at a glance.</li>
+<li><strong>Write the order.</strong> The email is urgent and secret: a transfer for an acquisition deal, a change of a vendor&#x27;s account, and a request not to tell anybody.</li>
+<li><strong>Collect the money.</strong> The accountant sends the transfer to the attacker&#x27;s account, and the money is gone before anybody checks the domain.</li>
+</ol>
+<p class="ar">خطوات اختراق البريد التجاري: (1) ادرس الشركة: المهاجم بيعرف مين المدير المالي، ومين بيدفع للمورّدين، وشكل تعليمات الدفع الحقيقية إيه. (2) سجّل النطاق المشابه: حرف واحد متغير — cairo-generai.com بدل cairo-general.com — وعنوان الإيميل شكله صح في لمحة. (3) اكتب الأمر: الإيميل عاجل وسري: تحويل لصفقة استحواذ، وتغيير حساب مورّد، وطلب محدش يعرف. (4) اجمع الفلوس: المحاسب بيبعت التحويل لحساب المهاجم، والفلوس بتختفي قبل ما حد يراجع النطاق.</p>
+<div class="trap"><strong>Exam trap No. 6:</strong> A BEC email asks for a payment, not just a click. If the exam describes an email that only asks the victim to click a link and enter a password, the scheme is phishing. If it describes an email that orders a transfer or a change of a vendor&#x27;s account, the scheme is BEC. <span class="ar">إيميل اختراق البريد التجاري بيطلب دفع، مش دوسة بس. ولو الامتحان وصف إيميل بيطلب من الضحية تدوس على لينك وتدخل كلمة مرور بس، فالمخطط هو تصيد. ولو وصف إيميل بيأمر بتحويل أو تغيير حساب مورّد، فالمخطط هو اختراق البريد التجاري.</span></div>
+
+
+
+
+
+<h2>Family 2 - Example: the accountant and the fake CFO - مثال: المحاسب والمدير المالي المزيف</h2>
+<p>An accountant at Cairo General Trading Co. received an email that looked like it came from the CFO, asking for an urgent, secret transfer of 1,500,000 for an acquisition deal. The domain was off by one letter. The worked example follows the numbers: the bank froze 450,000 before it cleared, and 1,050,000 was lost.</p>
+<p class="ar">محاسب في شركة القاهرة العامة للتجارة وصله إيميل شكله جاي من المدير المالي، بيطلب تحويل سري وعاجل بـ 1,500,000 لصفقة استحواذ. والنطاق كان مختلف بحرف واحد. والمثال العملي بيتبع الأرقام: البنك جمّد 450,000 قبل ما يتصرف، و1,050,000 اتخسرت.</p>
+
+
+
+
+
+<h2><span class="tag">FAMILY 3 OF 4</span></h2>
+<h1>Ransomware and Malware - برامج الفدية والبرمجيات الخبيثة</h1>
+<p><strong>Definition. Ransomware</strong> is malicious software that encrypts the victim&#x27;s systems and demands a ransom for the decryption key, often with a threat to publish the stolen data. <strong>Malware</strong> is the wider family: malicious software that steals, spies or damages - including a <strong>keylogger</strong>, a program that records every keystroke and sends the passwords to the attacker. Ransomware shouts; the keylogger whispers.</p>
+<p class="ar">التعريف: <strong>برامج الفدية (Ransomware)</strong> هي برمجيات خبيثة بتشفر أنظمة الضحية وبتطلب فدية مقابل مفتاح فك التشفير، وغالباً مع تهديد بنشر البيانات المسروقة. و<strong>البرمجيات الخبيثة (Malware)</strong> هي العائلة الأوسع: برمجيات خبيثة بتسرق أو بتتجسس أو بتدمر — ومنها <strong>برنامج تسجيل ضغطات المفاتيح (Keylogger)</strong>، وهو برنامج بيسجل كل ضغطة مفاتيح وبيبعت كلمات المرور للمهاجم. وبرامج الفدية بتصوت؛ وبرنامج تسجيل ضغطات المفاتيح بيهمس.</p>
+<h2>How ransomware works, step by step - إزاي برامج الفدية بتشتغل خطوة بخطوة</h2>
+<ol>
+<li><strong>Enter through the inbox.</strong> A phishing email or a booby-trapped attachment is the usual door - the payload arrives as an invoice the employee opens.</li>
+<li><strong>Encrypt everything.</strong> The software locks the company&#x27;s files and systems, and a message appears: pay the ransom, or the data stays locked - and the stolen data will be published.</li>
+<li><strong>Demand the ransom.</strong> The amount is set high enough to hurt and low enough to look cheaper than rebuilding the systems - 800,000 in the worked example.</li>
+<li><strong>Wait for the payment.</strong> Paying does not guarantee recovery: the attacker may take the money and never send the key.</li>
+</ol>
+<p class="ar">خطوات برامج الفدية: (1) ادخل من البريد: إيميل تصيد أو مرفق مفخخ هو الباب المعتاد — الحمولة بتوصل كفاتورة الموظف بيفتحها. (2) شفّر كل حاجة: البرنامج بيقفل ملفات الشركة وأنظمتها، وبتظهر رسالة: ادفع الفدية، أو البيانات هتفضل مقفولة — والبيانات المسروقة هتتنشر. (3) اطلب الفدية: المبلغ بيتحدد عالي كفاية عشان يوجع وواطي كفاية عشان يبان أرخص من إعادة بناء الأنظمة — 800,000 في المثال العملي. (4) استنى الدفع: الدفع مش بيضمن الاسترجاع: المهاجم ممكن ياخد الفلوس وميبعتش المفتاح أبداً.</p>
+<div class="trap"><strong>Exam trap No. 7:</strong> A keylogger steals credentials - the theft is the login, not the machine. If the exam describes a program that records every keystroke and sends the passwords to the attacker, the scheme is malware, and the crime that follows is account takeover when the stolen login is used. <span class="ar">برنامج تسجيل ضغطات المفاتيح بيسرق بيانات الدخول — السرقة هي بيانات الدخول، مش الجهاز. ولو الامتحان وصف برنامج بيسجل كل ضغطة مفاتيح وبيبعت كلمات المرور للمهاجم، فالمخطط هو برمجيات خبيثة، والجريمة اللي بعدها هي استيلاء على حساب لما بيانات الدخول المسروقة تتستخدم.</span></div>
+
+
+
+
+
+<h2>Family 3 - Example: the encrypted systems and the ransom that was never paid - مثال: الأنظمة المشفرة والفدية اللي متدفعتش أبداً</h2>
+<p>The systems of Cairo General Trading Co. were encrypted overnight, and a ransom of 800,000 was demanded for the decryption key. The company did not pay. The worked example follows the numbers: the systems were down for 2 days at 400,000 of lost sales a day, and rebuilding them from backups cost 400,000 - a total cost of 1,200,000, with nothing paid to the attacker.</p>
+<p class="ar">أنظمة شركة القاهرة العامة للتجارة اتشفرت في ليلة واحدة، واتطلبت فدية 800,000 مقابل مفتاح فك التشفير. والشركة مدفعتش. والمثال العملي بيتبع الأرقام: الأنظمة وقفت يومين بـ 400,000 مبيعات ضايعة في اليوم، وإعادة بنائها من النسخ الاحتياطية كلفت 400,000 — إجمالي تكلفة 1,200,000، من غير ما يتدفع حاجة للمهاجم.</p>
+
+
+
+
+
+<h2><span class="tag">FAMILY 4 OF 4</span></h2>
+<h1>Account Takeover - الاستيلاء على الحساب</h1>
+<p><strong>Definition. Account takeover</strong> is using a stolen login to enter a system and act as the victim: an employee clicks a &#x27;password update&#x27; link, the attacker steals his session and bypasses two-factor authentication, and then the attacker changes the payroll data so the salaries go to accounts he controls. The victim&#x27;s own login does the crime.</p>
+<p class="ar">التعريف: <strong>الاستيلاء على الحساب (Account Takeover)</strong> هو استخدام بيانات دخول مسروقة عشان تدخل نظام وتتصرف كأنك الضحية: موظف بيدوس على لينك «تحديث كلمة المرور»، والمهاجم بيسرق جلسته وبيتجاوز المصادقة الثنائية، وبعدين بيغيّر بيانات الرواتب عشان المرتبات تروح لحسابات هو بيتحكم فيها. وبيانات دخول الضحية نفسها هي اللي بتعمل الجريمة.</p>
+<h2>How account takeover works, step by step - إزاي الاستيلاء على الحساب بيشتغل خطوة بخطوة</h2>
+<ol>
+<li><strong>Steal the session.</strong> The employee clicks a &#x27;password update&#x27; link; the attacker steals his session and bypasses two-factor authentication.</li>
+<li><strong>Enter as the victim.</strong> The attacker logs in with the employee&#x27;s own credentials - the system sees the real employee, not an intruder.</li>
+<li><strong>Change the data.</strong> The payroll data is changed to accounts the attacker controls - and here cyberfraud meets the payroll schemes.</li>
+<li><strong>Collect the money.</strong> The next payroll run sends the salaries to the attacker&#x27;s accounts, and nobody notices until the employees complain.</li>
+</ol>
+<p class="ar">خطوات الاستيلاء على الحساب: (1) اسرق الجلسة: الموظف بيدوس على لينك «تحديث كلمة المرور»؛ والمهاجم بيسرق جلسته وبيتجاوز المصادقة الثنائية. (2) ادخل كأنك الضحية: المهاجم بيدخل ببيانات دخول الموظف نفسه — والنظام بيشوف الموظف الحقيقي، مش متسلل. (3) غيّر البيانات: بيانات الرواتب بتتغير لحسابات المهاجم بيتحكم فيها — وهنا الاحتيال الإلكتروني بيلتقي بمخططات الرواتب. (4) اجمع الفلوس: تشغيل الرواتب الجاي بيبعت المرتبات لحسابات المهاجم، ومحدش بيلاحظ لحد ما الموظفين يشتكوا.</p>
+<div class="trap"><strong>Exam trap No. 8:</strong> An account takeover uses the victim&#x27;s own login - the system sees the real employee. If the exam describes a login that was stolen and then used to change payroll data, the scheme is account takeover - and the payroll change is the fraud, not a payroll scheme by an employee. <span class="ar">الاستيلاء على الحساب بيستخدم بيانات دخول الضحية نفسها — والنظام بيشوف الموظف الحقيقي. ولو الامتحان وصف بيانات دخول اتسرقت وبعدين اتستخدمت عشان تغيّر بيانات رواتب، فالمخطط هو استيلاء على حساب — وتغيير الرواتب هو الاحتيال، مش مخطط رواتب من موظف.</span></div>
+<h2>Family 4 - Example: the forty salaries that went to the wrong accounts - مثال: الأربعين مرتب اللي راحوا لحسابات غلط</h2>
+<p>An employee of Cairo General Trading Co. clicked a &#x27;password update&#x27; link, and the attacker stole his session, bypassed two-factor authentication, and changed the payroll data to accounts he controlled. The worked example follows the numbers: 40 salaries of 50,000 each were diverted - 2,000,000 in one payroll run - and the company recovered 1,200,000, losing 800,000.</p>
+<p class="ar">موظف في شركة القاهرة العامة للتجارة داس على لينك «تحديث كلمة المرور»، والمهاجم سرق جلسته، وتجاوز المصادقة الثنائية، وغيّر بيانات الرواتب لحسابات هو بيتحكم فيها. والمثال العملي بيتبع الأرقام: 40 مرتب بـ 50,000 لكل واحد اتحولوا — 2,000,000 في تشغيل رواتب واحد — والشركة رجّعت 1,200,000، وخسرت 800,000.</p>
+
+
+
+
+
+<h1>How It Is Detected: The Red-Flag Master List - إزاي بتتكشف: قائمة العلامات التحذيرية الرئيسية</h1>
+<p>Detection in this domain comes from three places: the inbox, the systems, and the money. No single flag proves fraud - but several flags together, in the same email and the same week, are a reason to stop the payment and check the sender. Read them in three groups.</p>
+<p class="ar">الكشف في الدومين ده بييجي من تلات أماكن: البريد، والأنظمة، والفلوس. ومفيش علامة واحدة بتثبت الاحتيال — بس عدة علامات مع بعض، في نفس الإيميل ونفس الأسبوع، سبب إنك توقف الدفع وتراجع المُرسل. اقرأهم في تلات مجموعات.</p>
+<h2>In the inbox - في البريد</h2>
+<ul>
+<li><strong>Messages rushing a financial action</strong> - &#x27;urgent&#x27;, &#x27;secret&#x27;, &#x27;today&#x27;, &#x27;do not tell anybody&#x27;.</li>
+<li><strong>Links to look-alike domains</strong> - a domain that differs by one letter from the company&#x27;s real domain.</li>
+<li><strong>Unexpected attachments</strong> - an invoice nobody was waiting for, a file nobody asked for.</li>
+<li><strong>Requests to disable verification procedures &#x27;for an urgent matter&#x27;</strong> - the attacker asking the victim to switch off the very control that would catch him.</li>
+</ul>
+<p class="ar">في البريد: رسائل بتستعجل إجراء مالي — «عاجل»، «سري»، «النهاردة»، «متقولش لحد». ولينكات لنطاقات مشابهة — نطاق مختلف بحرف واحد عن نطاق الشركة الحقيقي. ومرفقات غير متوقعة — فاتورة محدش كان مستنيها، وملف محدش طلبه. وطلبات لتعطيل إجراءات التحقق «عشان أمر عاجل» — المهاجم بيطلب من الضحية تقفل الضابط اللي كان هيكشفه.</p>
+<h2>In the systems - في الأنظمة</h2>
+<ul>
+<li><strong>A login from a new place, or a password changed at night</strong> - somebody entered with the victim&#x27;s own credentials at a strange hour.</li>
+<li><strong>A session stolen after a password-update click</strong> - the employee clicked, and two-factor authentication was bypassed.</li>
+<li><strong>Payroll data changed just before the payroll run</strong> - forty salaries redirected to new accounts in one night.</li>
+<li><strong>Files encrypted overnight, with a ransom message on the screen</strong> - the attack announcing itself.</li>
+</ul>
+<p class="ar">في الأنظمة: دخول من مكان جديد، أو كلمة مرور اتغيرت بالليل — حد دخل ببيانات دخول الضحية نفسها في ساعة غريبة. وجلسة اتسرقت بعد دوسة على لينك تحديث كلمة المرور — الموظف داس، والمصادقة الثنائية اتجاوزت. وبيانات رواتب اتغيرت قبل تشغيل الرواتب على طول — أربعين مرتب اتحولوا لحسابات جديدة في ليلة واحدة. وملفات اتشفرت في ليلة واحدة، مع رسالة فدية على الشاشة — الهجوم بيعلن عن نفسه.</p>
+
+
+
+
+
+<h2>In the money - في الفلوس</h2>
+<ul>
+<li><strong>A transfer to a new account, ordered by email</strong> - 1,500,000 sent on the strength of one message.</li>
+<li><strong>A vendor&#x27;s account changed by email</strong> - the next payments go to an account the company never paid before.</li>
+<li><strong>Salaries paid to accounts the employees never opened</strong> - forty salaries of 50,000 each diverted in one payroll run.</li>
+<li><strong>A ransom demanded for the company&#x27;s own data</strong> - 800,000 asked for the decryption key.</li>
+</ul>
+<p class="ar">في الفلوس: تحويل لحساب جديد، اتأمر بيه بالإيميل — 1,500,000 اتبعتت بقوة رسالة واحدة. وحساب مورّد اتغير بالإيميل — الدفعات الجاية بتروح لحساب الشركة عمرها ما دفعت فيه قبل كده. ومرتبات اتدفعت لحسابات الموظفين عمرهم ما فتحوها — أربعين مرتب بـ 50,000 لكل واحد اتحولوا في تشغيل رواتب واحد. وفدية اتطلبت مقابل بيانات الشركة نفسها — 800,000 اتطلبت مقابل مفتاح فك التشفير.</p>
+
+
+
+
+
+<h1>4. Protection: The Company&#x27;s Toolkit - الحماية: أدوات الشركة</h1>
+<p>Protection in this domain is the company&#x27;s job, and the law of this domain gives it three tools: check the sender, verify the payment, and recover the systems. The toolkit has two halves: what is done before the click, and what is done after it.</p>
+<p class="ar">الحماية في الدومين ده هي شغل الشركة، وقانون الدومين ده بيديها تلات أدوات: راجع المُرسل، وتحقّق من الدفع، واسترجع الأنظمة. وأدوات الحماية ليها نصين: اللي بيتعمل قبل الدوسة، واللي بيتعمل بعدها.</p>
+<h2>Before the click: check the sender - قبل الدوسة: راجع المُرسل</h2>
+<p><strong>Read the domain letter by letter</strong> before any payment is sent: cairo-generai.com is not cairo-general.com. <strong>Verify every change of payment instructions by an independent phone call</strong> to a number you already have - never by replying to the email. <strong>Train every employee</strong> that urgency and secrecy are the attacker&#x27;s tools, not the CFO&#x27;s style.</p>
+<p class="ar">اقرأ النطاق حرف بحرف قبل ما أي دفع يتبعت: cairo-generai.com مش cairo-general.com. <strong>وتحقّق من كل تغيير في تعليمات الدفع بمكالمة هاتفية مستقلة</strong> على رقم عندك أصلاً — مش بالرد على الإيميل. <strong>ودرّب كل موظف</strong> إن الاستعجال والسرية هما أدوات المهاجم، مش أسلوب المدير المالي.</p>
+<h2>After the click: freeze, reset, recover - بعد الدوسة: جمّد، وأعد التعيين، واسترجع</h2>
+<p><strong>Freeze the transfer:</strong> call the bank at once - 450,000 of the BEC transfer was frozen before it cleared. <strong>Reset every password and session:</strong> the stolen login must die before it is used again. <strong>Recover from backups:</strong> restore the systems from backups instead of paying the ransom - and report the attack. <strong>Trace the accounts:</strong> the salaries went to accounts the attacker controls, and the accounts are the trail.</p>
+<p class="ar">جمّد التحويل: اتصل بالبنك فوراً — 450,000 من تحويل اختراق البريد التجاري اتجمدت قبل ما تتصرف. وأعد تعيين كل كلمة مرور وكل جلسة: بيانات الدخول المسروقة لازم تموت قبل ما تتستخدم تاني. واسترجع من النسخ الاحتياطية: استرجع الأنظمة من النسخ الاحتياطية بدل ما تدفع الفدية — وبلّغ عن الهجوم. وتتبّع الحسابات: المرتبات راحت لحسابات المهاجم بيتحكم فيها، والحسابات هي الأثر.</p>
+
+
+
+
+
+<div class="trap"><strong>Exam trap No. 9:</strong> Social engineering exploits trust and urgency, not a technical vulnerability. If the exam describes an attack that worked because the email looked real and the request was urgent, the entry point is social engineering - the human is the weakest link. <span class="ar">الهندسة الاجتماعية بتستغل الثقة والاستعجال، مش ثغرة تقنية. ولو الامتحان وصف هجوم نجح لأن الإيميل شكله حقيقي والطلب كان عاجل، فنقطة الدخول هي الهندسة الاجتماعية — الإنسان هو الحلقة الأضعف.</span></div>
+<div class="trap"><strong>Exam trap No. 10:</strong> The human is the weakest link - so the controls must assume somebody will click. If the exam asks what the best protection is, the answer is not a stronger firewall alone: it is verification by phone, domain checks, and a rule that no payment moves on one email. <span class="ar">الإنسان هو الحلقة الأضعف — فالضوابط لازم تفترض إن حد هيدوس. ولو الامتحان سأل إيه أحسن حماية، فالإجابة مش جدار حماية أقوى بس: هي التحقق بالتليفون، ومراجعة النطاقات، وقاعدة إن مفيش دفع بيتحرك بإيميل واحد.</span></div>
+<div class="box"><p><strong>The golden rule of this domain: never move money on one email - verify the instruction, not the sender&#x27;s name.</strong> The sender&#x27;s name is free to copy; the domain behind it is not. Check the domain letter by letter, call the number you already have, and ask one question before every payment: did I verify this instruction somewhere other than the email that brought it?</p>
+<p class="ar"><strong>القاعدة الذهبية للدومين ده: متحركش فلوس أبداً بإيميل واحد — تحقّق من التعليمات، مش من اسم المُرسل.</strong> واسم المُرسل ببلاش يتنسخ؛ والنطاق اللي وراه مش ببلاش. وراجع النطاق حرف بحرف، واتصل بالرقم اللي عندك أصلاً، واسأل سؤال واحد قبل كل دفع: أنا تحققت من التعليمات دي في مكان تاني غير الإيميل اللي جابها؟</p></div>
+
+
+
+
+
+<h1>5. Worked Example with Numbers - مثال عملي بالأرقام</h1>
+<p>The worked example below has four illustrative cases against one company, Cairo General Trading Co. (an illustrative company): a BEC transfer ordered by a fake CFO email, a ransomware attack, a payroll account takeover, and a keylogger that stole banking credentials. All figures are illustrative.</p>
+<p class="ar">والمثال العملي اللي تحت فيه أربع حالات توضيحية ضد شركة واحدة، شركة القاهرة العامة للتجارة (شركة توضيحية): تحويل اختراق بريد تجاري اتأمر بيه بإيميل مدير مالي مزيف، وهجوم برامج فدية، واستيلاء على حساب رواتب، وبرنامج تسجيل ضغطات مفاتيح سرق بيانات دخول بنكية. وكل الأرقام توضيحية.</p>
+<h2>Case 1 - BEC: the fake CFO and the urgent secret transfer - الحالة الأولى — اختراق البريد التجاري: المدير المالي المزيف والتحويل السري العاجل</h2>
+<p>An accountant received an email that looked like it came from the CFO, asking for an urgent, secret transfer of 1,500,000 for an acquisition deal. The domain was off by one letter. The bank froze 450,000 before it cleared, and 1,050,000 was lost - 70.0% of the transfer.</p>
+<p class="ar">محاسب وصله إيميل شكله جاي من المدير المالي، بيطلب تحويل سري وعاجل بـ 1,500,000 لصفقة استحواذ. والنطاق كان مختلف بحرف واحد. والبنك جمّد 450,000 قبل ما يتصرف، و1,050,000 اتخسرت — 70.0% من التحويل.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Transfer ordered by the fake CFO email</td><td>1,500,000</td><td>Urgent, secret, for an acquisition deal</td></tr>
+<tr><td>Amount frozen by the bank</td><td>450,000</td><td>30.0% of the transfer</td></tr>
+<tr><td><strong>Amount lost</strong></td><td><strong>1,050,000</strong></td><td>70.0% of the transfer</td></tr>
+</table>
+<p>The transfer went out because nobody checked the domain letter by letter - and the independent phone call that would have caught it was never made.</p>
+<p class="ar">والتحويل طلع لأن محدش راجع النطاق حرف بحرف — والمكالمة الهاتفية المستقلة اللي كانت هتكشفه متعملتش أبداً.</p>
+
+
+
+
+
+<h2>Case 2 - Ransomware: the encrypted systems and the ransom that was never paid - الحالة الثانية — برامج الفدية: الأنظمة المشفرة والفدية اللي متدفعتش أبداً</h2>
+<p>The company&#x27;s systems were encrypted overnight, and a ransom of 800,000 was demanded for the decryption key. The company did not pay. The systems were down for 2 days at 400,000 of lost sales a day, and rebuilding them from backups cost 400,000 - a total cost of 1,200,000.</p>
+<p class="ar">أنظمة الشركة اتشفرت في ليلة واحدة، واتطلبت فدية 800,000 مقابل مفتاح فك التشفير. والشركة مدفعتش. والأنظمة وقفت يومين بـ 400,000 مبيعات ضايعة في اليوم، وإعادة بنائها من النسخ الاحتياطية كلفت 400,000 — إجمالي تكلفة 1,200,000.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Ransom demanded for the decryption key</td><td>800,000</td><td>66.7% of the total cost</td></tr>
+<tr><td>Ransom paid</td><td>0</td><td>Paying does not guarantee recovery</td></tr>
+<tr><td>Downtime: 2 days x 400,000 of lost sales</td><td>800,000</td><td>Systems down for 2 days</td></tr>
+<tr><td>Recovery: rebuilding from backups</td><td>400,000</td><td>Restored, not paid</td></tr>
+<tr><td><strong>Total cost of the attack</strong></td><td><strong>1,200,000</strong></td><td>Downtime + recovery</td></tr>
+</table>
+
+
+
+
+
+<h2>Case 3 - Account takeover: the forty salaries that went to the wrong accounts - الحالة الثالثة — الاستيلاء على الحساب: الأربعين مرتب اللي راحوا لحسابات غلط</h2>
+<p>An employee clicked a &#x27;password update&#x27; link, and the attacker stole his session, bypassed two-factor authentication, and changed the payroll data to accounts he controlled. Forty salaries of 50,000 each were diverted - 2,000,000 in one payroll run - and the company recovered 1,200,000, losing 800,000.</p>
+<p class="ar">موظف داس على لينك «تحديث كلمة المرور»، والمهاجم سرق جلسته، وتجاوز المصادقة الثنائية، وغيّر بيانات الرواتب لحسابات هو بيتحكم فيها. وأربعين مرتب بـ 50,000 لكل واحد اتحولوا — 2,000,000 في تشغيل رواتب واحد — والشركة رجّعت 1,200,000، وخسرت 800,000.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Workers whose salaries were diverted</td><td>40</td><td>One payroll run</td></tr>
+<tr><td>Salary of each worker</td><td>50,000</td><td>Paid to attacker accounts</td></tr>
+<tr><td><strong>Salaries diverted in total</strong></td><td><strong>2,000,000</strong></td><td>40 workers x 50,000</td></tr>
+<tr><td>Amount recovered</td><td>1,200,000</td><td>60.0% of the diverted amount</td></tr>
+<tr><td>Amount lost</td><td>800,000</td><td>40.0% of the diverted amount</td></tr>
+</table>
+<h2>Case 4 - Spear phishing keylogger: the banking credentials that opened the bank - الحالة الرابعة — برنامج تسجيل ضغطات المفاتيح: بيانات الدخول البنكية اللي فتحت البنك</h2>
+<p>A spear-phishing email arrived at the accounting department in a real vendor&#x27;s name, carrying a booby-trapped file that planted a keylogger. Three credentials were stolen, and one banking login was used to move 600,000 before the bank blocked the account.</p>
+<p class="ar">إيميل تصيد موجه وصل لقسم المحاسبة باسم مورّد حقيقي، شايل ملف مفخخ زرع برنامج تسجيل ضغطات مفاتيح. وتلات بيانات دخول اتسرقت، وبيانات دخول بنكية واحدة اتستخدمت عشان تحوّل 600,000 قبل ما البنك يقفل الحساب.</p>
+<table>
+<tr><th>Item<br>البند</th><th>Number<br>العدد</th><th>Note<br>ملاحظة</th></tr>
+<tr><td>Credentials stolen by the keylogger</td><td>3</td><td>One banking login used</td></tr>
+<tr><td><strong>Amount moved before the account was blocked</strong></td><td><strong>600,000</strong></td><td>Lost in full</td></tr>
+</table>
+
+
+
+
+
+<h2>All four cases together - الأربع حالات مع بعض</h2>
+<p>The four cases are four different attacks against the same company, and the total cost is the four amounts together.</p>
+<p class="ar">الحالات الأربعة هي أربع هجمات مختلفة ضد نفس الشركة، وإجمالي التكلفة هو المبالغ الأربعة مع بعض.</p>
+<table>
+<tr><th>Case<br>الحالة</th><th>Amount<br>المبلغ</th><th>Share of the total<br>نصيبها من الإجمالي</th></tr>
+<tr><td>BEC transfer lost</td><td>1,050,000</td><td>28.8% of 3,650,000</td></tr>
+<tr><td>Ransomware attack cost</td><td>1,200,000</td><td>32.9% of 3,650,000</td></tr>
+<tr><td>Account takeover payroll loss</td><td>800,000</td><td>21.9% of 3,650,000</td></tr>
+<tr><td>Keylogger banking loss</td><td>600,000</td><td>16.4% of 3,650,000</td></tr>
+<tr><td><strong>Total cost</strong></td><td><strong>3,650,000</strong></td><td>100.0%</td></tr>
+</table>
+<p>Ransomware was the largest cost - almost a third of the total - because it stopped the whole company for two days. The BEC transfer was the second largest share: 1,050,000 sent on the strength of one email.</p>
+<p class="ar">برامج الفدية كانت أكبر تكلفة — تقريباً ثلث الإجمالي — لأنها وقّفت الشركة كلها يومين. وتحويل اختراق البريد التجاري كان تاني أكبر نصيب: 1,050,000 اتبعتت بقوة إيميل واحد.</p>
+<div class="box"><p><strong>Recompute it yourself.</strong> Case 1: a transfer of 1,500,000, of which 450,000 was frozen - the loss is 1,050,000, which is 70.0% of the transfer. Case 2: a ransom of 800,000 was demanded and 0 was paid; the systems were down for 2 days at 400,000 a day - 800,000 of lost sales - and rebuilding from backups cost 400,000, so the total cost is 1,200,000. Case 3: forty salaries of 50,000 each were diverted - 2,000,000 in one payroll run - and 1,200,000 was recovered, so the loss is 800,000, which is 40.0% of the diverted amount. Case 4: 600,000 was moved before the bank blocked the account. All four cases together: 1,050,000 + 1,200,000 + 800,000 + 600,000 = 3,650,000. If any number does not add up for you, re-read the tables - the arithmetic is the investigation.</p>
+<p class="ar">احسبها بنفسك: الحالة الأولى: تحويل 1,500,000، اتجمد منه 450,000 — والخسارة هي 1,050,000، وهي 70.0% من التحويل. والحالة الثانية: فدية 800,000 اتطلبت و0 اتدفع؛ والأنظمة وقفت يومين بـ 400,000 في اليوم — 800,000 مبيعات ضايعة — وإعادة البناء من النسخ الاحتياطية كلفت 400,000، فإجمالي التكلفة هو 1,200,000. والحالة الثالثة: أربعين مرتب بـ 50,000 لكل واحد اتحولوا — 2,000,000 في تشغيل رواتب واحد — و1,200,000 اترجعت، فالخسارة هي 800,000، وهي 40.0% من المبلغ المحوّل. والحالة الرابعة: 600,000 اتحولت قبل ما البنك يقفل الحساب. والحالات الأربعة مع بعض: 1,050,000 زائد 1,200,000 زائد 800,000 زائد 600,000 تساوي 3,650,000. ولو أي رقم مطبقش معاك، ارجع اقرأ الجداول — الحساب هو التحقيق.</p></div>
+
+
+
+
+
+<h2>Exam Traps - فخاخ الامتحان</h2>
+<p>Every trap below is also called out inline in the explanation with the same number - if you meet a trap in a question, find its number here and re-read the matching section.</p>
+<p class="ar">كل فخ من الفخاخ دي متذكر في الشرح بنفس الرقم — لو قابلت فخ في سؤال، دوّر على رقمه هنا وارجع اقرأ الجزء بتاعه.</p>
+<ol start="1">
+<li><strong>Trap 1:</strong> An email from the &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account is Business Email Compromise (BEC) - not general phishing and not ransomware. If the exam describes an accountant who receives an email from the &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account, the most precise name is BEC. <span class="ar">الإيميل اللي من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد هو اختراق البريد التجاري (BEC) — مش تصيد عام ومش برامج فدية. ولو الامتحان وصف محاسب وصله إيميل من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد، فأدق اسم هو اختراق البريد التجاري.</span></li><li><strong>Trap 2:</strong> A domain that is off by one letter is the sign of BEC. If the exam describes an email whose domain differs by one letter from the company&#x27;s real domain, the email is fake - and the counter-control is independent telephone verification before any change to payment instructions. <span class="ar">النطاق اللي مختلف بحرف واحد هو علامة اختراق البريد التجاري. ولو الامتحان وصف إيميل نطاقه مختلف بحرف واحد عن نطاق الشركة الحقيقي، فالإيميل مزيف — والضابط الكاشف هو التحقق الهاتفي المستقل قبل أي تغيير في تعليمات الدفع.</span></li><li><strong>Trap 3:</strong> Independent telephone verification is the counter-control for BEC. If the exam describes a change to a vendor&#x27;s payment instructions that arrived by email, the correct action is to verify it by an independent phone call to a number you already have - never by replying to the email. <span class="ar">التحقق الهاتفي المستقل هو الضابط الكاشف لاختراق البريد التجاري. ولو الامتحان وصف تغيير في تعليمات دفع مورّد وصل بالإيميل، فالإجراء الصح هو التحقق منه بمكالمة هاتفية مستقلة على رقم عندك أصلاً — مش بالرد على الإيميل.</span></li><li><strong>Trap 4:</strong> Paying the ransom does not guarantee recovery. If the exam describes a company whose data was encrypted and a ransom was demanded, paying is not the safe answer - the attacker may take the money and never send the key, and the correct response is to restore from backups and report the attack. <span class="ar">دفع الفدية مش بيضمن استرجاع البيانات. ولو الامتحان وصف شركة بياناتها اتشفرت واتطلب فدية، فالدفع مش هو الإجابة الآمنة — المهاجم ممكن ياخد الفلوس وميبعتش المفتاح أبداً، والرد الصح هو الاسترجاع من النسخ الاحتياطية والإبلاغ عن الهجوم.</span></li><li><strong>Trap 5:</strong> Phishing is general, spear phishing targets one specific person, and whaling targets executives. If the exam describes an email written for one accountant in a real vendor&#x27;s name, the scheme is spear phishing. If it describes an email written for the CFO, it is whaling. <span class="ar">التصيد عام، والتصيد الموجه بيستهدف شخص واحد محدد، والتصيد الموجه لكبار المسؤولين بيستهدف المسؤولين الكبار. ولو الامتحان وصف إيميل مكتوب لمحاسب واحد باسم مورّد حقيقي، فالمخطط هو تصيد موجه. ولو وصف إيميل مكتوب للمدير المالي، فده تصيد موجه لكبار المسؤولين.</span></li>
+</ol>
+
+
+
+
+<h2>Exam Traps (continued) - فخاخ الامتحان (تكملة)</h2>
+<ol start="6">
+<li><strong>Trap 6:</strong> A BEC email asks for a payment, not just a click. If the exam describes an email that only asks the victim to click a link and enter a password, the scheme is phishing. If it describes an email that orders a transfer or a change of a vendor&#x27;s account, the scheme is BEC. <span class="ar">إيميل اختراق البريد التجاري بيطلب دفع، مش دوسة بس. ولو الامتحان وصف إيميل بيطلب من الضحية تدوس على لينك وتدخل كلمة مرور بس، فالمخطط هو تصيد. ولو وصف إيميل بيأمر بتحويل أو تغيير حساب مورّد، فالمخطط هو اختراق البريد التجاري.</span></li><li><strong>Trap 7:</strong> A keylogger steals credentials - the theft is the login, not the machine. If the exam describes a program that records every keystroke and sends the passwords to the attacker, the scheme is malware, and the crime that follows is account takeover when the stolen login is used. <span class="ar">برنامج تسجيل ضغطات المفاتيح بيسرق بيانات الدخول — السرقة هي بيانات الدخول، مش الجهاز. ولو الامتحان وصف برنامج بيسجل كل ضغطة مفاتيح وبيبعت كلمات المرور للمهاجم، فالمخطط هو برمجيات خبيثة، والجريمة اللي بعدها هي استيلاء على حساب لما بيانات الدخول المسروقة تتستخدم.</span></li><li><strong>Trap 8:</strong> An account takeover uses the victim&#x27;s own login - the system sees the real employee. If the exam describes a login that was stolen and then used to change payroll data, the scheme is account takeover - and the payroll change is the fraud, not a payroll scheme by an employee. <span class="ar">الاستيلاء على الحساب بيستخدم بيانات دخول الضحية نفسها — والنظام بيشوف الموظف الحقيقي. ولو الامتحان وصف بيانات دخول اتسرقت وبعدين اتستخدمت عشان تغيّر بيانات رواتب، فالمخطط هو استيلاء على حساب — وتغيير الرواتب هو الاحتيال، مش مخطط رواتب من موظف.</span></li><li><strong>Trap 9:</strong> Social engineering exploits trust and urgency, not a technical vulnerability. If the exam describes an attack that worked because the email looked real and the request was urgent, the entry point is social engineering - the human is the weakest link. <span class="ar">الهندسة الاجتماعية بتستغل الثقة والاستعجال، مش ثغرة تقنية. ولو الامتحان وصف هجوم نجح لأن الإيميل شكله حقيقي والطلب كان عاجل، فنقطة الدخول هي الهندسة الاجتماعية — الإنسان هو الحلقة الأضعف.</span></li><li><strong>Trap 10:</strong> The human is the weakest link - so the controls must assume somebody will click. If the exam asks what the best protection is, the answer is not a stronger firewall alone: it is verification by phone, domain checks, and a rule that no payment moves on one email. <span class="ar">الإنسان هو الحلقة الأضعف — فالضوابط لازم تفترض إن حد هيدوس. ولو الامتحان سأل إيه أحسن حماية، فالإجابة مش جدار حماية أقوى بس: هي التحقق بالتليفون، ومراجعة النطاقات، وقاعدة إن مفيش دفع بيتحرك بإيميل واحد.</span></li>
+</ol>
+
+
+
+
+<h2>Practice Questions with Explained Answers - أسئلة تدريب بإجابات مشروحة</h2>
+<p>Answer each question before reading its explanation. Every question tests only what this file explained.</p>
+<p class="ar">جاوب كل سؤال قبل ما تقرأ شرحه. كل سؤال بيختبر اللي اتشرح في الملف ده بس.</p>
+<div class="q"><p><strong>Question 1.</strong> An accountant receives an email from the &#x27;CFO&#x27; asking for an urgent, secret transfer and a change of a vendor&#x27;s account. The most precise name is:</p><p class="ar">محاسب وصله إيميل من «المدير المالي» بيطلب تحويل سري وعاجل وتغيير حساب مورّد. أدق اسم هو:</p><ol type="A"><li>Ransomware</li><li>General phishing</li><li>Business Email Compromise (BEC)</li><li>Medical identity theft</li></ol><div class="ans"><strong>Answer: C) Business Email Compromise (BEC)</strong> Impersonating an official or a vendor to request a transfer is the definition of BEC; independent telephone verification is the counter-control. <span class="ar">انتحال مسؤول أو مورّد عشان يطلب تحويل هو تعريف اختراق البريد التجاري؛ والتحقق الهاتفي المستقل هو الضابط الكاشف.</span></div></div>
+<div class="q"><p><strong>Question 2.</strong> An email to the accounting department in a real vendor&#x27;s name carries a booby-trapped file that plants a keylogger to steal banking credentials. The scheme is:</p><p class="ar">إيميل لقسم المحاسبة باسم مورّد حقيقي شايل ملف مفخخ زرع برنامج تسجيل ضغطات مفاتيح عشان يسرق بيانات دخول بنكية. المخطط هو:</p><ol type="A"><li>Ransomware</li><li>Spear phishing</li><li>Business Email Compromise (BEC)</li><li>Whaling</li></ol><div class="ans"><strong>Answer: B) Spear phishing</strong> The email was written for one specific department in a real vendor&#x27;s name - spear phishing - and the keylogger is the payload that steals the credentials. <span class="ar">الإيميل اتكتب لقسم واحد محدد باسم مورّد حقيقي — تصيد موجه — وبرنامج تسجيل ضغطات المفاتيح هو الحمولة اللي بتسرق بيانات الدخول.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 3.</strong> A company&#x27;s systems are encrypted and a ransom is demanded for the decryption key. The company pays the ransom. What is true?</p><p class="ar">أنظمة شركة اتشفرت واتطلبت فدية مقابل مفتاح فك التشفير. والشركة دفعت الفدية. إيه اللي صح؟</p><ol type="A"><li>Paying guarantees the data will be recovered</li><li>Paying does not guarantee recovery - the attacker may never send the key</li><li>Paying is the only way to stop the encryption</li><li>Paying makes the attack legal</li></ol><div class="ans"><strong>Answer: B) Paying does not guarantee recovery - the attacker may never send the key</strong> Paying the ransom does not guarantee recovery; the correct response is to restore from backups and report the attack. <span class="ar">دفع الفدية مش بيضمن استرجاع البيانات؛ والرد الصح هو الاسترجاع من النسخ الاحتياطية والإبلاغ عن الهجوم.</span></div></div>
+<div class="q"><p><strong>Question 4.</strong> An employee clicks a &#x27;password update&#x27; link, the attacker steals his session and bypasses two-factor authentication, and then changes the payroll data so the salaries go to accounts he controls. The scheme is:</p><p class="ar">موظف داس على لينك «تحديث كلمة المرور»، والمهاجم سرق جلسته وتجاوز المصادقة الثنائية، وبعدين غيّر بيانات الرواتب عشان المرتبات تروح لحسابات هو بيتحكم فيها. المخطط هو:</p><ol type="A"><li>Identity theft - Domain 8</li><li>Account takeover</li><li>Theft of data and intellectual property - Domain 7</li><li>Tax fraud - Domain 17</li></ol><div class="ans"><strong>Answer: B) Account takeover</strong> A stolen login was used to enter the system and change the payroll data - account takeover. It is not identity theft, because no identity was stolen to open accounts. <span class="ar">بيانات دخول مسروقة اتستخدمت عشان تدخل النظام وتغيّر بيانات الرواتب — استيلاء على حساب. ومش سرقة هوية، لأن مفيش هوية اتسرقت عشان تتفتح حسابات.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 5.</strong> An attack works because the email looks like it came from the CFO and the request is urgent. The entry point is:</p><p class="ar">هجوم نجح لأن الإيميل شكله جاي من المدير المالي والطلب عاجل. نقطة الدخول هي:</p><ol type="A"><li>A technical vulnerability in the firewall</li><li>Social engineering - exploiting trust and urgency</li><li>A broken password policy</li><li>A stolen identity number</li></ol><div class="ans"><strong>Answer: B) Social engineering - exploiting trust and urgency</strong> Social engineering exploits trust and urgency, not a technical vulnerability - the human is the weakest link. <span class="ar">الهندسة الاجتماعية بتستغل الثقة والاستعجال، مش ثغرة تقنية — الإنسان هو الحلقة الأضعف.</span></div></div>
+<div class="q"><p><strong>Question 6.</strong> In the worked example, a BEC transfer of 1,500,000 was ordered and the bank froze 450,000 before it cleared. How much was lost?</p><p class="ar">في المثال العملي، تحويل اختراق بريد تجاري بـ 1,500,000 اتأمر بيه والبنك جمّد 450,000 قبل ما يتصرف. اتخسر كام؟</p><ol type="A"><li>450,000</li><li>1,500,000</li><li>1,050,000</li><li>600,000</li></ol><div class="ans"><strong>Answer: C) 1,050,000</strong> The loss is the transfer minus the frozen amount: 1,500,000 - 450,000 = 1,050,000, which is 70.0% of the transfer. <span class="ar">الخسارة هي التحويل ناقص المبلغ المجمد: 1,500,000 ناقص 450,000 تساوي 1,050,000، وهي 70.0% من التحويل.</span></div></div>
+
+
+
+
+<div class="q"><p><strong>Question 7.</strong> In the worked example, the total cost of the four cases was 3,650,000. Which case was the largest share of the total?</p><p class="ar">في المثال العملي، إجمالي تكلفة الحالات الأربعة كان 3,650,000. أنهي حالة كانت أكبر نصيب من الإجمالي؟</p><ol type="A"><li>BEC transfer lost - 1,050,000, 28.8% of the total</li><li>Keylogger banking loss - 600,000, 16.4% of the total</li><li>Account takeover payroll loss - 800,000, 21.9% of the total</li><li>Ransomware attack cost - 1,200,000, 32.9% of the total</li></ol><div class="ans"><strong>Answer: D) Ransomware attack cost - 1,200,000, 32.9% of the total</strong> Ransomware cost 1,200,000, which is 32.9% of 3,650,000 - almost a third of the total - because it stopped the whole company for two days. <span class="ar">برامج الفدية كلفت 1,200,000، وهي 32.9% من 3,650,000 — تقريباً ثلث الإجمالي — لأنها وقّفت الشركة كلها يومين.</span></div></div>
+
+
+
+
+<h2>Glossary (English - Arabic) - قاموس المصطلحات</h2>
+<table>
+<tr><th>Term</th><th>المصطلح</th><th>Meaning</th></tr>
+<tr><td><strong>Cyberfraud</strong></td><td class="ar">الاحتيال الإلكتروني (Cyberfraud)</td><td>Fraud committed through systems and networks.</td></tr><tr><td><strong>Phishing</strong></td><td class="ar">التصيد (Phishing)</td><td>Deceptive messages sent to steal logins or plant malware.</td></tr><tr><td><strong>Spear phishing</strong></td><td class="ar">التصيد الموجه (Spear Phishing)</td><td>Phishing written for one specific person.</td></tr><tr><td><strong>Whaling</strong></td><td class="ar">التصيد الموجه لكبار المسؤولين (Whaling)</td><td>Spear phishing aimed at executives.</td></tr><tr><td><strong>Business Email Compromise</strong></td><td class="ar">اختراق البريد التجاري (Business Email Compromise - BEC)</td><td>Impersonating an official or a vendor to order a payment.</td></tr><tr><td><strong>Ransomware</strong></td><td class="ar">برامج الفدية (Ransomware)</td><td>Software that encrypts data and demands a ransom.</td></tr><tr><td><strong>Malware</strong></td><td class="ar">البرمجيات الخبيثة (Malware)</td><td>Malicious software that steals, spies or damages.</td></tr><tr><td><strong>Keylogger</strong></td><td class="ar">برنامج تسجيل ضغطات المفاتيح (Keylogger)</td><td>A program that records every keystroke and sends the passwords to the attacker.</td></tr><tr><td><strong>Account takeover</strong></td><td class="ar">الاستيلاء على الحساب (Account Takeover)</td><td>Using a stolen login to enter a system and act as the victim.</td></tr><tr><td><strong>Social engineering</strong></td><td class="ar">الهندسة الاجتماعية (Social Engineering)</td><td>Exploiting trust and urgency instead of breaking a system.</td></tr><tr><td><strong>Look-alike domain</strong></td><td class="ar">نطاق مشابه (Look-Alike Domain)</td><td>A domain that differs by one letter from the real domain.</td></tr><tr><td><strong>Spoofing</strong></td><td class="ar">انتحال (Spoofing)</td><td>Pretending to be somebody else in an email or a message.</td></tr><tr><td><strong>Attachment</strong></td><td class="ar">مرفق (Attachment)</td><td>A file sent with an email - sometimes booby-trapped.</td></tr><tr><td><strong>Booby-trapped file</strong></td><td class="ar">ملف مفخخ (Booby-Trapped File)</td><td>A file that plants malware when it is opened.</td></tr><tr><td><strong>Credentials</strong></td><td class="ar">بيانات الدخول (Credentials)</td><td>A username and password that open a system.</td></tr><tr><td><strong>Session</strong></td><td class="ar">جلسة (Session)</td><td>A logged-in connection to a system - it can be stolen.</td></tr><tr><td><strong>Two-factor authentication</strong></td><td class="ar">المصادقة الثنائية (Two-Factor Authentication - 2FA)</td><td>A second check after the password - it can be bypassed if the session is stolen.</td></tr><tr><td><strong>Encryption</strong></td><td class="ar">التشفير (Encryption)</td><td>Locking data so it cannot be read without the key.</td></tr>
+</table>
+
+
+
+
+<h2>Glossary (continued) - القاموس (تكملة)</h2>
+<table>
+<tr><th>Term</th><th>المصطلح</th><th>Meaning</th></tr>
+<tr><td><strong>Decryption key</strong></td><td class="ar">مفتاح فك التشفير (Decryption Key)</td><td>The key that unlocks encrypted data.</td></tr><tr><td><strong>Backup</strong></td><td class="ar">نسخة احتياطية (Backup)</td><td>A copy of the data kept so the systems can be restored.</td></tr><tr><td><strong>Downtime</strong></td><td class="ar">وقت التوقف (Downtime)</td><td>The time the systems are down and the business cannot work.</td></tr><tr><td><strong>Vendor</strong></td><td class="ar">مورّد (Vendor)</td><td>A supplier the company pays for goods or services.</td></tr><tr><td><strong>Payment instructions</strong></td><td class="ar">تعليمات الدفع (Payment Instructions)</td><td>The account and details a payment must go to.</td></tr><tr><td><strong>Independent phone verification</strong></td><td class="ar">التحقق الهاتفي المستقل (Independent Phone Verification)</td><td>Calling a number you already have to verify a payment change.</td></tr><tr><td><strong>Urgency</strong></td><td class="ar">الاستعجال (Urgency)</td><td>Pressure to act now - the attacker&#x27;s favourite tool.</td></tr><tr><td><strong>Trust</strong></td><td class="ar">الثقة (Trust)</td><td>Believing the email came from who it claims to be.</td></tr><tr><td><strong>Firewall</strong></td><td class="ar">جدار الحماية (Firewall)</td><td>A barrier that blocks unauthorised access to a network.</td></tr><tr><td><strong>Antivirus</strong></td><td class="ar">برنامج مكافحة الفيروسات (Antivirus)</td><td>Software that finds and removes malicious programs.</td></tr><tr><td><strong>Data breach</strong></td><td class="ar">اختراق البيانات (Data Breach)</td><td>Unauthorised access to the company&#x27;s data.</td></tr><tr><td><strong>Identity theft</strong></td><td class="ar">سرقة الهوية (Identity Theft)</td><td>Stealing an identity to open accounts in that person&#x27;s name.</td></tr><tr><td><strong>Payroll</strong></td><td class="ar">الرواتب (Payroll)</td><td>The list of workers and the wages the company pays them.</td></tr><tr><td><strong>Transfer</strong></td><td class="ar">تحويل (Transfer)</td><td>Money sent from one account to another.</td></tr>
+</table>
+
+
+
+
+<h2>Final Self-Check - اختبار أخير لنفسك</h2>
+<p>Cover the file and answer these from memory. If you cannot answer one, go back to its section - do not guess and move on.</p>
+<p class="ar">غطي الملف وجاوب من ذاكرتك. لو معرفتش سؤال، ارجع للجزء بتاعه — متخمنش وتعدي.</p>
+<ol>
+<li>Name the four families of cyberfraud, and say what each one does. <span class="ar">اذكر العائلات الأربعة للاحتيال الإلكتروني، وقول كل واحدة بتعمل إيه.</span></li><li>Explain the difference between phishing, spear phishing and whaling in one sentence each. <span class="ar">اشرح الفرق بين التصيد والتصيد الموجه والتصيد الموجه لكبار المسؤولين في جملة واحدة لكل واحد.</span></li><li>Explain the difference between Business Email Compromise (BEC) and general phishing - and say what the counter-control is. <span class="ar">اشرح الفرق بين اختراق البريد التجاري والتصيد العام — وقول إيه الضابط الكاشف.</span></li><li>Rebuild the worked example from memory: a BEC transfer of 1,500,000 was ordered and the bank froze 450,000 - how much was lost, and what share of the transfer was it? A ransom of 800,000 was demanded and 0 was paid - how much did the downtime and the recovery cost, and what was the total cost? Forty salaries of 50,000 each were diverted - how much in total, and how much was recovered and lost? A keylogger moved 600,000 - and the total cost of the four cases, and which case was the largest share? <span class="ar">ابنِ المثال العملي من ذاكرتك: تحويل اختراق بريد تجاري بـ 1,500,000 اتأمر بيه والبنك جمّد 450,000 — اتخسر كام، وكانت نسبته كام من التحويل؟ وفدية 800,000 اتطلبت و0 اتدفع — التوقف وإعادة البناء كلفوا كام، وإجمالي التكلفة كام؟ وأربعين مرتب بـ 50,000 لكل واحد اتحولوا — المجموع كام، واترجع كام واتخسر كام؟ وبرنامج تسجيل ضغطات مفاتيح حوّل 600,000 — وإجمالي تكلفة الحالات الأربعة، وأنهي حالة كانت أكبر نصيب؟</span></li><li>Explain the difference between account takeover and identity theft. <span class="ar">اشرح الفرق بين الاستيلاء على الحساب وسرقة الهوية.</span></li><li>Name the golden rule of this domain, and say what you must check before any payment moves on an email. <span class="ar">اذكر القاعدة الذهبية للدومين ده، وقول لازم تراجع إيه قبل ما أي دفع يتحرك بإيميل.</span></li>
+</ol>
+<p><strong>Done?</strong> You can name every scheme family in this domain, explain how each one works step by step, state its red flags and its best detection control, and score at least 5 of the 7 practice questions. That is the standard for this domain.</p>
+<p class="ar"><strong>خلصت؟</strong> تقدر تسمّي كل عائلة مخططات في الدومين ده، وتشرح كل واحدة خطوة بخطوة، وتقول علاماتها التحذيرية وأفضل ضابط كشف ليها، وتجيب 5 من 7 أسئلة التدريب على الأقل. ده هو المعيار للدومين ده.</p>
+
+
+
+</div>
