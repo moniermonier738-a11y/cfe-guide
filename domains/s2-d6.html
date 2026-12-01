@@ -9,8 +9,8 @@
 <div style="font-size:14pt;margin-bottom:3mm">Domain 6 - Deep Dive</div>
 <p class="ar" style="font-size:13pt;margin:0">أدوات تحليل البيانات وإعداد التقارير — شرح معمّق كامل</p>
 </div>
-<p><strong>What this file is.</strong> A complete, deep explanation of how data analysis finds fraud in large volumes of transactions — not a summary. You will learn Benford&#x27;s Law in full (the most tested tool in this domain), the other analytical tools — duplicate and gap testing, ratio and trend analysis, round numbers, stratification and link analysis — the computer tools (CAATs, ACL, IDEA, pivot tables), a worked Benford test on 142 real bank transfers with every number computed, the exam traps, six practice questions, and an English-Arabic glossary. Data analysis tells you where to look; it does not prove fraud by itself.</p>
-<p class="ar"><strong>الملف ده إيه؟</strong> شرح كامل ومعمّق لإزاي تحليل البيانات بيكشف الاحتيال في كميات ضخمة من المعاملات — مش ملخص. هتتعلم قانون بنفورد بالكامل (أكتر أداة بيجي عليها أسئلة في الدومين ده)، والأدوات التحليلية التانية — كشف التكرار والفجوات، وتحليل النسب والاتجاهات، والأرقام المستديرة، والتقسيم الطبقي، وتحليل الروابط — وأدوات الحاسوب (CAATs وACL وIDEA والجداول المحورية)، واختبار بنفورد عملي على 142 تحويل بنكي حقيقي بكل الأرقام محسوبة، وفخاخ الامتحان، و6 أسئلة تدريب، وقاموس مصطلحات. تحليل البيانات بيقولك تدور فين؛ ومبيثبتش الاحتيال لوحده.</p>
+<p><strong>What this file is.</strong> A complete, deep explanation of how data analysis finds fraud in large volumes of transactions — not a summary. You will learn Benford&#x27;s Law in full (the most tested tool in this domain), the other analytical tools — duplicate and gap testing, ratio and trend analysis, round numbers, stratification and link analysis — the computer tools (CAATs, ACL, IDEA, pivot tables), a worked Benford test on 142 illustrative bank transfers with every number computed, the exam traps, six practice questions, and an English-Arabic glossary. Data analysis tells you where to look; it does not prove fraud by itself.</p>
+<p class="ar"><strong>الملف ده إيه؟</strong> شرح كامل ومعمّق لإزاي تحليل البيانات بيكشف الاحتيال في كميات ضخمة من المعاملات — مش ملخص. هتتعلم قانون بنفورد بالكامل (أكتر أداة بيجي عليها أسئلة في الدومين ده)، والأدوات التحليلية التانية — كشف التكرار والفجوات، وتحليل النسب والاتجاهات، والأرقام المستديرة، والتقسيم الطبقي، وتحليل الروابط — وأدوات الحاسوب (CAATs وACL وIDEA والجداول المحورية)، واختبار بنفورد عملي على 142 تحويل بنكي توضيحي بكل الأرقام محسوبة، وفخاخ الامتحان، و6 أسئلة تدريب، وقاموس مصطلحات. تحليل البيانات بيقولك تدور فين؛ ومبيثبتش الاحتيال لوحده.</p>
 <h3>How to study this file - إزاي تذاكر من الملف ده</h3>
 <ol>
 <li><strong>Read one part at a time.</strong> <span class="ar">اقرأ جزء واحد في كل مرة، وبعد ما تخلصه حاول تشرحه بصوت عالي لنفسك.</span></li>
@@ -39,7 +39,7 @@
 <tr><td>9. Glossary (English - Arabic)</td><td class="ar">قاموس المصطلحات</td></tr>
 <tr><td>Final Self-Check</td><td class="ar">اختبار أخير لنفسك</td></tr>
 </table>
-<p class="small">Aligned to the ACFE CFE curriculum (June 2026 update): Section 2 covers fraud investigations and legal issues, and Data Analysis and Reporting Tools is Domain 6 (5% | 6 questions). English terminology is kept in English throughout, exactly as it appears in the exam. The running case in this file — Al-Nile Bank, Branch 12 — a Benford test on the 142 transfers from Domain 1: digit 9 appears in 23.9% of amounts against 4.6% expected — is illustrative, created for this file; all of its figures are internally consistent.</p>
+<p class="small">Aligned to the ACFE CFE curriculum (June 2026 update): Section 2 covers fraud investigations and legal issues, and Data Analysis and Reporting Tools is Domain 6 (5% | 6 questions). English terminology is kept in English throughout, exactly as it appears in the exam. The worked example in this file — a Benford test on 142 illustrative transfers, a separate illustrative data set and not Karim&#x27;s transfers from Domain 1: digit 9 appears in 23.9% of amounts against 4.6% expected — is illustrative, created for this file; all of its figures are internally consistent.</p>
 
 
 
@@ -66,9 +66,9 @@
 
 
 <h2>2. Benford&#x27;s Law — The Most Tested Tool</h2>
-<p><span class="en-term">Benford&#x27;s Law</span> (قانون بنفورد): in naturally occurring sets of numbers, <strong>the first digit is not evenly distributed</strong>. The digit 1 appears first in about <strong>30.1%</strong> of numbers, 2 in <strong>17.6%</strong>, and 9 in only <strong>4.6%</strong>.</p>
+<p><span class="en-term">Benford&#x27;s Law</span>: in naturally occurring sets of numbers, <strong>the first digit is not evenly distributed</strong>. The digit 1 appears first in about <strong>30.1%</strong> of numbers, 2 in <strong>17.6%</strong>, and 9 in only <strong>4.6%</strong>.</p>
 <p class="ar"><strong>قانون بنفورد (Benford&#x27;s Law):</strong> في مجموعات الأرقام الطبيعية، <strong>الرقم الأول مش موزع بالتساوي</strong>: الرقم 1 بيظهر أولاً في حوالي <strong>30.1%</strong> من الأرقام، والرقم 2 في <strong>17.6%</strong>، والرقم 9 في <strong>4.6%</strong> بس.</p>
-<h3>The expected distribution — memorise it - التوزيع المتوقع — احفظه</h3>
+<h3>The expected distribution — memorize it - التوزيع المتوقع — احفظه</h3>
 <table>
 <tr><th>First digit</th><th>Expected %</th><th>First digit</th><th>Expected %</th></tr>
 <tr><td>1</td><td><strong>30.1%</strong></td><td>6</td><td>6.7%</td></tr>
@@ -82,10 +82,10 @@
 <div class="trap"><strong>Exam trap No. 1:</strong> Benford&#x27;s Law <strong>detects anomalies; it does not prove fraud</strong>. A deviation is a reason to investigate — never a conviction. <span class="ar">قانون بنفورد بيكشف الشذوذ؛ ومبيثبتش الاحتيال. والانحراف سبب للفحص — ومش إدانة أبداً.</span></div>
 <h3>When Benford works — and when it does not - امتى بنفورد بيشتغل وامتى لأ</h3>
 <p><strong>Works on:</strong> large data sets of naturally occurring numbers (transaction amounts, account balances).</p>
-<p><strong>Does NOT work on:</strong> assigned numbers (cheque numbers, sequential invoice numbers), small data sets, data with built-in limits (such as a maximum expense limit), and set prices (such as 9.99).</p>
+<p><strong>Does NOT work on:</strong> assigned numbers (check numbers, sequential invoice numbers), small data sets, data with built-in limits (such as a maximum expense limit), and set prices (such as 9.99).</p>
 <p class="ar"><strong>بيشتغل على:</strong> مجموعات بيانات كبيرة من أرقام طبيعية (مبالغ معاملات، أرصدة).</p>
 <p class="ar"><strong>مبيشتغلش على:</strong> الأرقام المخصصة (أرقام الشيكات، أرقام الفواتير المتسلسلة)، والبيانات الصغيرة، والبيانات ذات الحدود المدمجة (زي حد أقصى للصرف)، والأسعار المحددة (زي 9.99).</p>
-<div class="trap"><strong>Exam trap No. 2:</strong> Benford&#x27;s Law <strong>does not work on assigned numbers</strong> — cheque numbers and sequential invoice numbers are assigned, not natural, so testing them against Benford is meaningless. <span class="ar">قانون بنفورد مبيشتغلش على الأرقام المخصصة — أرقام الشيكات والفواتير المتسلسلة مخصصة مش طبيعية، فاختبارها على بنفورد مالوش معنى.</span></div>
+<div class="trap"><strong>Exam trap No. 2:</strong> Benford&#x27;s Law <strong>does not work on assigned numbers</strong> — check numbers and sequential invoice numbers are assigned, not natural, so testing them against Benford is meaningless. <span class="ar">قانون بنفورد مبيشتغلش على الأرقام المخصصة — أرقام الشيكات والفواتير المتسلسلة مخصصة مش طبيعية، فاختبارها على بنفورد مالوش معنى.</span></div>
 
 
 
@@ -97,7 +97,7 @@
 <table>
 <tr><th>Tool</th><th>What it finds</th><th>Example</th></tr>
 <tr><td><strong>Duplicate Testing</strong> (كشف التكرار)</td><td>Duplicate payments to the same vendor / amount / date.</td><td>An invoice paid twice.</td></tr>
-<tr><td><strong>Gap Testing</strong> (كشف الفجوات)</td><td>Missing numbers in a sequence.</td><td>Cheques missing from the book.</td></tr>
+<tr><td><strong>Gap Testing</strong> (كشف الفجوات)</td><td>Missing numbers in a sequence.</td><td>Checks missing from the book.</td></tr>
 <tr><td><strong>Ratio Analysis</strong> (تحليل النسب)</td><td>Unusual ratios compared with the norm.</td><td>An employee&#x27;s expenses jumped 300%.</td></tr>
 <tr><td><strong>Trend Analysis</strong> (تحليل الاتجاهات)</td><td>Sudden changes over time.</td><td>A branch&#x27;s revenue suddenly fell.</td></tr>
 <tr><td><strong>Round Numbers Analysis</strong> (تحليل الأرقام المستديرة)</td><td>Too many round amounts.</td><td>Repeated amounts of 5,000 / 10,000 = invented estimates.</td></tr>
@@ -116,14 +116,14 @@
 
 
 <h2>4. Computer Tools: CAATs, ACL, IDEA, Pivot Tables</h2>
-<p><span class="en-term">CAATs</span> — <strong>Computer-Assisted Audit Techniques</strong> (تقنيات التدقيق بمساعدة الحاسوب): data-analysis programs such as <strong>ACL</strong> and <strong>IDEA</strong> that extract, screen and summarise huge volumes of transactions.</p>
+<p><span class="en-term">CAATs</span> — <strong>Computer-Assisted Audit Techniques</strong> (تقنيات التدقيق بمساعدة الحاسوب): data-analysis programs such as <strong>ACL</strong> and <strong>IDEA</strong> that extract, screen and summarize huge volumes of transactions.</p>
 <p class="ar"><strong>تقنيات التدقيق بمساعدة الحاسوب (CAATs — Computer-Assisted Audit Techniques):</strong> برامج تحليل بيانات زي <strong>ACL</strong> و<strong>IDEA</strong> بتستخرج وتغربل وتلخّص كميات ضخمة من المعاملات.</p>
 <ul>
 <li><strong>Queries</strong> (الاستعلامات): ask the data a question — &quot;show me all transfers above EGP 9,000 to the same beneficiary.&quot; <span class="ar">بتسأل البيانات سؤال — &quot;وريني كل التحويلات فوق 9,000 جنيه لنفس المستفيد&quot;.</span></li>
-<li><strong>Pivot Tables</strong> (الجداول المحورية): summarise and cross-tabulate data to find patterns. <span class="ar">بتلخّص البيانات وتعمل جداول تقاطعية لاكتشاف الأنماط.</span></li>
+<li><strong>Pivot Tables</strong> (الجداول المحورية): summarize and cross-tabulate data to find patterns. <span class="ar">بتلخّص البيانات وتعمل جداول تقاطعية لاكتشاف الأنماط.</span></li>
 <li><strong>Joining tables</strong> (ربط الجداول): combine two data sets — for example, the vendor list with the employee address list — to find hidden links. <span class="ar">بتدمج مجموعتين بيانات — مثلاً قائمة المورّدين مع قائمة عناوين الموظفين — لاكتشاف روابط خفية.</span></li>
 </ul>
-<div class="warn"><strong>The tool does not think for you.</strong> A CAAT will happily run Benford on cheque numbers and report a &quot;deviation&quot; — the examiner must know which tool fits which data. The judgment is human; the software only counts. <span class="ar">الأداة مبتفكرش مكانك: برنامج تحليل هيشغّل بنفورد على أرقام الشيكات بكل سرور ويبلّغ عن &quot;انحراف&quot; — والفاحص لازم يعرف أي أداة تناسب أي بيانات. الحكم بشري؛ والبرنامج بيعد بس.</span></div>
+<div class="warn"><strong>The tool does not think for you.</strong> A CAAT will happily run Benford on check numbers and report a &quot;deviation&quot; — the examiner must know which tool fits which data. The judgment is human; the software only counts. <span class="ar">الأداة مبتفكرش مكانك: برنامج تحليل هيشغّل بنفورد على أرقام الشيكات بكل سرور ويبلّغ عن &quot;انحراف&quot; — والفاحص لازم يعرف أي أداة تناسب أي بيانات. الحكم بشري؛ والبرنامج بيعد بس.</span></div>
 
 
 
@@ -132,19 +132,19 @@
 
 
 <h2>5. Worked Example: A Benford Test on 142 Transfers</h2>
-<p><strong>The case (illustrative, created for this file — continuing the Domain 1 case).</strong> The examiner takes the 142 transfers from the Al-Nile Bank Branch 12 case (Domain 1) and runs a first-digit Benford test on their amounts.</p>
-<p class="ar"><strong>القضية (توضيحية، معمولة للملف ده — مكملة قضية دومين 1).</strong> الفاحص بياخد الـ 142 تحويل من قضية بنك النيل فرع 12 (دومين 1) وبيعمل عليهم اختبار بنفورد للرقم الأول.</p>
+<p><strong>The case (illustrative, created for this file — a separate illustrative data set, not Karim&#x27;s transfers from Domain 1).</strong> The examiner runs a first-digit Benford test on the amounts of 142 illustrative transfers. Karim&#x27;s confirmed loss stays EGP 184,000 (23 × EGP 8,000).</p>
+<p class="ar"><strong>القضية (توضيحية، معمولة للملف ده — مجموعة بيانات توضيحية منفصلة، مش تحويلات كريم من دومين 1).</strong> الفاحص بيعمل اختبار بنفورد للرقم الأول على مبالغ 142 تحويل توضيحي. وخسارة كريم المؤكدة بتفضل 184 ألف جنيه (23 × 8,000 جنيه).</p>
 <h3>Observed vs expected — الملاحظ مقابل المتوقع</h3>
 <table>
 <tr><th>First digit</th><th>Expected %</th><th>Expected count (of 142)</th><th>Observed count</th><th>Observed %</th></tr>
 <tr><td>1</td><td>30.1%</td><td>42.7</td><td>28</td><td>19.7%</td></tr>
 <tr><td>2</td><td>17.6%</td><td>25.0</td><td>18</td><td>12.7%</td></tr>
-<tr><td>3</td><td>12.5%</td><td>17.7</td><td>12</td><td>8.5%</td></tr>
+<tr><td>3</td><td>12.5%</td><td>17.8</td><td>12</td><td>8.5%</td></tr>
 <tr><td>4</td><td>9.7%</td><td>13.8</td><td>10</td><td>7.0%</td></tr>
 <tr><td>5</td><td>7.9%</td><td>11.2</td><td>22</td><td>15.5%</td></tr>
 <tr><td>6</td><td>6.7%</td><td>9.5</td><td>8</td><td>5.6%</td></tr>
 <tr><td>7</td><td>5.8%</td><td>8.2</td><td>5</td><td>3.5%</td></tr>
-<tr><td>8</td><td>5.1%</td><td>7.3</td><td>5</td><td>3.5%</td></tr>
+<tr><td>8</td><td>5.1%</td><td>7.2</td><td>5</td><td>3.5%</td></tr>
 <tr><td>9</td><td>4.6%</td><td>6.5</td><td>34</td><td><strong>23.9%</strong></td></tr>
 <tr><td><strong>Total</strong></td><td><strong>100.0%</strong></td><td>141.9 (≈ 142)</td><td><strong>142</strong></td><td>99.9% (≈ 100%)</td></tr>
 </table>
@@ -165,7 +165,7 @@
 <li><strong>Round numbers:</strong> 18 transfers of exactly EGP 5,000 or EGP 10,000. <span class="ar">الأرقام المستديرة: 18 تحويل بمبلغ 5,000 أو 10,000 جنيه بالظبط.</span></li>
 <li><strong>Link analysis:</strong> the &quot;supplier&quot; receiving several transfers shares a phone number with a branch employee. <span class="ar">تحليل الروابط: &quot;المورّد&quot; اللي بيستلم كذا تحويل بيشارك رقم تليفون مع موظف في الفرع.</span></li>
 </ul>
-<div class="box"><strong>The scorecard:</strong> five independent tools point at the same pattern — amounts clustered just below the review threshold, round amounts, duplicates, and a hidden link to a branch employee. None of this proves fraud. All of it says: <em>investigate here first</em>. <span class="ar">النتيجة: 5 أدوات مستقلة بتشاور على نفس النمط — مبالغ متركزة تحت حد المراجعة، ومبالغ مستديرة، وتكرار، ورابط خفي لموظف في الفرع. ولا حاجة من دي بتثبت الاحتيال. وكلها بتقول: <em>افحص هنا الأول</em>.</span></div>
+<div class="box"><strong>The scorecard:</strong> five independent tools point at the same pattern — amounts clustered just below the review threshold, round amounts, duplicates, and a hidden link to a branch employee. None of this proves fraud. All of it says: <em>investigate here first</em>. <strong>Note: these 142 transfers are a separate illustrative data set for demonstrating the tools — not Karim&#x27;s transfers from Domain 1. Karim&#x27;s confirmed loss stays EGP 184,000 (23 × EGP 8,000); the findings above are anomalies to investigate, not proven diversions.</strong> <span class="ar">النتيجة: 5 أدوات مستقلة بتشاور على نفس النمط — مبالغ متركزة تحت حد المراجعة، ومبالغ مستديرة، وتكرار، ورابط خفي لموظف في الفرع. ولا حاجة من دي بتثبت الاحتيال. وكلها بتقول: <em>افحص هنا الأول</em>. <strong>ملاحظة: الـ 142 تحويل دول مجموعة بيانات توضيحية منفصلة لتوضيح الأدوات — مش تحويلات كريم من دومين 1. وخسارة كريم المؤكدة بتفضل 184 ألف جنيه زي ما دومين 1 قالها؛ والنتائج اللي فوق دي مؤشرات شذوذ محتاجة فحص، مش تحويلات مثبتة.</strong></span></div>
 
 
 
@@ -177,7 +177,7 @@
 <table>
 <tr><th>Mistake</th><th>What goes wrong</th><th>Do this instead</th></tr>
 <tr><td>Treating a Benford deviation as proof of fraud</td><td>An anomaly is not a conviction.</td><td>Treat it as a reason to investigate; prove with evidence and interviews.</td></tr>
-<tr><td>Running Benford on cheque or invoice numbers</td><td>Assigned numbers are not natural — the result is meaningless.</td><td>Use Benford only on naturally occurring amounts.</td></tr>
+<tr><td>Running Benford on check or invoice numbers</td><td>Assigned numbers are not natural — the result is meaningless.</td><td>Use Benford only on naturally occurring amounts.</td></tr>
 <tr><td>Running Benford on a tiny data set</td><td>Small samples deviate by chance.</td><td>Use large data sets; small samples need other tools.</td></tr>
 <tr><td>Ignoring round numbers</td><td>Invented estimates pass unnoticed.</td><td>Flag repeated 5,000 / 10,000 amounts.</td></tr>
 <tr><td>Missing just-below-threshold clustering</td><td>Structuring to avoid review goes unseen.</td><td>Stratify amounts around review thresholds.</td></tr>
@@ -197,7 +197,7 @@
 <table>
 <tr><th>#</th><th>Check</th><th>Done?</th></tr>
 <tr><td>1</td><td>Data set large enough for the test (especially for Benford)?</td><td>☐</td></tr>
-<tr><td>2</td><td>Numbers naturally occurring — not assigned (cheque/invoice numbers)?</td><td>☐</td></tr>
+<tr><td>2</td><td>Numbers naturally occurring — not assigned (check/invoice numbers)?</td><td>☐</td></tr>
 <tr><td>3</td><td>Benford first-digit test run; expected vs observed compared?</td><td>☐</td></tr>
 <tr><td>4</td><td>Duplicate testing run (same vendor / amount / date)?</td><td>☐</td></tr>
 <tr><td>5</td><td>Gap testing run on sequential numbers?</td><td>☐</td></tr>
@@ -218,12 +218,12 @@
 <h2>Exam Traps - فخاخ الامتحان</h2>
 <ol>
 <li><strong>Benford&#x27;s Law detects anomalies; it does not prove fraud — a deviation is a reason to investigate, never a conviction.</strong> <span class="ar">قانون بنفورد بيكشف الشذوذ؛ ومبيثبتش الاحتيال — والانحراف سبب للفحص، ومش إدانة أبداً.</span></li>
-<li><strong>Benford&#x27;s Law does not work on assigned numbers — cheque numbers and sequential invoice numbers are assigned, not natural.</strong> <span class="ar">قانون بنفورد مبيشتغلش على الأرقام المخصصة — أرقام الشيكات والفواتير المتسلسلة مخصصة مش طبيعية.</span></li>
+<li><strong>Benford&#x27;s Law does not work on assigned numbers — check numbers and sequential invoice numbers are assigned, not natural.</strong> <span class="ar">قانون بنفورد مبيشتغلش على الأرقام المخصصة — أرقام الشيكات والفواتير المتسلسلة مخصصة مش طبيعية.</span></li>
 <li><strong>Repeated round amounts (5,000 / 10,000) are a classic anomaly indicator — real transactions are rarely round.</strong> <span class="ar">المبالغ المستديرة المتكررة، زي 5,000 و10,000 جنيه، مؤشر شذوذ كلاسيكي — المعاملات الحقيقية نادراً ما تكون مستديرة.</span></li>
 <li><strong>Data analysis finds where to look; proof needs evidence and interviews — never write an anomaly up as proof of fraud.</strong> <span class="ar">تحليل البيانات بيلاقي مكان البحث؛ والإثبات محتاج أدلة ومقابلات — ومتكتبش الشذوذ أبداً على إنه إثبات احتيال.</span></li>
-<li><strong>The digit 1 appears first in about 30.1% of naturally occurring numbers — memorise the figure; the exam tests it directly.</strong> <span class="ar">الرقم 1 بيظهر أولاً في حوالي 30.1% من الأرقام الطبيعية — احفظ الرقم؛ الامتحان بيسأل عليه مباشرة.</span></li>
+<li><strong>The digit 1 appears first in about 30.1% of naturally occurring numbers — memorize the figure; the exam tests it directly.</strong> <span class="ar">الرقم 1 بيظهر أولاً في حوالي 30.1% من الأرقام الطبيعية — احفظ الرقم؛ الامتحان بيسأل عليه مباشرة.</span></li>
 <li><strong>Benford does not work on small data sets or on data with built-in limits (such as a maximum expense limit) or set prices (such as 9.99).</strong> <span class="ar">بنفورد مبيشتغلش على البيانات الصغيرة ولا على البيانات ذات الحدود المدمجة (زي حد أقصى للصرف) ولا الأسعار المحددة (زي 9.99).</span></li>
-<li><strong>Stratification catches amounts clustered just below a review threshold — the classic structuring pattern.</strong> <span class="ar">التقسيم الطبقي بيكشف المبالغ المتركزة تحت حد المراجعة بشوية — نمط التقسيم الكلاسيكي.</span></li>
+<li><strong>Stratification catches amounts clustered just below a review threshold — the classic structuring pattern.</strong> <span class="ar">التقسيم الطبقي بيكشف المبالغ المتركزة تحت حد المراجعة بشوية — نمط التجزئة (Structuring) الكلاسيكي.</span></li>
 <li><strong>Link analysis reveals hidden relationships — the same phone number, address or account for two &#x27;different&#x27; parties.</strong> <span class="ar">تحليل الروابط بيكشف علاقات خفية — نفس رقم التليفون أو العنوان أو الحساب لطرفين &#x27;مختلفين&#x27;.</span></li>
 </ol>
 <p class="ar">كل فخ من دول مربوط بجزء من الشرح — لو نسيت فخ، ارجع للصفحة اللي اتذكر فيها.</p>
@@ -237,18 +237,21 @@
 <div class="q">
 <h4>Question 1 - Benford&#x27;s Law (see page 4)</h4>
 <p>According to Benford&#x27;s Law, the first digit &quot;1&quot; appears in naturally occurring numbers approximately:</p>
+<p class="ar">وفقاً لقانون بنفورد (Benford&#x27;s Law)، الرقم الأول «1» بيظهر في الأرقام الطبيعية بنسبة تقريبية:</p>
 <ol type="A"><li>4.6% of the time</li><li>10% of the time</li><li>30.1% of the time</li><li>50% of the time</li></ol>
 <div class="ans"><strong>Answer: C.</strong> Benford&#x27;s Law predicts the digit 1 appears as the first digit about 30.1% of the time in naturally occurring data. (Source bank Q11.) <span class="ar">الإجابة: ج — قانون بنفورد بيتوقع إن الرقم 1 يظهر أولاً في حوالي 30.1% من الأرقام الطبيعية. (بنك الأسئلة Q11.)</span></div>
 </div>
 <div class="q">
 <h4>Question 2 - Benford&#x27;s Law (see page 4)</h4>
 <p>A significant deviation from Benford&#x27;s Law proves that fraud has occurred.</p>
+<p class="ar">الانحراف الكبير عن قانون بنفورد (Benford&#x27;s Law) بيثبت إن الاحتيال حصل فعلاً.</p>
 <ol type="A"><li>True — a large deviation proves fraud occurred</li><li>False — it only signals an anomaly worth investigating</li><li>True — but only if the deviation exceeds 10%</li><li>False — Benford&#x27;s Law applies only to assigned numbers</li></ol>
 <div class="ans"><strong>Answer: B.</strong> False. Benford&#x27;s Law detects anomalies that warrant investigation; it does not prove fraud. (Source bank Q12 was True/False; adapted here to multiple choice.) <span class="ar">الإجابة: ب — خطأ: قانون بنفورد بيكشف شذوذ يستحق الفحص؛ ومبيثبتش الاحتيال. (بنك الأسئلة Q12 كان صح/خطأ؛ اتحوّل هنا لاختيار من متعدد.)</span></div>
 </div>
 <div class="q">
 <h4>Question 3 - Duplicate testing (see page 5)</h4>
 <p>An examiner finds the same invoice paid twice to the same vendor, for the same amount and on the same date. Which tool found this?</p>
+<p class="ar">فاحص لقى نفس الفاتورة مدفوعة مرتين لنفس المورّد، بنفس المبلغ وفي نفس التاريخ. أي أداة اكتشفت ده؟</p>
 <ol type="A"><li>Gap testing</li><li>Duplicate testing</li><li>Trend analysis</li><li>Link analysis</li></ol>
 <div class="ans"><strong>Answer: B.</strong> Duplicate Testing finds duplicate payments to the same vendor / amount / date — for example, an invoice paid twice. <span class="ar">الإجابة: ب — كشف التكرار (Duplicate Testing) بيكشف الدفعات المكررة لنفس المورّد / المبلغ / التاريخ — زي فاتورة اتدفعت مرتين.</span></div>
 </div>
@@ -261,18 +264,21 @@
 <div class="q">
 <h4>Question 4 - CAATs (see page 6)</h4>
 <p>What are CAATs (Computer-Assisted Audit Techniques), and what do programs such as ACL and IDEA do?</p>
-<ol type="A"><li>They are court orders for seizing computers</li><li>They are data-analysis programs that extract, screen and summarise huge volumes of transactions</li><li>They are a type of forensic imaging device</li><li>They are standards for writing examination reports</li></ol>
-<div class="ans"><strong>Answer: B.</strong> CAATs are data-analysis programs such as ACL and IDEA that extract, screen and summarise huge volumes of transactions. Queries, pivot tables and joining tables are used to find patterns. <span class="ar">الإجابة: ب — تقنيات التدقيق بمساعدة الحاسوب (CAATs) هي برامج تحليل بيانات زي ACL وIDEA بتستخرج وتغربل وتلخّص كميات ضخمة من المعاملات.</span></div>
+<p class="ar">إيه هي تقنيات التدقيق بمساعدة الحاسوب (CAATs — Computer-Assisted Audit Techniques)، وإيه اللي بتعمله برامج زي ACL وIDEA؟</p>
+<ol type="A"><li>They are court orders for seizing computers</li><li>They are data-analysis programs that extract, screen and summarize huge volumes of transactions</li><li>They are a type of forensic imaging device</li><li>They are standards for writing examination reports</li></ol>
+<div class="ans"><strong>Answer: B.</strong> CAATs are data-analysis programs such as ACL and IDEA that extract, screen and summarize huge volumes of transactions. Queries, pivot tables and joining tables are used to find patterns. <span class="ar">الإجابة: ب — تقنيات التدقيق بمساعدة الحاسوب (CAATs) هي برامج تحليل بيانات زي ACL وIDEA بتستخرج وتغربل وتلخّص كميات ضخمة من المعاملات.</span></div>
 </div>
 <div class="q">
 <h4>Question 5 - Worked example (see page 8)</h4>
 <p>In the worked Benford test on 142 transfers, digit 9 appeared in 34 amounts (23.9%) against 4.6% expected, and 31 transfers fell between EGP 9,500 and EGP 9,999. What does this mean?</p>
-<ol type="A"><li>It proves fraud occurred</li><li>It is a strong anomaly indicator — amounts clustered just below the EGP 10,000 review threshold — worth investigating first</li><li>It proves nothing, because Benford does not apply to bank transfers</li><li>It means the data set is too small to analyse</li></ol>
+<p class="ar">في اختبار بنفورد العملي على 142 تحويل، الرقم 9 ظهر في 34 مبلغ (23.9%) مقابل 4.6% متوقعة، و31 تحويل كانت بين 9,500 و9,999 جنيه مصري. ده معناه إيه؟</p>
+<ol type="A"><li>It proves fraud occurred</li><li>It is a strong anomaly indicator — amounts clustered just below the EGP 10,000 review threshold — worth investigating first</li><li>It proves nothing, because Benford does not apply to bank transfers</li><li>It means the data set is too small to analyze</li></ol>
 <div class="ans"><strong>Answer: B.</strong> 34/142 = 23.9% against 4.6% expected is more than five times the expected rate, and 31/142 = 21.8% of transfers sit just below the EGP 10,000 review threshold. That is a strong anomaly indicator — a reason to investigate first, not proof of fraud. <span class="ar">الإجابة: ب — الرقم 9 ظهر في 34 تحويلاً من 142، أي بنسبة 23.9%، مقابل 4.6% متوقع — أكتر من 5 أضعاف المعدل المتوقع، و31 تحويلاً من 142، أي بنسبة 21.8%، من التحويلات تحت حد المراجعة 10,000 جنيه بشوية. وده مؤشر شذوذ قوي — سبب للفحص الأول، مش إثبات احتيال.</span></div>
 </div>
 <div class="q">
 <h4>Question 6 - Round numbers (see page 5)</h4>
 <p>An examiner notices many expense claims of exactly EGP 5,000 and EGP 10,000. What should they conclude?</p>
+<p class="ar">فاحص لاحظ مطالبات مصروفات كتير بمبالغ 5,000 جنيه مصري و10,000 جنيه مصري بالظبط. المفروض يستنتج إيه؟</p>
 <ol type="A"><li>Nothing — round amounts are normal in real transactions</li><li>The amounts are a classic anomaly indicator, since real transactions are rarely round — investigate further</li><li>The claims are definitely fraudulent</li><li>The amounts prove the employee used Benford&#x27;s Law</li></ol>
 <div class="ans"><strong>Answer: B.</strong> Repeated round amounts (5,000 / 10,000) are a classic anomaly indicator — real transactions are rarely round. It warrants investigation; it does not prove fraud by itself. <span class="ar">الإجابة: ب — المبالغ المستديرة المتكررة، زي 5,000 و10,000 جنيه، مؤشر شذوذ كلاسيكي — المعاملات الحقيقية نادراً ما تكون مستديرة. وده يستحق فحص إضافي؛ ومبيثبتش الاحتيال لوحده.</span></div>
 </div>
@@ -299,10 +305,10 @@
 <tr><td>Link Analysis</td><td class="ar">تحليل الروابط</td><td>Finding hidden relationships between parties.</td></tr>
 <tr><td>CAATs</td><td class="ar">تقنيات التدقيق بمساعدة الحاسوب</td><td>Computer-Assisted Audit Techniques.</td></tr>
 <tr><td>ACL / IDEA</td><td class="ar">ACL / IDEA</td><td>Data-analysis programs used for CAATs.</td></tr>
-<tr><td>Pivot Table</td><td class="ar">الجدول المحوري</td><td>A table that summarises and cross-tabulates data.</td></tr>
+<tr><td>Pivot Table</td><td class="ar">الجدول المحوري</td><td>A table that summarizes and cross-tabulates data.</td></tr>
 <tr><td>Query</td><td class="ar">الاستعلام</td><td>Asking the data a specific question.</td></tr>
-<tr><td>Assigned Numbers</td><td class="ar">الأرقام المخصصة</td><td>Cheque numbers, sequential invoice numbers — Benford does not apply.</td></tr>
-<tr><td>Structuring</td><td class="ar">التقسيم (Structuring)</td><td>Splitting amounts to stay just below a review threshold.</td></tr>
+<tr><td>Assigned Numbers</td><td class="ar">الأرقام المخصصة</td><td>Check numbers, sequential invoice numbers — Benford does not apply.</td></tr>
+<tr><td>Structuring</td><td class="ar">التجزئة (Structuring)</td><td>Splitting amounts to stay just below a review threshold.</td></tr>
 </table>
 
 
@@ -320,7 +326,7 @@
 <li>What do CAATs do, and what are two tools they use (queries, pivot tables, joining tables)? <span class="ar">الـ CAATs بتعمل إيه، وإيه أداتين بتستخدمهم (استعلامات، جداول محورية، ربط جداول)؟</span></li>
 </ol>
 <div class="box"><strong>If you can answer all of these, Domain 6 is yours.</strong> <span class="ar">لو جاوبت على كل الأسئلة دي، الدومين ده بقى بتاعك.</span></div>
-<p class="small">Sources and basis: ACFE CFE Section 2 study guide (June 2026 update), Domain 6 — Data Analysis and Reporting Tools, including Benford&#x27;s Law, the analytical tools table, CAATs, the bank example and exam traps, and question bank Q11–Q12. The worked Benford test is illustrative and was created for this file on the Domain 1 case (142 transfers); its arithmetic is verified from its own figures (observed counts sum to 142; expected counts = percentage x 142).</p>
+<p class="small">Sources and basis: ACFE CFE Section 2 study guide (June 2026 update), Domain 6 — Data Analysis and Reporting Tools, including Benford&#x27;s Law, the analytical tools table, CAATs, the bank example and exam traps, and question bank Q11–Q12. The worked Benford test is illustrative and was created for this file on a separate illustrative data set of 142 transfers (not Karim&#x27;s transfers from Domain 1); its arithmetic is verified from its own figures (observed counts sum to 142; expected counts = percentage x 142).</p>
 
 
 

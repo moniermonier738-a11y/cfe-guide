@@ -66,7 +66,7 @@
 
 
 <h2>2. Documentary Evidence and Document Examination</h2>
-<p><span class="en-term">Documentary Evidence</span> is contracts, receipts, invoices, account statements, ledgers, cheques, and shipping documents. The examiner&#x27;s first rule: <strong>get the original whenever possible, and document its source, date and place</strong>.</p>
+<p><span class="en-term">Documentary Evidence</span> is contracts, receipts, invoices, account statements, ledgers, checks, and shipping documents. The examiner&#x27;s first rule: <strong>get the original whenever possible, and document its source, date and place</strong>.</p>
 <p class="ar"><strong>الأدلة المستندية (Documentary Evidence)</strong> هي العقود والإيصالات والفواتير وكشوف الحسابات والدفاتر والشيكات ومستندات الشحن. والقاعدة الأولى للفاحص: <strong>هات الأصل كلما أمكن، ووثّق مصدره وتاريخه ومكانه</strong>.</p>
 <h3>Document Examination — detecting forgery and tampering - فحص المستندات: كشف التزوير والتلاعب</h3>
 <table>
@@ -171,7 +171,7 @@
 <p><strong>The case (illustrative, created for this file).</strong> At Al-Nile Bank, Branch 12, a customer complains: &quot;I deposited cash, but my account shows nothing.&quot; The examiner suspects forged deposit receipts. The suspect is a teller, Hana, who has worked at the branch for 2 years.</p>
 <p class="ar"><strong>القضية (توضيحية، معمولة للملف ده).</strong> في بنك النيل فرع 12، عميل بيشتكي: &quot;أودعت كاش، بس حسابي مفيهوش حاجة&quot;. والفاحص بيشك في تزوير إيصالات إيداع. والمشتبه بيها موظفة صرافة، هناء، شغالة في الفرع من سنتين.</p>
 <h3>Step 1 — The originals: document examination - الأصول: فحص المستندات</h3>
-<p>The examiner obtains the <strong>originals</strong> of the deposit receipts (not copies) — <strong>12 receipts</strong>, each for <strong>EGP 8,000</strong>, totalling <strong>EGP 96,000</strong> (12 x 8,000 = 96,000 ✓). They are sent to a certified document examiner, who finds: different ink on 4 receipts (later additions), and indented writing on 2 receipts revealing a different amount underneath. The examiner does <strong>not</strong> opine on forgery themself — the expert&#x27;s report does that.</p>
+<p>The examiner obtains the <strong>originals</strong> of the deposit receipts (not copies) — <strong>12 receipts</strong>, each for <strong>EGP 8,000</strong>, totaling <strong>EGP 96,000</strong> (12 x 8,000 = 96,000 ✓). They are sent to a certified document examiner, who finds: different ink on 4 receipts (later additions), and indented writing on 2 receipts revealing a different amount underneath. The examiner does <strong>not</strong> opine on forgery themself — the expert&#x27;s report does that.</p>
 <h3>Step 2 — The computer: forensic imaging - الجهاز: النسخ الجنائي</h3>
 <p>Hana&#x27;s work computer is seized with consent (company property). The examiner does <strong>not</strong> turn it on and search it. Instead, a forensic image is made with a write blocker, the hash values of the original and the copy are computed and recorded, and they <strong>match</strong> — the copy is clean. Only then does analysis begin, on the copy. The metadata shows a receipt template file created 3 days <em>after</em> the date printed on the receipts — the &quot;old&quot; receipts were made recently.</p>
 <h3>Step 3 — The deleted emails: spoliation - الرسائل المحذوفة: إتلاف أدلة</h3>
@@ -187,7 +187,7 @@
 <h2>Red Flags and Common Collection Mistakes</h2>
 <table>
 <tr><th>Mistake</th><th>What goes wrong</th><th>Do this instead</th></tr>
-<tr><td>Turning on the suspect&#x27;s computer and searching it</td><td>The original is altered; hash values will never match; the evidence is contaminated.</td><td>Forensic image with a write blocker first; analyse the copy.</td></tr>
+<tr><td>Turning on the suspect&#x27;s computer and searching it</td><td>The original is altered; hash values will never match; the evidence is contaminated.</td><td>Forensic image with a write blocker first; analyze the copy.</td></tr>
 <tr><td>Accepting photocopies as if they were originals</td><td>Alterations and ink differences are invisible on copies.</td><td>Get the original; note in the report if only a copy exists.</td></tr>
 <tr><td>Opining on forgery yourself</td><td>Opinion beyond expertise; credibility damaged.</td><td>Refer to a certified document examiner.</td></tr>
 <tr><td>Demanding records from a third party</td><td>The private examiner has no power to compel.</td><td>Ask voluntarily, or refer to law enforcement for a subpoena.</td></tr>
@@ -248,18 +248,21 @@
 <div class="q">
 <h4>Question 1 - Forensic imaging (see page 5)</h4>
 <p>When a computer suspected of being used in a fraud is seized, what is the correct FIRST step?</p>
+<p class="ar">لما يتم ضبط كمبيوتر مشتبه في استخدامه في احتيال، إيه أول خطوة صحيحة؟</p>
 <ol type="A"><li>Turn it on and search for incriminating files</li><li>Make a forensic bit-for-bit image using a write blocker</li><li>Delete temporary files to save space</li><li>Interview the user before touching the computer</li></ol>
 <div class="ans"><strong>Answer: B.</strong> Never work on the original device. First create a forensic image with a write blocker and record the hash value to prove the copy is identical. Turning it on and searching alters the original and contaminates the evidence. <span class="ar">الإجابة: ب — متشتغلش أبداً على الجهاز الأصلي: الخطوة الأولى نسخة جنائية طبق الأصل مع مانع كتابة، وحساب بصمة التجزئة لإثبات سلامة النسخة.</span></div>
 </div>
 <div class="q">
 <h4>Question 2 - Hash value (see page 5)</h4>
 <p>What is the purpose of calculating a hash value (MD5/SHA) for a forensic image?</p>
+<p class="ar">إيه الغرض من حساب بصمة التجزئة (Hash Value — MD5/SHA) للنسخة الجنائية؟</p>
 <ol type="A"><li>To compress the image file</li><li>To prove that the copy has not been altered</li><li>To decrypt protected files</li><li>To identify the computer&#x27;s owner</li></ol>
 <div class="ans"><strong>Answer: B.</strong> A hash value is a unique fingerprint: matching hash values for the original and the copy prove the copy is identical and has not been altered. Any difference means the evidence is contaminated. <span class="ar">الإجابة: ب — بصمة التجزئة رقم فريد؛ تطابق بصمة النسخة مع الأصل بيثبت إن النسخة متغيرتش — وأي اختلاف معناه تلوث الدليل.</span></div>
 </div>
 <div class="q">
 <h4>Question 3 - Document examination (see page 4)</h4>
 <p>An examiner suspects that a deposit receipt was altered after it was issued. What should the examiner do?</p>
+<p class="ar">فاحص بيشك إن إيصال إيداع اتعدّل بعد إصداره. الفاحص المفروض يعمل إيه؟</p>
 <ol type="A"><li>State in the report that the receipt is definitely forged</li><li>Refer the receipt to a certified document examiner and obtain the original if possible</li><li>Accept a photocopy as equivalent to the original</li><li>Ignore the suspicion, since alterations are common in receipts</li></ol>
 <div class="ans"><strong>Answer: B.</strong> The examiner suspects forgery but does not opine on it — forgery is referred to a certified document examiner. The original should be obtained whenever possible, because alterations, ink and indented writing often cannot be seen on a photocopy. <span class="ar">الإجابة: ب — الفاحص بيشتبه في التزوير لكن مبيفتيش فيه: التزوير بيُحال لخبير مستندات معتمد، والأصل بيتجاب كلما أمكن.</span></div>
 </div>
@@ -272,18 +275,21 @@
 <div class="q">
 <h4>Question 4 - Spoliation (see page 8)</h4>
 <p>After an examination begins and a litigation hold is issued, an employee deletes their work emails. What is this, and what may follow?</p>
+<p class="ar">بعد ما يبدأ الفحص ويصدر أمر حفظ الأدلة (Litigation Hold)، موظف بيمسح إيميلات شغله. ده إيه، وإيه اللي ممكن يترتب عليه؟</p>
 <ol type="A"><li>Routine housekeeping — no consequence</li><li>Spoliation — sanctions and an adverse inference that the destroyed evidence was against the employee</li><li>A privileged act — the emails can never be recovered</li><li>Evidence tampering that automatically ends the examination</li></ol>
 <div class="ans"><strong>Answer: B.</strong> Deleting evidence after litigation is anticipated is Spoliation. It can lead to sanctions and an adverse inference — the court assumes the destroyed evidence was against the person who destroyed it. The emails may still be recoverable from server backups. <span class="ar">الإجابة: ب — ده إتلاف أدلة (Spoliation): عقوبات واستنتاج سلبي إن الأدلة المتلفة كانت ضد اللي أتلفها. والرسائل ممكن تسترجع من النسخ الاحتياطي.</span></div>
 </div>
 <div class="q">
 <h4>Question 5 - Lawful acquisition (see page 7)</h4>
 <p>A fraud examiner needs account records held by a different bank. The examiner has no consent from that bank. What is correct?</p>
+<p class="ar">فاحص احتيال محتاج سجلات حسابات عند بنك تاني. الفاحص معندوش موافقة من البنك ده. إيه الصح؟</p>
 <ol type="A"><li>The examiner may seize the records, since fraud is suspected</li><li>The examiner may issue a search warrant for the records</li><li>The examiner cannot compel production; they must ask voluntarily or refer the matter to law enforcement, which can obtain a subpoena</li><li>The examiner may pretext the other bank to obtain the records</li></ol>
 <div class="ans"><strong>Answer: C.</strong> A private examiner cannot compel anyone to hand over documents and has no warrant or subpoena power. The lawful routes are a voluntary request or a referral to law enforcement. Pretexting is prohibited (Domain 2). <span class="ar">الإجابة: ج — الفاحص الخاص ميقدرش يجبر حد على تسليم مستندات ومعندوش سلطة أمر تفتيش أو استدعاء؛ الطرق القانونية هي الطلب الطوعي أو الإحالة لإنفاذ القانون.</span></div>
 </div>
 <div class="q">
 <h4>Question 6 - Worked case (see page 9)</h4>
 <p>In the forged-receipts case, 12 receipts of EGP 8,000 each were found, 4 with different ink and 2 with indented writing, and the metadata showed the receipt template was created 3 days after the date printed on the receipts. What is the total, and what does the metadata prove?</p>
+<p class="ar">في قضية الإيصالات المزورة، اتلاقى 12 إيصال بقيمة 8,000 جنيه مصري لكل إيصال، 4 منهم بحبر مختلف و2 فيهم انطباعات (Indented Writing)، والبيانات الوصفية (Metadata) أظهرت إن قالب الإيصال اتعمل بعد 3 أيام من التاريخ المطبوع على الإيصالات. إيه الإجمالي، والبيانات الوصفية بتثبت إيه؟</p>
 <ol type="A"><li>EGP 96,000; the receipts were created recently, not on the date printed on them</li><li>EGP 8,000; only one receipt was forged</li><li>EGP 104,000; the metadata proves the receipts are genuine</li><li>EGP 96,000; the metadata proves nothing, since metadata is not evidence</li></ol>
 <div class="ans"><strong>Answer: A.</strong> 12 x 8,000 = EGP 96,000. The metadata — the template file&#x27;s creation date — proves the &#x27;old&#x27; receipts were created recently, after the date printed on them. Metadata is powerful evidence, and the different ink and indented writing corroborate the forgery. <span class="ar">الإجابة: أ — 12 إيصالاً بـ 8,000 جنيه لكل إيصال، بإجمالي 96,000 جنيه. والبيانات الوصفية بتثبت إن الإيصالات &#x27;القديمة&#x27; اتنشأت حديثاً بعد التاريخ المطبوع عليها.</span></div>
 </div>
@@ -296,7 +302,7 @@
 <h2>Glossary - قاموس المصطلحات (English - Arabic)</h2>
 <table>
 <tr><th>English term</th><th class="ar">المعنى بالعربي</th><th>One-line meaning</th></tr>
-<tr><td>Documentary Evidence</td><td class="ar">الأدلة المستندية</td><td>Contracts, receipts, invoices, statements, ledgers, cheques.</td></tr>
+<tr><td>Documentary Evidence</td><td class="ar">الأدلة المستندية</td><td>Contracts, receipts, invoices, statements, ledgers, checks.</td></tr>
 <tr><td>Document Examination</td><td class="ar">فحص المستندات</td><td>Detecting forgery and tampering in documents.</td></tr>
 <tr><td>Alterations</td><td class="ar">التعديلات</td><td>Erasure, addition, or writing over writing on a document.</td></tr>
 <tr><td>Indented Writing</td><td class="ar">الانطباعات</td><td>Writing that left an impression on the sheet below — revealed by ESDA.</td></tr>
